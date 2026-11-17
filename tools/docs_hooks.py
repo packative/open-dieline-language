@@ -110,9 +110,9 @@ def on_post_build(config):
         "",
         "> " + " ".join(config["site_description"].split()),
         "",
-        "ODL is in draft 0.3. No reference processor exists yet: programs can be parsed with",
-        "the grammar, not yet evaluated. To write ODL, read the Spec Card first; it fits in a",
-        "prompt. Every page below is plain Markdown. The whole documentation as one file:",
+        "ODL is in draft 0.3. A reference processor evaluates programs to JSON and SVG; it is",
+        "a draft and does not cover everything. To write ODL, read the Spec Card first; it fits",
+        "in a prompt. Every page below is plain Markdown. The whole documentation as one file:",
         f"[llms-full.txt]({site_url}llms-full.txt).",
         "",
     ]

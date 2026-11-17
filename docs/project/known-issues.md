@@ -1,5 +1,5 @@
 ---
-description: "What drafts 0.2 and 0.3 changed after review, how far each has been checked, and the limits that remain: no processor, verification without board thickness, informative exchange mappings."
+description: "What drafts 0.2 and 0.3 changed after review, how far each has been checked, and the limits that remain: a partial processor, verification without board thickness, informative exchange mappings."
 ---
 
 # Known Issues
@@ -13,7 +13,7 @@ is still open.
     Draft 0.2 was audited once after it was written, by an independent reviewer who
     probed the grammar and recomputed the examples by hand. The audit found two blocking
     and nine major defects; they are fixed in this text. The fixes themselves have not
-    been audited again, and no processor has evaluated any of it.
+    been audited again; the reference processor written afterwards exercises them.
 
 ## Fixed in 0.2
 
@@ -61,15 +61,20 @@ of 523 templates showed what such a library uses that 0.2 could not say.
 | Dimension lines, grain marks | 51 | `dimension`, `grain_mark`, `grain_axis` |
 | Identical pieces, interlocking dividers | 4 | `count`, fit relation `crosses` |
 
-!!! warning "Draft 0.3 has not been audited"
-    The additions were checked with the grammar only. They have not been through an
-    independent audit, and no processor has evaluated them.
+!!! warning "How far draft 0.3 has been checked"
+    The additions were audited once; the findings are fixed in this text. A reference
+    processor was then written from the specification. It evaluates all seven examples,
+    verifies their joins, and reported 18 further defects of the text, which are fixed
+    too. A sweep of the examples across their parameter ranges found three missing
+    `require` statements, now added.
 
 ## Still Open
 
 | Limit | Effect |
 |---|---|
-| No reference processor | Programs can be parsed, not evaluated. Every rule on this site is unexercised |
+| The reference processor is partial | It evaluates all seven examples and verifies their joins. It does not implement `split`, `import`, counted pieces, slot joins, joins between pieces, fit placement or the expansion of perforations into single cuts |
+| One implementation | The rules are exercised by one processor, written from the specification. A second, independent one has not confirmed them |
+| Words and strings in the JSON form | Both are JSON strings; a writer of the solved profile tells them apart by the key |
 | Existing libraries need rewriting | A template that draws loose lines converts automatically only to the solved profile, which has no parameters. A parametric version is written panel-first, by hand or by a tool that does not exist yet |
 | Verification has no board thickness | An error smaller than the tolerance, about one caliper, passes. Which glued panel is inside is recorded, not measured |
 | Curved creases have no folded shape | Joins behind a curved crease are not verified |
@@ -80,5 +85,5 @@ of 523 templates showed what such a library uses that 0.2 could not say.
 
 ## Figures
 
-The figures on this site are illustrations drawn by hand from the rules, not the output
-of a processor.
+The figures on this site are drawn by the reference processor from the example
+programs.

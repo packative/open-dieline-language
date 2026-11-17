@@ -27,9 +27,17 @@ Added:
 - Reserved words: `about`, `chamfer`, `dimension`, `fillet`, `follow`, `group`,
   `mirror`, `mirrored`, `output`, `reversed`, `table`.
 
+Reference processor (new, in `processor/`):
+
+- Python package `odl`: `resolve`, `to_svg`, `to_solved`; command line `python -m odl`.
+- Evaluates Level 0 and Level 1, verifies face and edge joins and closing hinges.
+- The figures of the documentation are drawn with it.
+
 Changed:
 
 - Version line is `odl 0.3`.
+- `min_gap` accepts `fold_line` for every kind that can be a hinge; the process key is
+  `min_cut_fold_gap`. With no pair to measure, `min_gap` is infinite.
 - `perf` and `perf_crease` take their lengths from the process when they state none.
 - A design-level `let`, `require`, `check`, `output` or `table` may stand beside `piece`
   blocks.

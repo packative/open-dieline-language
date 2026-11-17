@@ -44,6 +44,8 @@ also be of type `point`, `panel`, `edge` or `material`.
       where it expects an angle, as degrees; a time, as seconds. This applies to the whole
       value of that position, never to an operand inside arithmetic: `rect(100, 60)` is
       valid, `L + 5` is an error when `L` is a length.
+    - a position along an edge, after `@` and in `from ... to`, is the exception to the
+      exception: there a plain number is a fraction of the edge's length (5.3, 5.8).
 - `int` converts to `number` where needed. `number` converts to `int` only through
   `floor`, `ceil` or `round`.
 
@@ -143,7 +145,7 @@ exactly. Division by zero is an error (E210).
 | `panel_at(point)`, `hinge_at(point)`, each also with a piece as second argument | the panel whose interior contains the point of the piece frame (a point on a boundary matches none, E220); the hinge within the drawing `tolerance` of it (E221 when several are). The piece is required when the design has more than one. |
 | `axis(point, angle)` | the line through the point at the angle, for `mirror` (5.11) |
 | `bounds()`, `bounds(piece)` | bounding box of the current or named piece: `.width`, `.height`, `.min`, `.max` |
-| `min_gap(kind_a, kind_b)`, `min_gap(kind_a, kind_b, piece)` | smallest distance between a chain of the first kind and a chain of the second that do not touch each other, in the current or named piece (8.3) |
+| `min_gap(kind_a, kind_b)`, `min_gap(kind_a, kind_b, piece)` | smallest distance between a chain of the first kind and a chain of the second that do not touch each other, in the current or named piece (8.3). A kind argument may be `fold_line`: every line of a kind that can be a hinge. When no pair remains the result is infinite: larger than every length |
 
 Shape functions are listed in 5.4. Arguments are positional first, then named
 (`extend(15mm, round: 3mm)`). A named argument MUST NOT repeat a positional one.

@@ -32,7 +32,9 @@ draw perf(cut: 3mm, tie: 1mm) tear_line in front = path {
 the panel named by `in`, or from every panel of the piece it overlaps when there is no
 `in`. Inside a panel it makes a hole; across the outline it makes a notch. The part of the
 shape that lies outside the panel is discarded. A shape that cuts a panel into two
-separate regions is an error (E306).
+separate regions is an error (E306). A closed cut that removes nothing is dropped with a
+warning (W310). A hole stays a named line of its panel; a notch becomes part of the
+outline, and its name is not carried into the resolved dieline.
 
 The cut is applied where the statement stands. Statements after it see the panel with
 the hole or notch; statements before it saw the panel without. An edge that a notch
@@ -181,7 +183,8 @@ use top: tuck_closure(W, tuck_depth: 14mm) on back.top
 
 - **Mirrored instances.** `use ... on <edge> mirrored` reflects the instance about the
   line perpendicular to the edge through the middle of the edge, or of the part given by
-  `from ... to`, so a component drawn for one end serves the other. `use ... at <point> mirrored` reflects it about its own
+  `from ... to`, so a component drawn for one end serves the other. The rules of
+  attachment (5.3) are checked on the reflected instance. `use ... at <point> mirrored` reflects it about its own
   y axis before `rotate`. The rules for pairs and faces are those of 5.11.
 - **Choosing a component.** The call may be a conditional expression:
 

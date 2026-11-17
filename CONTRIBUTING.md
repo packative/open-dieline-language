@@ -17,6 +17,8 @@ The language is a draft. Until 1.0, any part of it may change.
 ## Rules for the specification
 
 - The grammar file is normative for syntax; the chapters are normative for meaning.
+- A change to the meaning of the language changes the reference processor and its
+  tests in the same pull request. `python -m pytest processor/tests -q` runs in CI.
 - Every `odl` code block in `docs/` and `README.md` must parse. `python tools/check.py`
   verifies this and runs in CI.
 - Use the terms of chapter 0.5. One term per concept.

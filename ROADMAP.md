@@ -16,8 +16,11 @@ Done in 0.3 (draft):
   templates (proposal 0001).
 - A check that parses every example and every code block of the documentation, in CI.
 
-Not done: no processor exists. Nothing has been evaluated, so the semantics are untested
-beyond the grammar. The additions of 0.3 have not been audited.
+- A reference processor (`processor/`): Level 0, Level 1 and most of Level 2, with
+  102 tests. It evaluates and draws all seven examples and writes the solved profile.
+
+Not done: `split`, `import`, counted pieces, slot joins, fit placement, perforation
+expansion, DXF export, a formatter. One implementation only.
 
 ## Milestones
 
@@ -35,7 +38,7 @@ beyond the grammar. The additions of 0.3 have not been audited.
 
 | Item | Target | Note |
 |---|---|---|
-| Audit of 0.3 | 0.3 | The additions of 0.3 and the fixes from the 0.2 audit have not been audited. |
+| Finish the reference processor | 0.3 | `split`, `import`, counted pieces, slot joins, fit placement, perforation expansion. |
 | Migration tooling | 0.4 | Convert drawings of loose lines to the solved profile, and lift them to parametric programs; an equivalence test per template. |
 | Confirm chapter 13 against ISO 19593-1 and the CFF2 and DDES specifications | 0.3 | Then make it normative. |
 | Thickness-aware verification | 0.3 | Optional level above the reference model. |

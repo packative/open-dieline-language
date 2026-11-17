@@ -5,8 +5,9 @@ the fold lines between them, the cuts, creases, perforations and half cuts in th
 the material, and how the flat blank folds into its shape. A processor computes the exact
 die drawing and the folded model from it.
 
-Status: **draft 0.3**. The language is being specified; there is no reference
-implementation yet. See [`ROADMAP.md`](ROADMAP.md).
+Status: **draft 0.3**. The language is being specified. A reference processor in
+[`processor/`](processor/README.md) evaluates programs to JSON, SVG and the solved
+profile; it is a draft too. See [`ROADMAP.md`](ROADMAP.md).
 
 ```odl
 odl 0.3
@@ -66,13 +67,17 @@ design sleeve "Open-ended sleeve" {
 | [`tests/invalid/`](tests/invalid) | Programs the grammar must reject |
 | [`mkdocs.yml`](mkdocs.yml), [`tools/docs_hooks.py`](tools/docs_hooks.py) | Site build; writes `llms.txt`, `llms-full.txt` and a Markdown copy of every page |
 | [`AGENTS.md`](AGENTS.md) | Entry point for AI agents working with ODL or in this repository |
+| [`processor/`](processor/README.md) | The reference processor: Python package `odl`, command line, tests |
 | [`tools/check.py`](tools/check.py) | Parses every example and every code block of the documentation |
+| [`tools/build_figures.py`](tools/build_figures.py) | Draws the figures of the documentation with the processor |
 
 ## Build and check
 
 ```sh
 pip install -r tools/requirements.txt
 python tools/check.py        # grammar against examples and documentation
+python -m pytest processor/tests -q
+python -m odl resolve examples/00-sleeve.odl --svg sleeve.svg   # after: pip install ./processor
 mkdocs serve                 # documentation at http://localhost:8000
 ```
 

@@ -23,7 +23,8 @@ description: "Frames, panels, attaching a panel to an edge or to part of one, sh
   everywhere else, including the `along` path of a `hinge`. A selector such as
   `front.center` denotes a fixed position on the blank and is converted into the current
   frame automatically, so `front.center + (0mm, 10mm)` means "10 mm up from the centre
-  of `front`".
+  of `front`". Once evaluated, a point is a position on the blank: a `let` that holds
+  one denotes the same position wherever it is used later.
 
 ## 5.2 Panels
 
@@ -103,8 +104,8 @@ whose two end points coincide has no direction and cannot be a hinge (E307).
 `from a to b` needs `0 <= a < b <= length` of the edge (E312).
 
 A panel MUST NOT overlap another panel of its piece in the flat blank (E302). Two panels
-overlap when their interiors share an area; touching along edges or at points is not
-overlap.
+overlap when their interiors share an area larger than the drawing `tolerance` times half
+the perimeter of the smaller panel; touching along edges or at points is not overlap.
 
 ## 5.4 Shape functions
 
@@ -115,7 +116,7 @@ Closed shapes:
 | `rect(w, h, round: r, chamfer: c, origin: corner)` | Rectangle. `round` or `chamfer` treats all four corners; `r` and `c` are at most half the shorter side (E303). | Lower-left corner; `origin: center` puts it at the centre. |
 | `circle(d)` | Circle of diameter `d`. | Centre. |
 | `ellipse(w, h)` | Ellipse. | Centre. |
-| `slot(w, h)` | Obround: a `w` × `h` rectangle with semicircular ends on the shorter sides. | Centre. |
+| `slot(w, h)` | Obround, `w` × `h` overall: a rectangle whose two shorter sides are replaced by semicircles. | Centre. |
 | `polygon(n, d)` | Regular polygon, `n` sides, circumscribed diameter `d`, one vertex on the +y axis. | Centre. |
 | `path { ... }` | Any outline (5.5). | As written. |
 
@@ -178,7 +179,8 @@ options  = [ "as" NAME ] [ "kind" kind ] [ "fillet" length | "chamfer" length ]
       positive for counter-clockwise. `cw`, `ccw` and `large` MUST NOT be given (E303).
 - `curve to` draws a cubic Bézier segment with two control points.
 - `close` draws a straight segment back to the start and makes the path closed; when the
-  path is already at its start, `close` adds no segment. A path without `close` is open.
+  path is already at its start, `close` adds no segment, a name on it is ignored, and a
+  `fillet` or `chamfer` on it treats the corner between the last and the first segment. A path without `close` is open.
 - `fillet r` rounds, and `chamfer c` cuts, the corner at the **end** of the segment,
   where it meets the next one (after `close`: the corner at the start point). The
   fillet is the arc of radius `r` tangent to both segments; the chamfer cuts each by

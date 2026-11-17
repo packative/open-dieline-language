@@ -10,7 +10,7 @@ what draft 0.3 added.
 <figure class="odl-figure" markdown>
 ![Flat layout of the counter tray](../assets/figures/example-06-flat.svg)
 <figcaption>Flat layout at the default parameter values. <span class="odl-legend-cut">Red</span>: cut.
-<span class="odl-legend-crease">Blue, dashed</span>: fold line. Illustration; not the output of a processor.</figcaption>
+<span class="odl-legend-crease">Blue, dashed</span>: fold line. Drawn by the reference processor from the program below.</figcaption>
 </figure>
 
 ## What It Shows

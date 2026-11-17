@@ -183,7 +183,8 @@ positions of the reference model and the tolerance `τ` of the join.
 1. the two panels are parallel within 1°;
 2. their inside normals are opposite when the two named faces are of the same kind
    (`inside` to `inside`, `outside` to `outside`), and equal when they differ;
-3. the distance between their planes is at most `τ`;
+3. the distance between their planes is at most `τ`, taken as the mean distance of the
+   vertices of the second panel from the plane of the first;
 4. their projections onto one plane overlap in an area of more than `τ²`.
 
 **Edge join**

@@ -31,25 +31,24 @@ its `description`.
 2. Pick the closest [example](../examples/index.md) and follow its structure and names.
 3. State intent, not coordinates: parameters, panels attached by edge, expressions over
    the material. Let the processor compute positions.
-4. Parse the result with the grammar before returning it. A parse error gives the line,
-   the column and the tokens that were expected.
+4. Evaluate the result with the reference processor before returning it. A diagnostic
+   gives a code, the position, the entities involved and, for a failed check, the values
+   of both sides. Repair and evaluate again.
 5. Add `require` for the valid range of inputs and `check` for what must hold in the
-   result, so that a processor can report a wrong design instead of drawing it.
+   result. Then try the ends of the parameter ranges: a design that is valid at its
+   defaults often fails at an extreme.
 
 ```python
-from lark import Lark
-from lark.exceptions import LarkError
+import odl
 
-parser = Lark(open("grammar/odl.lark").read(), parser="lalr", lexer="basic", maybe_placeholders=False)
-
-def parse_odl(source: str) -> str | None:
-    """Return None when the program parses, else the error text to repair from."""
-    try:
-        parser.parse(source)
-        return None
-    except LarkError as error:
-        return str(error)
+def evaluate(source: str, params: dict | None = None) -> list[str]:
+    """Return the diagnostics of a program; an empty list means it is valid."""
+    result = odl.resolve(source, params=params)
+    return [f"{d.get('line')}:{d.get('column')}: {d['code']} {d['message']}" for d in result["diagnostics"]]
 ```
+
+`odl.to_svg(result)` draws the blank, so a model that can see images can check its own
+work. See [Reference Processor](../reference/processor.md).
 
 ## Naming Conventions
 
@@ -76,14 +75,13 @@ for others.
 
 ## What You Cannot Rely On Yet
 
-- **There is no processor.** Nothing evaluates a program today. Parsing proves syntax
-  only: names, units, selectors and geometry are not checked. Say so when you return ODL.
-- **The grammar accepts more than the language allows.** It cannot enforce
-  declare-before-use, types or dimensions. Follow the Spec Card, not only the grammar.
-- **Draft 0.3 is unproven.** Its rules were reviewed and revised, but not yet exercised
-  by an implementation. Read [Known Issues](../project/known-issues.md).
-- **The newest constructs are the least checked.** What draft 0.3 added (mirror,
-  fillets, `follow`, tables, translations) has been through the grammar only.
+- **The processor is a draft.** It evaluates Level 0 and Level 1 and verifies most joins.
+  It does not implement `split`, `import`, counted pieces, slot joins or fit placement;
+  those raise `X-UNSUPPORTED` or are recorded unverified. Say what was and was not
+  checked when you return ODL.
+- **The grammar alone proves little.** It cannot enforce declare-before-use, types or
+  dimensions. Evaluate, do not only parse.
+- **Draft 0.3 is young.** Read [Known Issues](../project/known-issues.md).
 
 ## Constrained Decoding
 
@@ -100,8 +98,8 @@ Follow the Spec Card exactly. Use only statements, kinds and functions listed th
 State parameters with units, ranges and defaults. Attach panels by edge; do not compute
 coordinates that an expression or a selector can state. Name panels front, right, back,
 left, glue_flap unless the design needs others. Add require and check statements.
-Return one complete program starting with "odl 0.3". No processor exists yet: say that
-the program was parsed, not evaluated.
+Return one complete program starting with "odl 0.3". Say whether it was evaluated with
+the reference processor, and with which parameter values.
 
 <spec card>
 ```

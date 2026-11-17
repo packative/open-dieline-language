@@ -26,7 +26,7 @@ process {
 | `perf_cut`, `perf_tie` | length | none | Lengths a `perf` line takes when it states none (6.1). |
 | `perf_crease_cut`, `perf_crease_crease` | length | none | Lengths a `perf_crease` line takes when it states none. |
 | `nick_width` | length | none | Width of a nick or bridge that does not state its own (6.4). |
-| `min_cut_crease_gap` | length | none | If set, an implicit check `min_gap(cut, crease) >= value` on every piece. |
+| `min_cut_fold_gap` | length | none | If set, an implicit check `min_gap(cut, fold_line) >= value` on every piece (8.3). |
 | `bleed` | length | none | Print bleed beyond the cut outline. |
 | `safety` | length | none | Distance print content keeps from cuts and creases. |
 | `print_face` | `outside`, `inside`, `both`, `none` | `outside` | Printed face of the board. |

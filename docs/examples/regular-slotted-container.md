@@ -9,7 +9,7 @@ A corrugated shipping case: four walls, a glue flap, and four flaps at the top a
 <figure class="odl-figure" markdown>
 ![Flat layout of the regular slotted container](../assets/figures/example-01-flat.svg)
 <figcaption>Flat layout at the default parameter values. <span class="odl-legend-cut">Red</span>: cut.
-<span class="odl-legend-crease">Blue, dashed</span>: crease. Illustration; not the output of a processor.</figcaption>
+<span class="odl-legend-crease">Blue, dashed</span>: crease. Drawn by the reference processor from the program below.</figcaption>
 </figure>
 
 ## What It Shows

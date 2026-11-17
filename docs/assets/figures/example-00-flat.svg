@@ -1,21 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4.2 -4.2 260.0 68.4" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif" role="img">
-<path d="M12.00,0.00 L102.00,0.00 L102.00,60.00 L12.00,60.00 L12.00,0.00Z M75.76,44.99 L76.02,44.97 L76.28,44.92 L76.54,44.86 L76.79,44.79 L77.03,44.70 L77.27,44.59 L77.50,44.46 L77.72,44.33 L77.94,44.17 L78.14,44.01 L78.33,43.83 L78.51,43.64 L78.67,43.44 L78.83,43.22 L78.96,43.00 L79.09,42.77 L79.20,42.53 L79.29,42.29 L79.36,42.04 L79.42,41.78 L79.47,41.52 L79.49,41.26 L79.50,41.00 L79.50,19.00 L79.49,18.74 L79.47,18.48 L79.42,18.22 L79.36,17.96 L79.29,17.71 L79.20,17.47 L79.09,17.23 L78.96,17.00 L78.83,16.78 L78.67,16.56 L78.51,16.36 L78.33,16.17 L78.14,15.99 L77.94,15.83 L77.72,15.67 L77.50,15.54 L77.27,15.41 L77.03,15.30 L76.79,15.21 L76.54,15.14 L76.28,15.08 L76.02,15.03 L75.76,15.01 L75.50,15.00 L38.50,15.00 L38.24,15.01 L37.98,15.03 L37.72,15.08 L37.46,15.14 L37.21,15.21 L36.97,15.30 L36.73,15.41 L36.50,15.54 L36.28,15.67 L36.06,15.83 L35.86,15.99 L35.67,16.17 L35.49,16.36 L35.33,16.56 L35.17,16.78 L35.04,17.00 L34.91,17.23 L34.80,17.47 L34.71,17.71 L34.64,17.96 L34.58,18.22 L34.53,18.48 L34.51,18.74 L34.50,19.00 L34.50,41.00 L34.51,41.26 L34.53,41.52 L34.58,41.78 L34.64,42.04 L34.71,42.29 L34.80,42.53 L34.91,42.77 L35.04,43.00 L35.17,43.22 L35.33,43.44 L35.49,43.64 L35.67,43.83 L35.86,44.01 L36.06,44.17 L36.28,44.33 L36.50,44.46 L36.73,44.59 L36.97,44.70 L37.21,44.79 L37.46,44.86 L37.72,44.92 L37.98,44.97 L38.24,44.99 L38.50,45.00 L75.50,45.00 L75.76,44.99Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.48" stroke-linejoin="round"/>
-<path d="M102.00,0.00 L102.00,60.00 L132.00,60.00 L132.00,0.00 L102.00,0.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.48" stroke-linejoin="round"/>
-<path d="M132.00,0.00 L132.00,60.00 L222.00,60.00 L222.00,0.00 L132.00,0.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.48" stroke-linejoin="round"/>
-<path d="M222.00,0.00 L222.00,60.00 L251.60,60.00 L251.60,0.00 L222.00,0.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.48" stroke-linejoin="round"/>
-<path d="M12.00,60.00 L12.00,0.00 L0.00,2.12 L0.00,57.88 L12.00,60.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.48" stroke-linejoin="round"/>
-<polyline points="102.00,60.00 102.00,0.00" fill="none" stroke="#f5f0ff" stroke-width="1.15"/>
-<polyline points="102.00,60.00 102.00,0.00" fill="none" stroke="#2f6bff" stroke-width="0.48" stroke-dasharray="2.40 1.44"/>
-<polyline points="132.00,60.00 132.00,0.00" fill="none" stroke="#f5f0ff" stroke-width="1.15"/>
-<polyline points="132.00,60.00 132.00,0.00" fill="none" stroke="#2f6bff" stroke-width="0.48" stroke-dasharray="2.40 1.44"/>
-<polyline points="222.00,60.00 222.00,0.00" fill="none" stroke="#f5f0ff" stroke-width="1.15"/>
-<polyline points="222.00,60.00 222.00,0.00" fill="none" stroke="#2f6bff" stroke-width="0.48" stroke-dasharray="2.40 1.44"/>
-<polyline points="12.00,0.00 12.00,60.00" fill="none" stroke="#f5f0ff" stroke-width="1.15"/>
-<polyline points="12.00,0.00 12.00,60.00" fill="none" stroke="#2f6bff" stroke-width="0.48" stroke-dasharray="2.40 1.44"/>
-<text x="24.0" y="47.6" font-size="6.0" text-anchor="middle" dominant-baseline="central" fill="#5b03af">front</text>
-<text x="117.0" y="30.0" font-size="6.0" text-anchor="middle" dominant-baseline="central" fill="#5b03af">right</text>
-<text x="177.0" y="30.0" font-size="6.0" text-anchor="middle" dominant-baseline="central" fill="#5b03af">back</text>
-<text x="236.8" y="30.0" font-size="6.0" text-anchor="middle" dominant-baseline="central" fill="#5b03af">left</text>
-<text x="6.1" y="30.0" font-size="6.0" text-anchor="middle" dominant-baseline="central" fill="#5b03af" transform="rotate(-90 6.1 30.0)">glue_flap</text>
-<line x1="177.00" y1="60.00" x2="177.00" y2="0.00" stroke="#d97706" stroke-width="0.48" stroke-dasharray="1.44 0.48"/>
+<svg role="img" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 271.6 80">
+<g id="blank" transform="translate(22 70) scale(1 -1)">
+<path d="M0 0 L90 0 L90 60 L0 60 L0 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M90 0 L120 0 L120 60 L90 60 L90 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M120 0 L210 0 L210 60 L120 60 L120 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M210 0 L239.6 0 L239.6 60 L210 60 L210 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 0 L0 60 L-12 57.884 L-12 2.116 L0 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 0 L90 0" fill="none" stroke="#dc2626" stroke-width="0.52"/>
+<path d="M90 60 L0 60" fill="none" stroke="#dc2626" stroke-width="0.52"/>
+<path d="M90 0 L120 0" fill="none" stroke="#dc2626" stroke-width="0.52"/>
+<path d="M120 60 L90 60" fill="none" stroke="#dc2626" stroke-width="0.52"/>
+<path d="M120 0 L210 0" fill="none" stroke="#dc2626" stroke-width="0.52"/>
+<path d="M210 60 L120 60" fill="none" stroke="#dc2626" stroke-width="0.52"/>
+<path d="M210 0 L239.6 0 L239.6 60 L210 60" fill="none" stroke="#dc2626" stroke-width="0.52"/>
+<path d="M0 60 L-12 57.884 L-12 2.116 L0 0" fill="none" stroke="#dc2626" stroke-width="0.52"/>
+<path d="M90 0 L90 60" fill="none" stroke="#2f6bff" stroke-width="0.52" stroke-dasharray="4 2"/>
+<path d="M120 0 L120 60" fill="none" stroke="#2f6bff" stroke-width="0.52" stroke-dasharray="4 2"/>
+<path d="M210 0 L210 60" fill="none" stroke="#2f6bff" stroke-width="0.52" stroke-dasharray="4 2"/>
+<path d="M0 0 L0 60" fill="none" stroke="#2f6bff" stroke-width="0.52" stroke-dasharray="4 2"/>
+<path d="M26.5 15 L63.5 15 A4 4 0 0 1 67.5 19 L67.5 41 A4 4 0 0 1 63.5 45 L26.5 45 A4 4 0 0 1 22.5 41 L22.5 19 A4 4 0 0 1 26.5 15 Z" fill="none" stroke="#dc2626" stroke-width="0.52"/>
+<path d="M165 0 L165 60" fill="none" stroke="#f97316" stroke-width="0.52" stroke-dasharray="3 1.5"/>
+<text transform="translate(78.05 12.42) scale(1 -1)" font-size="6.47" text-anchor="middle" dominant-baseline="central" fill="#5b03af">front</text>
+<text transform="translate(105.00 30.00) scale(1 -1)" font-size="6.47" text-anchor="middle" dominant-baseline="central" fill="#5b03af">right</text>
+<text transform="translate(165.00 30.00) scale(1 -1)" font-size="6.47" text-anchor="middle" dominant-baseline="central" fill="#5b03af">back</text>
+<text transform="translate(224.80 30.00) scale(1 -1)" font-size="6.47" text-anchor="middle" dominant-baseline="central" fill="#5b03af">left</text>
+<text transform="translate(-5.93 30.00) scale(1 -1) rotate(-90)" font-size="6.47" text-anchor="middle" dominant-baseline="central" fill="#5b03af">glue_flap</text>
+</g>
 </svg>

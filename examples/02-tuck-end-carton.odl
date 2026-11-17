@@ -15,7 +15,7 @@ design tuck_end "Straight tuck end carton" {
 
   param L: length = 80mm in 20mm..400mm "Inner length"
   param W: length = 40mm in 10mm..300mm "Inner width"
-  param H: length = 120mm in 20mm..600mm "Inner height"
+  param H: length = 120mm in 30mm..600mm "Inner height"
   param window: bool = true "Die-cut window in the front panel"
   param opening: enum(tuck, tear) = tuck "How the consumer opens the pack"
   param vents: int = 0 in 0..6 "Vent holes in the back panel"
@@ -27,6 +27,8 @@ design tuck_end "Straight tuck end carton" {
   let dust_depth = min(W / 2, L / 2) - 1mm
   let glue_width = clamp(W * 0.4, 10mm, 18mm)
   let tear_height = H - 15mm
+
+  require vents == 0 or L >= vents * 12mm + 10mm "The back panel is wide enough for the vent holes"
 
   panel front: wall = rect(L, H)
   panel right: wall = extend(W) on front.right
@@ -70,7 +72,6 @@ design tuck_end "Straight tuck end carton" {
 
   nick front.bottom @ 50%
 
-  check dust_depth < L / 2 "Opposite dust flaps do not meet"
   check min_gap(cut, crease) >= 1.5mm "No cut closer than 1.5 mm to a crease it does not meet"
 
   folding erect "Erect and close" {

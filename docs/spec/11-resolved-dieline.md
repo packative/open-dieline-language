@@ -72,6 +72,9 @@ millimetres, angles degrees, times seconds. Geometry is given as segments:
 {"type": "bezier", "from": [0, 0], "c1": [10, 0], "c2": [20, 10], "to": [20, 20]}
 ```
 
+The material attribute `name` is written as `trade_name`, since `name` is the material's
+own name. An infinite number is written as the string `"infinity"`.
+
 Each fold angle carries its `source`: `authored` (written in the program), `default`
 (from a hinge `angle` attribute or flat), or `derived` (proposed by the processor, 9.2).
 
@@ -104,7 +107,7 @@ design folder "Two-panel folder, solved" {
 Canonical form, so that two processors write the same text for the same dieline:
 
 1. One `piece` block per piece, in source order; panels, then hinges, then lines, then
-   texts, then nicks, each in source order. `blank` is written explicitly.
+   texts, then dimensions, then nicks, each in source order. `blank` is written explicitly.
 2. Every panel is a free panel with its role and a `path` outline in the piece frame,
    starting at the vertex with the smallest y, then smallest x, running
    counter-clockwise; an outline without a vertex starts at its lowest point. Its frame
@@ -114,7 +117,8 @@ Canonical form, so that two processors write the same text for the same dieline:
 3. Holes and notches are already applied to outlines; a hole is written as a closed
    `draw cut` line in its panel. A drawn line keeps the start point it was written with.
 4. Coordinates are plain numbers in millimetres, rounded to the drawing `precision`,
-   without trailing zeros. Fold angles keep the `deg` suffix.
+   without trailing zeros. Fold angles keep the `deg` suffix. An arc is written with
+   `bulge`, to 12 significant digits: a radius is ill-conditioned near a semicircle.
 5. Names are written as in the resolved dieline. A declaration may therefore carry a
    qualified or indexed name: `panel top.lid = ...`, `panel flap[front] = ...` (2.7).
 6. Every hinge is written as `hinge <name>: <a> ~ <b> as <kind>`. When it does not cover
@@ -128,6 +132,14 @@ Canonical form, so that two processors write the same text for the same dieline:
    Parameters, outputs, tables, `let`, `require` and `check` are not written.
 9. Foldings are written with one `fold` per hinge and step, joins after the step they
    follow, without `if`, `all` or `defaults`.
+
+**What a round trip keeps.** Resolving the solved profile gives the same geometry,
+kinds, names of entities, attributes and foldings. It does not give back the source
+program's selectors in every case: an edge that a cut interrupted or a fillet shortened
+is written as it now is, so its `length` and `@` positions differ from the declared
+ones, and edge names that came from a followed path (`instance.label`) are not written.
+In the JSON form a word and a string are both JSON strings; a writer of the solved
+profile tells them apart by the key.
 
 The solved profile is also the target of importers: a drawing with typed lines but no
 parameters becomes a Level 0 program, which can later be raised to Level 1 by hand or by

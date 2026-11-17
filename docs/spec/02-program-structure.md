@@ -92,7 +92,8 @@ piece = "piece" NAME [ string ] [ "of" NAME ] "{" { geometry-statement | NAME ":
 
 A piece is one blank. `of` names its material; without it the piece uses the only
 material of the design, or none if the design declares none. With two or more materials
-`of` is required (E204).
+`of` is required (E204). The implicit piece cannot state `of`, so a design with several
+materials uses `piece` blocks.
 
 Geometry statements written directly in the design body belong to an implicit piece named
 `blank`. A design MUST NOT mix an implicit piece with explicit `piece` blocks (E205);
@@ -133,8 +134,9 @@ There are three kinds of name.
 2. Otherwise, a bare name that is declared is an entity.
 3. Otherwise, it is read as a word where a value of a user-declared enumeration is
    expected: as the default or override of an `enum` parameter, as an operand of `==`
-   or `!=` with a value of an `enum` type, as the key in the index of a table (3.8), and
-   as the value of an extension attribute or of an unknown metadata key. Anywhere else
+   or `!=` with a value of an `enum` type or with a value that is itself a word (an
+   attribute of a material, the kind of a hinge), as the key in the index of a table
+   (3.8), and as the value of an extension attribute or of an unknown metadata key. Anywhere else
    an undeclared name is an error (E200).
 
 Because of case 2, a program SHOULD NOT declare an entity with the name of a value of

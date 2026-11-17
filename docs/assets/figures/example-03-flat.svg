@@ -1,70 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-9.4 -9.4 581.7 238.8" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif" role="img">
-<path d="M40.00,180.00 L240.00,180.00 L240.00,40.00 L40.00,40.00 L40.00,180.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M240.00,180.00 L40.00,180.00 L40.00,220.00 L240.00,220.00 L240.00,180.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M40.00,40.00 L240.00,40.00 L240.00,0.00 L40.00,0.00 L40.00,40.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M40.00,180.00 L40.00,40.00 L0.00,40.00 L0.00,180.00 L40.00,180.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M240.00,40.00 L240.00,180.00 L280.00,180.00 L280.00,40.00 L240.00,40.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M40.00,220.00 L40.00,180.00 L17.00,184.06 L17.00,220.00 L40.00,220.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M240.00,180.00 L240.00,220.00 L263.00,220.00 L263.00,184.06 L240.00,180.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M40.00,40.00 L40.00,0.00 L17.00,0.00 L17.00,35.94 L40.00,40.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M240.00,0.00 L240.00,40.00 L263.00,35.94 L263.00,0.00 L240.00,0.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<polyline points="40.00,180.00 240.00,180.00" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="40.00,180.00 240.00,180.00" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<polyline points="240.00,40.00 40.00,40.00" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="240.00,40.00 40.00,40.00" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<polyline points="40.00,40.00 40.00,180.00" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="40.00,40.00 40.00,180.00" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<polyline points="240.00,180.00 240.00,40.00" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="240.00,180.00 240.00,40.00" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<polyline points="40.00,180.00 40.00,220.00" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="40.00,180.00 40.00,220.00" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<polyline points="240.00,220.00 240.00,180.00" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="240.00,220.00 240.00,180.00" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<polyline points="40.00,0.00 40.00,40.00" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="40.00,0.00 40.00,40.00" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<polyline points="240.00,40.00 240.00,0.00" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="240.00,40.00 240.00,0.00" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<text x="140.0" y="110.0" font-size="13.4" text-anchor="middle" dominant-baseline="central" fill="#5b03af">tray_base</text>
-<text x="140.0" y="200.0" font-size="13.4" text-anchor="middle" dominant-baseline="central" fill="#5b03af">tray_front</text>
-<text x="140.0" y="20.0" font-size="13.4" text-anchor="middle" dominant-baseline="central" fill="#5b03af">tray_back</text>
-<text x="20.0" y="110.0" font-size="13.4" text-anchor="middle" dominant-baseline="central" fill="#5b03af" transform="rotate(-90 20.0 110.0)">tray_left</text>
-<text x="260.0" y="110.0" font-size="13.4" text-anchor="middle" dominant-baseline="central" fill="#5b03af" transform="rotate(-90 260.0 110.0)">tray_right</text>
-<text x="28.7" y="201.0" font-size="5.6" text-anchor="middle" dominant-baseline="central" fill="#5b03af" transform="rotate(-90 28.7 201.0)">tray_ear_fl</text>
-<text x="251.3" y="201.0" font-size="5.6" text-anchor="middle" dominant-baseline="central" fill="#5b03af" transform="rotate(-90 251.3 201.0)">tray_ear_fr</text>
-<text x="28.7" y="19.0" font-size="5.6" text-anchor="middle" dominant-baseline="central" fill="#5b03af" transform="rotate(-90 28.7 19.0)">tray_ear_bl</text>
-<text x="251.3" y="19.0" font-size="5.6" text-anchor="middle" dominant-baseline="central" fill="#5b03af" transform="rotate(-90 251.3 19.0)">tray_ear_br</text>
-<path d="M335.00,195.00 L537.90,195.00 L537.90,52.10 L335.00,52.10 L335.00,195.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M537.90,195.00 L335.00,195.00 L335.00,220.00 L537.90,220.00 L537.90,195.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M335.00,52.10 L537.90,52.10 L537.90,27.10 L335.00,27.10 L335.00,52.10Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M310.00,52.10 L335.00,52.10 L335.00,195.00 L310.00,195.00 L310.00,135.55 L310.29,135.54 L310.59,135.52 L310.88,135.49 L311.17,135.43 L311.46,135.37 L311.74,135.29 L312.02,135.20 L312.30,135.09 L312.57,134.97 L312.83,134.84 L313.08,134.70 L313.33,134.54 L313.57,134.37 L313.81,134.19 L314.03,134.00 L314.24,133.79 L314.45,133.58 L314.64,133.36 L314.82,133.12 L314.99,132.88 L315.15,132.63 L315.29,132.38 L315.42,132.12 L315.54,131.85 L315.65,131.57 L315.74,131.29 L315.82,131.01 L315.88,130.72 L315.94,130.43 L315.97,130.14 L315.99,129.84 L316.00,129.55 L316.00,117.55 L315.99,117.26 L315.97,116.96 L315.94,116.67 L315.88,116.38 L315.82,116.09 L315.74,115.81 L315.65,115.53 L315.54,115.25 L315.42,114.98 L315.29,114.72 L315.15,114.47 L314.99,114.22 L314.82,113.98 L314.64,113.74 L314.45,113.52 L314.24,113.31 L314.03,113.10 L313.81,112.91 L313.57,112.73 L313.33,112.56 L313.08,112.40 L312.83,112.26 L312.57,112.13 L312.30,112.01 L312.02,111.90 L311.74,111.81 L311.46,111.73 L311.17,111.67 L310.88,111.61 L310.59,111.58 L310.29,111.56 L310.00,111.55 L310.00,52.10Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M562.90,195.00 L537.90,195.00 L537.90,52.10 L562.90,52.10 L562.90,111.55 L562.61,111.56 L562.31,111.58 L562.02,111.61 L561.73,111.67 L561.44,111.73 L561.16,111.81 L560.88,111.90 L560.60,112.01 L560.33,112.13 L560.07,112.26 L559.82,112.40 L559.57,112.56 L559.33,112.73 L559.09,112.91 L558.87,113.10 L558.66,113.31 L558.45,113.52 L558.26,113.74 L558.08,113.98 L557.91,114.22 L557.75,114.47 L557.61,114.72 L557.48,114.98 L557.36,115.25 L557.25,115.53 L557.16,115.81 L557.08,116.09 L557.02,116.38 L556.96,116.67 L556.93,116.96 L556.91,117.26 L556.90,117.55 L556.90,129.55 L556.91,129.84 L556.93,130.14 L556.96,130.43 L557.02,130.72 L557.08,131.01 L557.16,131.29 L557.25,131.57 L557.36,131.85 L557.48,132.12 L557.61,132.38 L557.75,132.63 L557.91,132.88 L558.08,133.12 L558.26,133.36 L558.45,133.58 L558.66,133.79 L558.87,134.00 L559.09,134.19 L559.33,134.37 L559.57,134.54 L559.82,134.70 L560.07,134.84 L560.33,134.97 L560.60,135.09 L560.88,135.20 L561.16,135.29 L561.44,135.37 L561.73,135.43 L562.02,135.49 L562.31,135.52 L562.61,135.54 L562.90,135.55 L562.90,195.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M335.00,220.00 L335.00,195.00 L312.00,199.06 L312.00,220.00 L335.00,220.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M537.90,195.00 L537.90,220.00 L560.90,220.00 L560.90,199.06 L537.90,195.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M335.00,52.10 L335.00,27.10 L312.00,27.10 L312.00,48.04 L335.00,52.10Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<path d="M537.90,27.10 L537.90,52.10 L560.90,48.04 L560.90,27.10 L537.90,27.10Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="1.08" stroke-linejoin="round"/>
-<polyline points="335.00,195.00 537.90,195.00" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="335.00,195.00 537.90,195.00" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<polyline points="537.90,52.10 335.00,52.10" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="537.90,52.10 335.00,52.10" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<polyline points="335.00,52.10 335.00,195.00" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="335.00,52.10 335.00,195.00" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<polyline points="537.90,195.00 537.90,52.10" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="537.90,195.00 537.90,52.10" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<polyline points="335.00,195.00 335.00,220.00" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="335.00,195.00 335.00,220.00" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<polyline points="537.90,220.00 537.90,195.00" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="537.90,220.00 537.90,195.00" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<polyline points="335.00,27.10 335.00,52.10" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="335.00,27.10 335.00,52.10" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<polyline points="537.90,52.10 537.90,27.10" fill="none" stroke="#f5f0ff" stroke-width="2.59"/>
-<polyline points="537.90,52.10 537.90,27.10" fill="none" stroke="#2f6bff" stroke-width="1.08" stroke-dasharray="5.40 3.24"/>
-<text x="436.4" y="123.5" font-size="13.4" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_top</text>
-<text x="436.4" y="207.5" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_front</text>
-<text x="436.4" y="39.6" font-size="12.5" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_back</text>
-<text x="322.9" y="123.5" font-size="13.4" text-anchor="middle" dominant-baseline="central" fill="#5b03af" transform="rotate(-90 322.9 123.5)">lid_left</text>
-<text x="550.0" y="123.6" font-size="13.4" text-anchor="middle" dominant-baseline="central" fill="#5b03af" transform="rotate(-90 550.0 123.6)">lid_right</text>
-<text x="323.8" y="208.5" font-size="3.6" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_ear_fl</text>
-<text x="549.1" y="208.5" font-size="3.6" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_ear_fr</text>
-<text x="323.8" y="38.6" font-size="3.6" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_ear_bl</text>
-<text x="549.1" y="38.6" font-size="3.6" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_ear_br</text>
+<svg role="img" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 572.9 240">
+<g id="tray" transform="translate(50 190) scale(1 -1)">
+<path d="M0 0 L200 0 L200 140 L0 140 L0 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 -40 L200 -40 L200 0 L0 0 L0 -40 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 140 L200 140 L200 180 L0 180 L0 140 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M-40 0 L0 0 L0 140 L-40 140 L-40 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M200 0 L240 0 L240 140 L200 140 L200 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M-23 -40 L0 -40 L0 0 L-23 -4.056 L-23 -40 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M200 -40 L223 -40 L223 -4.056 L200 0 L200 -40 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 140 L0 180 L-23 180 L-23 144.056 L0 140 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M200 140 L223 144.056 L223 180 L200 180 L200 140 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 -40 L200 -40" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M200 180 L0 180" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M-40 0 L0 0" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M0 140 L-40 140 L-40 0" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M200 0 L240 0 L240 140 L200 140" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M-23 -40 L0 -40" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M0 0 L-23 -4.056 L-23 -40" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M200 -40 L223 -40 L223 -4.056 L200 0" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M0 180 L-23 180 L-23 144.056 L0 140" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M200 140 L223 144.056 L223 180 L200 180" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M0 0 L200 0" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<path d="M0 140 L200 140" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<path d="M0 0 L0 140" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<path d="M200 0 L200 140" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<path d="M0 -40 L0 0" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<path d="M200 -40 L200 0" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<path d="M0 140 L0 180" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<path d="M200 140 L200 180" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<text transform="translate(100.00 70.00) scale(1 -1)" font-size="13.64" text-anchor="middle" dominant-baseline="central" fill="#5b03af">tray_base</text>
+<text transform="translate(100.00 -20.00) scale(1 -1)" font-size="13.64" text-anchor="middle" dominant-baseline="central" fill="#5b03af">tray_front</text>
+<text transform="translate(100.00 160.00) scale(1 -1)" font-size="13.64" text-anchor="middle" dominant-baseline="central" fill="#5b03af">tray_back</text>
+<text transform="translate(-20.00 70.00) scale(1 -1) rotate(-90)" font-size="13.64" text-anchor="middle" dominant-baseline="central" fill="#5b03af">tray_left</text>
+<text transform="translate(220.00 70.00) scale(1 -1) rotate(-90)" font-size="13.64" text-anchor="middle" dominant-baseline="central" fill="#5b03af">tray_right</text>
+<text transform="translate(-11.30 -21.00) scale(1 -1) rotate(-90)" font-size="5.62" text-anchor="middle" dominant-baseline="central" fill="#5b03af">tray_ear_fl</text>
+<text transform="translate(211.30 -21.00) scale(1 -1) rotate(-90)" font-size="5.62" text-anchor="middle" dominant-baseline="central" fill="#5b03af">tray_ear_fr</text>
+<text transform="translate(-11.30 161.00) scale(1 -1) rotate(-90)" font-size="5.62" text-anchor="middle" dominant-baseline="central" fill="#5b03af">tray_ear_bl</text>
+<text transform="translate(211.30 161.00) scale(1 -1) rotate(-90)" font-size="5.62" text-anchor="middle" dominant-baseline="central" fill="#5b03af">tray_ear_br</text>
+</g>
+<g id="lid" transform="translate(335 177.9) scale(1 -1)">
+<path d="M0 0 L202.9 0 L202.9 142.9 L0 142.9 L0 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 -25 L202.9 -25 L202.9 0 L0 0 L0 -25 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 142.9 L202.9 142.9 L202.9 167.9 L0 167.9 L0 142.9 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M-25 0 L0 0 L0 142.9 L-25 142.9 L-25 83.45 A6 6 0 0 0 -19 77.45 L-19 65.45 A6 6 0 0 0 -25 59.45 L-25 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M202.9 0 L227.9 0 L227.9 59.45 A6 6 0 0 0 221.9 65.45 L221.9 77.45 A6 6 0 0 0 227.9 83.45 L227.9 142.9 L202.9 142.9 L202.9 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M-23 -25 L0 -25 L0 0 L-23 -4.056 L-23 -25 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M202.9 -25 L225.9 -25 L225.9 -4.056 L202.9 0 L202.9 -25 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 142.9 L0 167.9 L-23 167.9 L-23 146.956 L0 142.9 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M202.9 142.9 L225.9 146.956 L225.9 167.9 L202.9 167.9 L202.9 142.9 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 -25 L202.9 -25" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M202.9 167.9 L0 167.9" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M-25 0 L0 0" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M0 142.9 L-25 142.9 L-25 83.45 A6 6 0 0 0 -19 77.45 L-19 65.45 A6 6 0 0 0 -25 59.45 L-25 0" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M202.9 0 L227.9 0 L227.9 59.45 A6 6 0 0 0 221.9 65.45 L221.9 77.45 A6 6 0 0 0 227.9 83.45 L227.9 142.9 L202.9 142.9" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M-23 -25 L0 -25" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M0 0 L-23 -4.056 L-23 -25" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M202.9 -25 L225.9 -25 L225.9 -4.056 L202.9 0" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M0 167.9 L-23 167.9 L-23 146.956 L0 142.9" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M202.9 142.9 L225.9 146.956 L225.9 167.9 L202.9 167.9" fill="none" stroke="#dc2626" stroke-width="1.1"/>
+<path d="M0 0 L202.9 0" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<path d="M0 142.9 L202.9 142.9" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<path d="M0 0 L0 142.9" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<path d="M202.9 0 L202.9 142.9" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<path d="M0 -25 L0 0" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<path d="M202.9 -25 L202.9 0" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<path d="M0 142.9 L0 167.9" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<path d="M202.9 142.9 L202.9 167.9" fill="none" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 2"/>
+<text transform="translate(101.45 71.45) scale(1 -1)" font-size="13.64" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_top</text>
+<text transform="translate(101.45 -12.50) scale(1 -1)" font-size="12.50" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_front</text>
+<text transform="translate(101.45 155.40) scale(1 -1)" font-size="12.50" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_back</text>
+<text transform="translate(-12.14 71.45) scale(1 -1) rotate(-90)" font-size="13.64" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_left</text>
+<text transform="translate(215.04 71.45) scale(1 -1) rotate(-90)" font-size="13.64" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_right</text>
+<text transform="translate(-11.16 -13.48) scale(1 -1)" font-size="3.55" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_ear_fl</text>
+<text transform="translate(214.06 -13.48) scale(1 -1)" font-size="3.55" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_ear_fr</text>
+<text transform="translate(-11.16 156.38) scale(1 -1)" font-size="3.55" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_ear_bl</text>
+<text transform="translate(214.06 156.38) scale(1 -1)" font-size="3.55" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lid_ear_br</text>
+</g>
 </svg>

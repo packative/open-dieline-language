@@ -20,14 +20,19 @@ On the published site the same content is at `llms.txt` (index), `llms-full.txt`
 
 Facts to keep in mind:
 
-- No processor exists. A program can be parsed, not evaluated. Say so when you return ODL.
-- Parse with `grammar/odl.lark` (Lark, `parser="lalr"`, `lexer="basic"`).
+- Evaluate what you write with the reference processor in `processor/`:
+  `python -m odl check file.odl` (from `processor/`, or after `pip install ./processor`).
+  It is a draft: `processor/README.md` lists what it does not support.
+- The grammar is `grammar/odl.lark` (Lark, `parser="lalr"`, `lexer="basic"`).
 - Use only statements, kinds and functions that the Spec Card lists.
 
 ## Changing This Repository
 
 - `python tools/check.py` must pass: it parses every example, rejects every file in
   `tests/invalid/`, and parses every `odl` code block in `docs/` and `README.md`.
+- `python -m pytest processor/tests -q` must pass. A change to the meaning of the
+  language changes the processor and its tests in the same change.
+- The figures are drawn by `python tools/build_figures.py`; run it after changing an example.
 - `mkdocs build --strict` must pass. Every page needs a `description` in its front matter.
 - A change to the language updates the chapter in `docs/spec/`, `grammar/odl.lark` if
   syntax changes, an example or code block that uses it, `docs/agents/spec-card.md`,

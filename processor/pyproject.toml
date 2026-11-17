@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "odl-processor"
+version = "0.3.0.dev0"
+description = "Reference processor for ODL - Open Dieline Language, draft 0.3"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = ["lark>=1.1", "shapely>=2", "numpy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+odl = "odl.cli:main"
+
+[tool.setuptools]
+packages = ["odl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

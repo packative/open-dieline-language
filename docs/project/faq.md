@@ -25,8 +25,9 @@ I/O, and can be checked before anything is drawn.
 
 ## Can I Use It Today?
 
-You can write programs and check that they parse. You cannot evaluate them: there is no
-reference processor yet. See the [Roadmap](roadmap.md).
+Yes, as a draft. You can write programs and evaluate them with the
+[reference processor](../reference/processor.md), which gives the drawing as JSON, as
+SVG, or as ODL with explicit coordinates. Some constructs are not implemented yet.
 
 ## Does ODL Do Sheet Layout or 3D Rendering?
 

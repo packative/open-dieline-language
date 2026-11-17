@@ -32,8 +32,8 @@ and every panel follows.
 <figure class="odl-figure" markdown>
 ![Flat layout of the sleeve: four walls in a row, a glue flap, a window in the front and a tear line in the back](assets/figures/example-00-flat.svg)
 <figcaption>The flat blank this program describes. <span class="odl-legend-cut">Red</span>: cut.
-<span class="odl-legend-crease">Blue, dashed</span>: crease. Orange: perforation. Illustration drawn from the
-program's rules by hand; ODL has no reference processor yet.</figcaption>
+<span class="odl-legend-crease">Blue, dashed</span>: crease. Orange: perforation. Drawn by the reference
+processor from this program.</figcaption>
 </figure>
 
 ## What the Language Covers
@@ -89,9 +89,10 @@ become programs too.
 
 ## Status
 
-ODL is a draft. The specification, the grammar, the schema and the examples exist. A
-reference processor does not: programs can be parsed today, not yet evaluated. The
+ODL is a draft. The specification, the grammar, the schema, the examples and a
+[reference processor](reference/processor.md) exist: a program can be parsed, evaluated
+and drawn today. The processor is a draft too and does not cover everything. The
 [Roadmap](project/roadmap.md) lists what comes next and the
-[Known Issues](project/known-issues.md) page lists what is wrong in this draft.
+[Known Issues](project/known-issues.md) page lists the limits of this draft.
 
 ODL is published by Packative under the Apache License 2.0.

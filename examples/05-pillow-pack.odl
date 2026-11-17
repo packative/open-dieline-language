@@ -12,6 +12,7 @@ design pillow "Pillow pack" {
   material board = folding_boxboard { caliper: 0.35mm  grain: y }
 
   require sag <= W / 4 "The end creases are shallow arcs"
+  require 2 * sag < L "The two end creases do not meet"
 
   let k = 2 * sag / W                 # bulge of an arc with chord W and depth sag
 
