@@ -81,18 +81,16 @@ The reference model treats the board as having no thickness.
 5. Closing hinges are not driven. A `fold` that names one states the angle it must have;
    a Level 2 processor verifies it (E420).
 
-**Curved hinges.** The axis of a curved hinge is its chord, and its angle is measured
-about the chord. Steps 2 to 4 apply with `u` along the chord. This places everything
-behind the hinge. The two panels that meet at a curved hinge are not rigid: each bends
-into a developable surface that follows the crease. A processor that shows the folded
-shape SHOULD bend them; one that does not shows them flat, turned about the chord. Both
-are conforming. The **sagitta** of the hinge, the largest distance between the curve and
-its chord, bounds the difference between the two.
+**Curved hinges.** A fold angle on a curved hinge is a statement of intent: the angle
+the designer wants between the two panels at the crease. PDL records it and defines no
+folded shape for it. Board folded along a curved crease bends, and how that shape is
+computed or shown is outside the language (0.3). The reference model above applies to
+straight hinges only: a panel that hangs from a curved hinge, and everything behind it
+in the fold tree, has no position in the reference model.
 
-**Board thickness.** Real board bends around a radius. A processor MAY show each fold as
-an arc with inner radius `bend_radius` (4.2), so that a 180° fold leaves a gap of twice
-that radius between the inside faces. This is a presentation of the same folding and
-MUST NOT change the flat geometry or the meaning of an angle.
+**Board thickness.** The reference model has none. How a tool shows thickness and bend
+radius is outside the language; `caliper` and `bend_radius` (4.2) are the data it has
+to work with. No presentation may change the flat geometry or the meaning of an angle.
 
 **Fold direction and kinds.** A `half_cut` hinge is meant to fold away from the cut
 face, and a `crease` away from its bead: with the default `side: outside`, toward the
@@ -136,9 +134,8 @@ At the end of each step a Level 2 processor verifies every join in effect:
 3. their distance is at most the folding `tolerance`;
 4. their projections onto each other overlap in more than a point.
 
-For a panel that borders a curved hinge, the tolerance of rules 1 and 3 is widened by
-the sagitta of that hinge (and 1° becomes the angle that sagitta subtends over the
-chord), because the reference model keeps a bent panel flat. A join that fails is
+A join that involves a panel without a position in the reference model (9.4, curved
+hinges) is not verified; it is recorded as unverified (W423). A join that fails is
 reported (E421) with the step and the measured distance. A
 processor SHOULD also report panels that pass through each other in the final state
 (W422), apart from panels in a join.

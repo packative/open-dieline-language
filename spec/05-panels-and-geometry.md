@@ -175,8 +175,8 @@ A hinge is a fold line shared by exactly two panels. There are three ways to get
 
 **Curved hinges.** A curved hinge is one circular arc or one cubic Bézier segment that
 does not cross its own chord and has no inflection (E307). Board folded along a curved
-crease does not stay flat: the panels on both sides bend. Chapter 9.4 says how PDL folds
-it.
+crease does not stay flat. PDL records the crease and its fold angle; the folded shape
+is outside the language (9.4).
 
 Hinge attributes:
 

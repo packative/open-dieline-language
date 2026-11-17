@@ -74,4 +74,4 @@ python tools/check.py
 
 ## License
 
-MIT. Copyright (c) 2026 PROVOTIVE CO., LTD. See [`LICENSE`](LICENSE).
+Apache License 2.0. Copyright 2026 PROVOTIVE CO., LTD. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).

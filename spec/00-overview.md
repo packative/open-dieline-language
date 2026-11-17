@@ -32,14 +32,24 @@ line typed by its manufacturing operation and every fold carrying its angle and 
 7. **Round-trippable.** The resolved dieline is itself valid PDL (the *solved profile*),
    so any drawing, imported or computed, has a PDL form.
 
-## 0.3 Non-goals
+## 0.3 Scope and non-goals
 
-- Artwork and print content. PDL marks where print may go; it does not carry graphics.
-- Sheet imposition (nesting several blanks on a sheet). PDL describes one design.
-- Physical simulation. PDL states the folding sequence and the joins; whether the board
-  cracks or the glue holds is for tools that consume PDL.
-- A general-purpose programming language. There are no user functions, no I/O, no strings
-  to compute with.
+PDL is a language definition: what a program may say and what it means. It is meant to
+be read and written by CAD systems and other tools. How a tool draws, renders, lays out
+or manufactures what a program describes is that tool's business.
+
+Outside the language:
+
+- **Sheet layout.** Placing blanks on a sheet, step and repeat, nesting, die-board and
+  stripping tools. PDL describes one design; each CAD system handles layout itself.
+- **3D presentation.** PDL states which hinge folds, by what angle and in what order
+  (chapter 9). It does not define meshes, board thickness in 3D, the bent shape of board
+  at a curved crease, animation or rendering.
+- **Artwork and print content.** PDL marks where print may go; it does not carry graphics.
+- **Physical simulation.** Whether the board cracks or the glue holds is for tools that
+  consume PDL.
+- **A general-purpose programming language.** There are no user functions, no I/O, no
+  strings to compute with.
 
 ## 0.4 Conformance levels
 

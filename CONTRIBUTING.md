@@ -22,6 +22,10 @@ The language is a draft. Until 1.0, any part of it may change.
 - Use the terms of chapter 0.5. One term per concept.
 - State requirements with MUST, SHOULD and MAY. Give every new error a code in chapter 12.
 
+## License of contributions
+
+Contributions are accepted under the Apache License 2.0, the license of this repository.
+
 ## Versioning
 
 `major.minor`. Before 1.0, a minor version may break programs. From 1.0, a minor version

@@ -48,6 +48,7 @@ do not. A processor MAY add its own diagnostics with codes outside the ranges be
 | W401 | Unknown material class. |
 | W410 | A folding names a panel or hinge that does not exist for the current parameter values. |
 | W420 | A hinge folds against the direction its kind is made for. |
+| W423 | A join is not verified because one of its panels hangs behind a curved hinge. |
 | W422 | Two panels pass through each other in the final state (Level 2). |
 
 ## 12.3 Reporting

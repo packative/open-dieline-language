@@ -12,7 +12,8 @@ First draft of the language.
 - Components with exported entities; loops and conditions.
 - Foldings: steps, signed angles, joins, multi-piece fits; reference kinematics.
 - Resolved dieline (JSON Schema) and the solved profile.
-- Curved hinges (one arc or Bézier segment) with a chord-based folding model.
+- Curved hinges (one arc or Bézier segment); their fold angle is recorded, their folded
+  shape is outside the language.
 - Loops over lists of panels, with entity-indexed names (`top[front]`).
 - Placement rules for every `fit` relation; layout rule for dashed line kinds.
 - Normative Lark grammar, five examples, negative samples and a grammar check.
