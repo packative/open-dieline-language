@@ -282,14 +282,24 @@ class Evaluator(ExprMixin, FoldingMixin):
         value = self.coerce(value, tnode, f"parameter `{name}`", node, "E201")
         entry = {"type": t}
         if lo is not None:
-            lo_v = self.coerce(self.ev(lo), tnode, f"the range of `{name}`", lo, "E203")
-            hi_v = self.coerce(self.ev(hi), tnode, f"the range of `{name}`", hi, "E203")
+            def bound(b):
+                # a bound is an expression, or `*` for an open side (3.3)
+                inner = b.ch[0] if b.kind == "bound" else b
+                if inner.kind == "op":
+                    if inner.ch != "*":
+                        self.fail("E100", "an open side of a range is written `*`", b)
+                    return None
+                return self.coerce(self.ev(inner), tnode, f"the range of `{name}`", inner, "E203")
+            lo_v, hi_v = bound(lo), bound(hi)
             if not isinstance(value, Q):
                 self.fail("E203", f"a parameter of type {t} has no range", node)
-            if V.compare("<", value, lo_v, self.tol) or V.compare(">", value, hi_v, self.tol):
-                self.fail("E201", f"parameter `{name}` = {value!r} is outside its range {lo_v!r}..{hi_v!r}", node,
-                          values={"value": self.to_json(value), "range": [self.to_json(lo_v), self.to_json(hi_v)]})
-            entry["range"] = [self.to_json(lo_v), self.to_json(hi_v)]
+            if (lo_v is not None and V.compare("<", value, lo_v, self.tol)) or \
+                    (hi_v is not None and V.compare(">", value, hi_v, self.tol)):
+                shown = f"{lo_v!r}" if lo_v is not None else "*", f"{hi_v!r}" if hi_v is not None else "*"
+                self.fail("E201", f"parameter `{name}` = {value!r} is outside its range {shown[0]}..{shown[1]}", node,
+                          values={"value": self.to_json(value),
+                                  "range": [None if lo_v is None else self.to_json(lo_v), None if hi_v is None else self.to_json(hi_v)]})
+            entry["range"] = [None if lo_v is None else self.to_json(lo_v), None if hi_v is None else self.to_json(hi_v)]
         self.declare_simple(name, value, node)
         entry["value"] = self.to_json(value)
         if label is not None:

@@ -52,7 +52,7 @@ also be of type `point`, `panel`, `edge` or `material`.
 ## 3.3 Parameters
 
 ```
-param = "param" NAME ":" type "=" expr [ "in" expr ".." expr ] [ string ] [ attributes ]
+param = "param" NAME ":" type "=" expr [ "in" ( expr | "*" ) ".." ( expr | "*" ) ] [ string ] [ attributes ]
 ```
 
 ```odl
@@ -64,6 +64,7 @@ param opening: enum(tuck "Tuck end", tear "Tear open") = tuck
 - A parameter is an input of the design. A caller may override it; otherwise it takes its
   default. The default is required, so every program evaluates on its own.
 - The range is inclusive at both ends. A value outside the range is an error (E201).
+  `*` leaves a side open: `in 5mm..*` has a minimum only, `in *..50mm` a maximum only.
 - The default and the range may use literals and parameters declared earlier, nothing
   else. All parameters are bound before the rest of the body is evaluated (11.1).
 - The string is a label for user interfaces. Each value of an `enum` may have a label of

@@ -270,6 +270,20 @@ A hinge is a fold line shared by exactly two panels. Hinges have their own names
 
 Once declared, a hinge can be referred to by its name or as `a ~ b` (5.8).
 
+**Several runs between two panels.** Two panels may be joined by more than one hinge,
+each with its own name, kind and `along` path: a crease, then a perforated run, then a
+crease again, or two creases with a slit between them. The runs MUST lie on one straight
+line and MUST NOT overlap (E304). They fold as one: a `fold` that names one of them
+folds all, and two of them MUST NOT be given different angles in one step (E401).
+`a ~ b` then denotes the set of runs; where a single hinge is needed, use a name. A
+`hinge ... along` whose path lies on a hinge that already exists takes that part over,
+which is how a design changes the kind of a part of an attached panel's hinge.
+
+**A hinge on the edge of a hole.** The shared boundary may be the edge of a hole of one
+panel: a panel that stands inside a window of another, hinged to its rim. The inner
+panel is declared as a free panel and joined with `hinge`; the hole MUST have been cut
+before the hinge is declared.
+
 **Curved hinges.** A curved hinge is one circular arc or one cubic Bézier segment that
 does not cross its own chord and has no inflection (E307). Board folded along a curved
 crease does not stay flat. ODL records the crease and its fold angle; the folded shape
@@ -337,7 +351,8 @@ A processor MUST verify, for every piece:
 
 1. every panel outline is closed and simple (E301);
 2. panels do not overlap in the flat (E302);
-3. every hinge lies on the boundary of both its panels (E304);
+3. every hinge lies on the boundary of both its panels, the outline or the edge of a
+   hole (E304);
 4. the fold graph is connected (E305);
 5. linework drawn `in` a panel stays inside the piece (W310 when it does not);
 6. a drawn line of a kind that can fold does not cross a `cut` line; ending on one is

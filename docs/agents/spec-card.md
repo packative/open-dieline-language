@@ -49,7 +49,7 @@ design NAME "Title" {
 
 | Statement | Form |
 |---|---|
-| Parameter | `param NAME: TYPE = DEFAULT [in LO..HI] ["Label"] [{ role: length, group: "Size", show_when: COND }]` |
+| Parameter | `param NAME: TYPE = DEFAULT [in LO..HI]` (`*` leaves a side open: `in 5mm..*`) ` ["Label"] [{ role: length, group: "Size", show_when: COND }]` |
 | Output | `output NAME = EXPR "Label"` (a value shown read-only) |
 | Table | `table NAME { key_a: { x: 1mm }  key_b: { x: 2mm } }`, read as `NAME[enum_value].x` |
 | Types | `length angle time number int bool string enum(a "Label A", b)` |

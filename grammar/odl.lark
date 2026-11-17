@@ -34,7 +34,8 @@ drawing: "drawing" attr_block
 process: "process" attr_block
 material: "material" NAME "=" NAME attr_block?
 
-param: "param" NAME ":" type "=" expr ["in" expr ".." expr] lstring? attr_block?
+param: "param" NAME ":" type "=" expr ["in" bound ".." bound] lstring? attr_block?
+bound: expr | MUL_OP     // "*" leaves that side open: in 5mm..*
 output: "output" NAME "=" expr lstring? attr_block?
 table: "table" NAME attr_block
 type: any_name ["(" enum_item ("," enum_item)* ")"]     // "panel" and "material" are also type names

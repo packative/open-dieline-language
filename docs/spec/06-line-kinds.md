@@ -80,6 +80,11 @@ processor produces the same cuts:
 
 `emboss` is drawn as a closed shape only.
 
+**`untooled`.** An outline segment or a part of a shared boundary may have the kind
+`untooled`: no tool works there. On a free outline segment it means the board is not
+separated along it, for example where a drawing shows only part of a larger blank. It
+takes no arguments, is not a hinge, and is never written to a manufacturing file.
+
 A free outline segment with a kind other than `cut` leaves the panel attached to the
 waste or to a neighbouring blank along it. This is rarely intended; a processor SHOULD
 warn (W320).

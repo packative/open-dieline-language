@@ -56,7 +56,9 @@ Names of entities created by a component instance are written `instance.name`; i
 names are written `name[i]` or `name[entity]`. Extension attributes (2.3) and custom
 kinds (6.5) are carried unchanged.
 
-Every physical line appears once as tooling: a hinge is listed under hinges and is not
+Every physical line appears once as tooling: where the outlines of two panels run along
+each other, the two coinciding segments are one line, with the kind they both state
+(E304 when they state different kinds); a hinge is listed under hinges and is not
 repeated as a tooled segment of the two outlines it lies on. An exporter writes the
 free outline segments, the hinges and the drawn lines, and nothing twice.
 
@@ -106,8 +108,9 @@ design folder "Two-panel folder, solved" {
 
 Canonical form, so that two processors write the same text for the same dieline:
 
-1. One `piece` block per piece, in source order; panels, then hinges, then lines, then
-   texts, then dimensions, then nicks, each in source order. `blank` is written explicitly.
+1. One `piece` block per piece, in source order; panels, then holes (closed `draw cut`
+   lines), then hinges, then other lines, then texts, then dimensions, then nicks, each
+   in source order. `blank` is written explicitly.
 2. Every panel is a free panel with its role and a `path` outline in the piece frame,
    starting at the vertex with the smallest y, then smallest x, running
    counter-clockwise; an outline without a vertex starts at its lowest point. Its frame

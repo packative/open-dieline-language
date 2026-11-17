@@ -27,6 +27,15 @@ Added:
 - Reserved words: `about`, `chamfer`, `dimension`, `fillet`, `follow`, `group`,
   `mirror`, `mirrored`, `output`, `reversed`, `table`.
 
+For designs taken over from other systems:
+
+- Several hinges between the same two panels (crease, perforation, crease on one line).
+- A hinge on the edge of a hole: a panel inside a window of another.
+- Kind `untooled` for an outline segment no tool works on.
+- Folding attribute `verify: false`: a recorded folding that is not checked.
+- One-sided parameter ranges: `in 5mm..*`, `in *..50mm`.
+- Coinciding outline segments of two panels are one line.
+
 Reference processor (new, in `processor/`):
 
 - Python package `odl`: `resolve`, `to_svg`, `to_solved`; command line `python -m odl`.

@@ -34,7 +34,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E301 | A panel outline is not closed or crosses itself. |
 | E302 | Two panels of a piece overlap in the flat. |
 | E303 | A shape function cannot build its shape from the given values. |
-| E304 | A hinge does not lie on the boundary of both its panels. |
+| E304 | A hinge does not lie on the boundary of both its panels; runs between two panels are not on one line or overlap; a cut removes part of a hinge; two coinciding outline segments state different kinds. |
 | E305 | The fold graph of a piece is not connected. |
 | E306 | A cut shape separates a panel into two regions. |
 | E307 | A curved hinge crosses its chord, has an inflection, or is made of more than one segment. |
@@ -44,7 +44,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E312 | A part of an edge given with `from ... to` is out of range, or overlaps the part another panel is attached to. |
 | E313 | A mirrored panel has no edge to attach to: the reflection of its hinge does not lie on one edge of the same panel. |
 | E330 | A nick is not on a `cut` line. |
-| E401 | A hinge is folded twice in one step, or a folding has two `fold all`. |
+| E401 | A hinge is folded twice in one step, two runs between the same panels get different angles, or a folding has two `fold all`. |
 | E402 | A fold angle is outside `-180deg..180deg`. |
 | E403 | A folding names a base panel twice for one piece, or a base that is not a panel. |
 | E404 | `slides_into` cannot determine the slide axis and `along` is not given. |
