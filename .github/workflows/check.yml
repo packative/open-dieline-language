@@ -11,6 +11,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r tools/requirements.txt
+      - run: pip install ./validator
+      - run: python -m pytest validator/tests -q
       - run: python tools/check.py
       - run: python -m pytest processor/tests -q
       - run: mkdocs build --strict

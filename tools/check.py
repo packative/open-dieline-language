@@ -14,8 +14,9 @@ import re
 import sys
 from pathlib import Path
 
-from lark import Lark
-from lark.exceptions import LarkError
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "validator"))
+
+import odl_lang  # noqa: E402  (the syntax checker of this repository)
 
 ROOT = Path(__file__).resolve().parent.parent
 FENCE = re.compile(r"```odl\n(.*?)```", re.S)
@@ -29,26 +30,22 @@ WRAPPERS = (
 )
 
 
-def parses(parser: Lark, text: str) -> LarkError | None:
-    try:
-        parser.parse(text)
-        return None
-    except LarkError as exc:
-        return exc
+def parses(text: str):
+    """None when the text is valid ODL syntax, else the first problem."""
+    problems = odl_lang.check(text)
+    return problems[0].format() if problems else None
 
 
 def main() -> int:
-    parser = Lark((ROOT / "grammar" / "odl.lark").read_text(encoding="utf-8"),
-                  parser="lalr", lexer="basic", maybe_placeholders=False)
     failed = 0
 
     for path in sorted((ROOT / "examples").glob("*.odl")):
-        err = parses(parser, path.read_text(encoding="utf-8"))
+        err = parses(path.read_text(encoding="utf-8"))
         failed += err is not None
         print(f"{'FAIL    ' if err else 'ok      '} {path.relative_to(ROOT)}" + (f"\n{err}" if err else ""))
 
     for path in sorted((ROOT / "tests" / "invalid").glob("*.odl")):
-        err = parses(parser, path.read_text(encoding="utf-8"))
+        err = parses(path.read_text(encoding="utf-8"))
         failed += err is None
         print(f"{'rejected' if err else 'FAIL    '} {path.relative_to(ROOT)}"
               + ("" if err else " (accepted, must be rejected)"))
@@ -58,7 +55,7 @@ def main() -> int:
         blocks = [b for b in FENCE.findall(path.read_text(encoding="utf-8")) if "--8<--" not in b]
         bad = []
         for number, block in enumerate(blocks, 1):
-            errors = [parses(parser, w.format(block)) for w in WRAPPERS]
+            errors = [parses(w.format(block)) for w in WRAPPERS]
             if all(errors):
                 bad.append((number, errors[-2]))
         failed += len(bad)
