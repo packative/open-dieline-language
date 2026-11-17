@@ -29,6 +29,13 @@ beyond the grammar. Draft 0.2 has not been reviewed again.
 | M6 | Tooling and public release | Formatter, language server, syntax highlighting, importer from typed DXF to Level 0, web playground, documentation site. | A new user writes and folds a carton in the playground from the documentation alone. |
 | 1.0 | Stability | Freeze syntax and semantics; versioning promise of `CONTRIBUTING.md` applies. | Two independent processors agree on the conformance suite. |
 
+## Next: 0.3
+
+Draft 0.3 makes ODL able to carry an existing library of parametric templates. Its
+content is proposal 0001 (`proposals/0001-template-library-coverage.md`): mirror, fillets
+in paths, outline fragments, strings in several languages, parameter roles, component
+choice by option, folding defaults, lookup tables, dimension lines, piece count.
+
 ## Open items in the draft
 
 | Item | Target | Note |

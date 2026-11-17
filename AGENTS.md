@@ -35,5 +35,9 @@ Facts to keep in mind:
 - Complete programs live in `examples/` and are included into pages with a snippet line,
   never copied.
 - Do not hand-edit `site/`; it is build output.
+- This repository stands alone. Never name another product, tool or repository of any
+  company in a file, a comment, a commit message or a pull request here, and do not
+  link to one. Describe outside systems generically ("an existing template library",
+  "a CAD system").
 - Writing style: short declarative sentences, no exclamation marks, one term per concept
   (terms in `docs/spec/00-overview.md`, section 0.5).
