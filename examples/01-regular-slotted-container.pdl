@@ -1,0 +1,80 @@
+pdl 0.1
+
+# A regular slotted container (the FEFCO 0201 style): four walls in a row,
+# a glue flap, and four flaps at the top and at the bottom.
+
+design rsc "Regular slotted container" {
+  meta {
+    standard: "FEFCO 0201"
+    description: "One-piece shipping case with a glued manufacturer's joint"
+  }
+
+  param L: length = 300mm in 80mm..1200mm "Inner length"
+  param W: length = 200mm in 60mm..800mm "Inner width"
+  param H: length = 150mm in 40mm..800mm "Inner height"
+  param glue_width: length = 35mm in 20mm..50mm "Glue flap width"
+
+  material board = corrugated {
+    flute: "B"
+    caliper: 3mm
+    grain: y            # flutes run along the sheet y axis (vertical in the walls)
+    bend_radius: 3mm
+  }
+
+  let t = board.caliper
+  let wall_l = L + t                  # scored panel sizes include the board allowance
+  let wall_w = W + t
+  let wall_h = H + 2 * t
+  let flap = (W + t) / 2              # outer flaps meet in the middle
+  let slot = 2 * t                    # slot between neighbouring flaps
+
+  require W <= L "W is the shorter side of the case"
+
+  panel front: wall = rect(wall_l, wall_h)
+  panel right: wall = extend(wall_w) on front.right
+  panel back: wall = extend(wall_l) on right.right
+  panel left: wall = extend(wall_w - t) on back.right
+  panel glue_flap: glue = extend(glue_width, taper: 15deg) on front.left
+
+  panel front_top: flap = extend(flap, inset: slot / 2) on front.top
+  panel right_top: flap = extend(flap, inset: slot / 2) on right.top
+  panel back_top: flap = extend(flap, inset: slot / 2) on back.top
+  panel left_top: flap = extend(flap, inset: slot / 2) on left.top
+
+  panel front_bottom: flap = extend(flap, inset: slot / 2) on front.bottom
+  panel right_bottom: flap = extend(flap, inset: slot / 2) on right.bottom
+  panel back_bottom: flap = extend(flap, inset: slot / 2) on back.bottom
+  panel left_bottom: flap = extend(flap, inset: slot / 2) on left.bottom
+
+  check front.width == back.width "Opposite walls are equal"
+  check bounds().width <= 2400mm "Blank fits the corrugator width"
+
+  process {
+    method: flatbed_diecut
+    tolerance: 0.5mm
+    nicks: auto
+  }
+
+  folding erect "Erect, fill and close" {
+    base: front
+
+    step "Form the tube" {
+      fold right, back, left, glue_flap to 90deg
+    }
+    join glue seam: glue_flap.outside to left.inside { adhesive: "PVA" }
+
+    step "Bottom inner flaps" {
+      fold right_bottom, left_bottom to 90deg
+    }
+    step "Bottom outer flaps" {
+      fold front_bottom, back_bottom to 90deg
+    }
+    step "Top inner flaps" {
+      fold right_top, left_top to 90deg
+    }
+    step "Top outer flaps" {
+      duration: 1.5s
+      fold front_top, back_top to 90deg
+    }
+  }
+}

@@ -1,0 +1,60 @@
+# 12. Diagnostics
+
+A diagnostic has a code, a severity, a message, and the source position (file, line,
+column) of the statement that caused it. Errors make the result invalid (11.4); warnings
+do not. A processor MAY add its own diagnostics with codes outside the ranges below.
+
+## 12.1 Errors
+
+| Code | Raised when |
+|---|---|
+| E100 | The text does not match the grammar. |
+| E101 | The version line is missing or the version is not supported. |
+| E102 | An import cannot be read, or imports form a cycle. |
+| E200 | A name is used before it is declared, or declared twice. |
+| E201 | A parameter value is outside its range or of the wrong type. |
+| E202 | A `require` condition is false. |
+| E203 | An operation mixes dimensions (3.2). |
+| E210 | Division by zero, or a function argument outside its domain. |
+| E220 | A selector matches nothing. |
+| E221 | A selector matches more than one thing. |
+| E230 | Unknown line kind, or an unknown argument of a kind. |
+| E240 | A loop exceeds the processor's limit. |
+| E241 | A component uses itself, directly or through others. |
+| E250 | A `check` condition is false. |
+| E301 | A panel outline is not closed or crosses itself. |
+| E302 | Two panels of a piece overlap in the flat. |
+| E303 | A shape function cannot build its shape from the given values. |
+| E304 | A hinge does not lie on the boundary of both its panels. |
+| E305 | The fold graph of a piece is not connected. |
+| E306 | A cut shape separates a panel into two regions. |
+| E330 | A nick is not on a `cut` line. |
+| E401 | A hinge is folded twice in one step. |
+| E402 | A fold angle is outside `-180deg..180deg`. |
+| E403 | A folding names a base panel twice for one piece, or a base that is not a panel. |
+| E420 | A closing hinge does not reach its stated angle (Level 2). |
+| E421 | A join does not hold at the end of a step (Level 2). |
+
+## 12.2 Warnings
+
+| Code | Raised when |
+|---|---|
+| W310 | Linework drawn in a panel leaves the piece. |
+| W320 | A free outline segment has a kind other than `cut`. |
+| W401 | Unknown material class. |
+| W410 | A folding names a panel or hinge that does not exist for the current parameter values. |
+| W420 | A hinge folds against the direction its kind is made for. |
+| W422 | Two panels pass through each other in the final state (Level 2). |
+
+## 12.3 Reporting
+
+A diagnostic for a failed comparison SHOULD give the values of both sides:
+
+```
+carton.pdl:71:3: E250 check failed: min_gap(cut, crease) >= 1.5mm
+  left side: 1.2mm (between `window` and hinge `right`)
+  right side: 1.5mm
+```
+
+Machine-readable diagnostics are part of the resolved dieline (11.2), so a tool that
+edits or generates programs can act on them.

@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pdl:schema:0.1:resolved",
+  "title": "PDL resolved dieline",
+  "description": "The result of evaluating a PDL design (specification chapter 11). Lengths in mm, angles in degrees, times in seconds.",
+  "type": "object",
+  "required": ["pdl", "design", "valid", "pieces"],
+  "additionalProperties": false,
+  "properties": {
+    "pdl": {"type": "string", "pattern": "^\\d+\\.\\d+$", "description": "Language version of the source."},
+    "design": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/name"},
+        "title": {"type": "string"},
+        "meta": {"type": "object"},
+        "drawing": {
+          "type": "object",
+          "properties": {
+            "drawn_side": {"enum": ["inside", "outside"]},
+            "precision": {"type": "number", "exclusiveMinimum": 0},
+            "tolerance": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Parameter values used for this evaluation.",
+          "additionalProperties": {"type": ["number", "boolean", "string"]}
+        }
+      }
+    },
+    "valid": {"type": "boolean", "description": "False when any error was raised or any check failed."},
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "class", "caliper"],
+        "properties": {
+          "name": {"$ref": "#/$defs/name"},
+          "class": {"type": "string"},
+          "caliper": {"type": "number", "exclusiveMinimum": 0},
+          "grain": {"enum": ["x", "y", "none"]},
+          "bend_radius": {"type": "number", "minimum": 0}
+        }
+      }
+    },
+    "pieces": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/piece"}
+    },
+    "foldings": {"type": "array", "items": {"$ref": "#/$defs/folding"}},
+    "process": {"type": "object"},
+    "diagnostics": {"type": "array", "items": {"$ref": "#/$defs/diagnostic"}}
+  },
+  "$defs": {
+    "name": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z_0-9]*(\\[\\d+\\])?(\\.[A-Za-z_][A-Za-z_0-9]*(\\[\\d+\\])?)*$"},
+    "point": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2},
+    "kind": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string"},
+        "args": {"type": "object", "description": "Arguments of the kind with defaults filled in, e.g. {\"cut\": 3, \"tie\": 2}."}
+      },
+      "additionalProperties": false
+    },
+    "segment": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "from", "to"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {"const": "line"},
+            "from": {"$ref": "#/$defs/point"},
+            "to": {"$ref": "#/$defs/point"},
+            "name": {"type": "string"},
+            "kind": {"$ref": "#/$defs/kind"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "from", "to", "center", "ccw"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {"const": "arc"},
+            "from": {"$ref": "#/$defs/point"},
+            "to": {"$ref": "#/$defs/point"},
+            "center": {"$ref": "#/$defs/point"},
+            "ccw": {"type": "boolean"},
+            "name": {"type": "string"},
+            "kind": {"$ref": "#/$defs/kind"}
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "from", "c1", "c2", "to"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {"const": "bezier"},
+            "from": {"$ref": "#/$defs/point"},
+            "c1": {"$ref": "#/$defs/point"},
+            "c2": {"$ref": "#/$defs/point"},
+            "to": {"$ref": "#/$defs/point"},
+            "name": {"type": "string"},
+            "kind": {"$ref": "#/$defs/kind"}
+          }
+        }
+      ]
+    },
+    "piece": {
+      "type": "object",
+      "required": ["name", "panels"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/name"},
+        "title": {"type": "string"},
+        "material": {"$ref": "#/$defs/name"},
+        "bbox": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4, "description": "[x_min, y_min, x_max, y_max]"},
+        "panels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "outline"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {"$ref": "#/$defs/name"},
+              "role": {"type": "string"},
+              "outline": {"type": "array", "items": {"$ref": "#/$defs/segment"}, "minItems": 1, "description": "Closed, counter-clockwise, in the piece frame."},
+              "holes": {"type": "array", "items": {"type": "array", "items": {"$ref": "#/$defs/segment"}}},
+              "area": {"type": "number"}
+            }
+          }
+        },
+        "hinges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "panels", "kind", "segments"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {"$ref": "#/$defs/name"},
+              "panels": {"type": "array", "items": {"$ref": "#/$defs/name"}, "minItems": 2, "maxItems": 2},
+              "kind": {"$ref": "#/$defs/kind"},
+              "segments": {"type": "array", "items": {"$ref": "#/$defs/segment"}, "minItems": 1, "description": "Collinear straight segments."}
+            }
+          }
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "kind", "segments", "closed"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {"$ref": "#/$defs/name"},
+              "kind": {"$ref": "#/$defs/kind"},
+              "panel": {"$ref": "#/$defs/name", "description": "Owner panel; absent for a line of the piece."},
+              "closed": {"type": "boolean"},
+              "segments": {"type": "array", "items": {"$ref": "#/$defs/segment"}, "minItems": 1},
+              "attributes": {"type": "object"}
+            }
+          }
+        },
+        "nicks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["at", "width"],
+            "additionalProperties": false,
+            "properties": {
+              "at": {"$ref": "#/$defs/point"},
+              "width": {"type": "number", "exclusiveMinimum": 0},
+              "on": {"type": "string", "description": "The panel edge or line the nick sits on."}
+            }
+          }
+        }
+      }
+    },
+    "folding": {
+      "type": "object",
+      "required": ["name", "bases", "steps"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/name"},
+        "title": {"type": "string"},
+        "bases": {"type": "array", "items": {"$ref": "#/$defs/name"}, "description": "One base panel per piece."},
+        "tolerance": {"type": "number", "minimum": 0},
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["folds"],
+            "additionalProperties": false,
+            "properties": {
+              "label": {"type": "string"},
+              "duration": {"type": "number", "exclusiveMinimum": 0},
+              "folds": {
+                "type": "array",
+                "description": "Hinges that move in this step, with the angle each reaches.",
+                "items": {
+                  "type": "object",
+                  "required": ["hinge", "angle"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "hinge": {"$ref": "#/$defs/name"},
+                    "angle": {"type": "number", "minimum": -180, "maximum": 180},
+                    "source": {"enum": ["authored", "default", "derived"]},
+                    "closing": {"type": "boolean", "description": "True for a hinge that is not in the fold tree."}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "joins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "type", "faces", "after_step"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {"$ref": "#/$defs/name"},
+              "type": {"enum": ["glue", "tuck", "lock", "contact"]},
+              "faces": {
+                "type": "array", "minItems": 2, "maxItems": 2,
+                "items": {
+                  "type": "object",
+                  "required": ["panel", "face"],
+                  "additionalProperties": false,
+                  "properties": {"panel": {"$ref": "#/$defs/name"}, "face": {"enum": ["inside", "outside"]}}
+                }
+              },
+              "after_step": {"type": "integer", "minimum": 0, "description": "Number of steps before the join takes effect; 0 means from the start."},
+              "attributes": {"type": "object"},
+              "verified": {"type": "boolean", "description": "Present when a Level 2 processor verified the join."}
+            }
+          }
+        },
+        "fits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["piece", "relation", "target"],
+            "additionalProperties": false,
+            "properties": {
+              "piece": {"$ref": "#/$defs/name"},
+              "relation": {"enum": ["sits_on", "slides_into", "inside", "laminated_onto", "next_to"]},
+              "target": {"$ref": "#/$defs/name"},
+              "open": {"type": "number", "minimum": 0, "maximum": 1},
+              "travel": {"type": "number", "minimum": 0}
+            }
+          }
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "required": ["code", "severity", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {"type": "string", "pattern": "^[EW]\\d{3}$"},
+        "severity": {"enum": ["error", "warning"]},
+        "message": {"type": "string"},
+        "file": {"type": "string"},
+        "line": {"type": "integer", "minimum": 1},
+        "column": {"type": "integer", "minimum": 1},
+        "entities": {"type": "array", "items": {"type": "string"}},
+        "values": {"type": "object"}
+      }
+    }
+  }
+}

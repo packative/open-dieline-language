@@ -1,0 +1,44 @@
+pdl 0.1
+
+# The solved profile: explicit coordinates only. This is what `resolve` writes
+# for any PDL program and what an importer writes for a drawing that has no
+# parameters. All numbers are millimetres in the piece frame.
+
+design folder "Two-panel folder, solved" {
+  piece blank {
+    panel cover = path {
+      move (0, 0)
+      line to (100, 0)
+      line to (100, 60)
+      arc to (90, 70) radius 10 ccw
+      line to (0, 70)
+      close
+    }
+    panel flap = path {
+      move (100, 0)
+      line to (180, 0)
+      line to (180, 60)
+      line to (100, 60)
+      close
+    }
+    hinge spine: cover ~ flap as crease
+
+    draw cut hole in cover = path {
+      move (60, 35)
+      arc to (40, 35) radius 10 ccw
+      arc to (60, 35) radius 10 ccw
+      close
+    }
+    draw perf(cut: 3, tie: 2) tear in flap = path {
+      move (140, 0)
+      line to (140, 60)
+    }
+  }
+
+  folding closed {
+    base: cover
+    step "Close" {
+      fold spine to 180deg
+    }
+  }
+}

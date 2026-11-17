@@ -1,0 +1,138 @@
+// PDL - Parametric Dieline Language
+// Normative grammar for PDL 0.1 (draft). Lark syntax, LALR(1).
+// Whitespace and newlines are insignificant; '#' starts a comment to end of line.
+
+start: version_decl import_stmt* (design | component)*
+
+version_decl: "pdl" NUMBER      // major.minor, no unit suffix
+import_stmt: "import" STRING "as" NAME
+
+// ---- top level -------------------------------------------------------------
+
+design: "design" NAME STRING? "{" design_item* "}"
+
+?design_item: meta
+            | drawing
+            | param
+            | require
+            | material
+            | process
+            | piece
+            | folding
+            | geom_stmt
+
+component: "component" NAME "(" [cparam ("," cparam)*] ")" ["on" NAME] "{" (geom_stmt | export)* "}"
+cparam: NAME ":" type ["=" expr]
+export: "export" NAME ("," NAME)*
+
+meta: "meta" attr_block
+drawing: "drawing" attr_block
+process: "process" attr_block
+material: "material" NAME "=" NAME attr_block?
+
+param: "param" NAME ":" type "=" expr ["in" expr ".." expr] STRING?
+type: NAME ["(" NAME ("," NAME)* ")"]
+require: "require" expr STRING?
+
+piece: "piece" NAME STRING? ["of" NAME] "{" geom_stmt* "}"
+
+// ---- geometry statements ---------------------------------------------------
+
+?geom_stmt: let
+          | check
+          | panel
+          | hinge
+          | split
+          | draw
+          | nick
+          | use
+          | for_stmt
+          | if_stmt
+
+let: "let" NAME "=" expr
+check: "check" expr STRING?
+
+panel: "panel" target [":" NAME] "=" expr [attach | placement] attr_block?
+attach: "on" expr ["as" kind_spec]
+placement: "at" expr ["rotate" expr]
+
+hinge: "hinge" target ":" expr "~" expr ["as" kind_spec] attr_block?
+split: "split" target ":" expr "along" expr ["as" kind_spec] "into" NAME "," NAME
+draw: "draw" kind_spec target ["in" expr] "=" expr [placement] attr_block?
+nick: "nick" expr attr_block?
+use: "use" target ":" expr "on" expr
+
+for_stmt: "for" NAME "in" expr ".." expr "{" geom_stmt* "}"
+if_stmt: "if" expr "{" geom_stmt* "}" ["else" (if_stmt | "{" geom_stmt* "}")]
+
+target: NAME ["[" expr "]"]
+kind_spec: NAME ["(" [arg ("," arg)*] ")"]
+
+// ---- folding ---------------------------------------------------------------
+
+folding: "folding" NAME STRING? "{" folding_item* "}"
+?folding_item: attr | step | join | fit
+step: "step" STRING? "{" (fold | attr)* "}"
+fold: "fold" expr ("," expr)* "to" expr
+join: "join" NAME NAME ":" expr "to" expr attr_block?
+fit: "fit" NAME NAME NAME attr_block?
+
+// ---- attributes ------------------------------------------------------------
+
+attr_block: "{" attr* "}"
+attr: NAME ":" (expr | attr_block) ","?
+
+// ---- expressions -----------------------------------------------------------
+
+?expr: if_expr | or_expr
+if_expr: "if" expr "then" expr "else" expr
+?or_expr: and_expr ("or" and_expr)*
+?and_expr: not_expr ("and" not_expr)*
+?not_expr: "not" not_expr -> not_op
+         | cmp
+?cmp: sum [CMP_OP sum]
+!?sum: term (("+" | "-") term)*
+?term: unary (MUL_OP unary)*
+?unary: "-" unary -> neg
+      | at_expr
+?at_expr: postfix ["@" postfix]
+?postfix: atom
+        | postfix "." NAME -> member
+        | postfix "[" expr "]" -> index
+        | postfix "(" [arg ("," arg)*] ")" -> call
+?atom: NUMBER
+     | STRING
+     | "true" -> true
+     | "false" -> false
+     | NAME
+     | "(" expr ")"
+     | "(" expr ("," expr)+ ")" -> tuple
+     | "[" [expr ("," expr)*] "]" -> list
+     | path
+arg: [NAME ":"] expr
+
+// ---- paths -----------------------------------------------------------------
+
+path: "path" "{" path_cmd* "}"
+?path_cmd: "move" expr -> move_to
+         | "line" "to" expr seg_opts -> line_to
+         | "arc" "to" expr arc_shape ARC_DIR? LARGE? seg_opts -> arc_to
+         | "curve" "to" expr "via" expr "," expr seg_opts -> curve_to
+         | "close" seg_opts -> close
+arc_shape: "radius" expr | "bulge" expr
+seg_opts: ["as" NAME] ["kind" kind_spec]
+
+// ---- terminals -------------------------------------------------------------
+
+NUMBER.2: /\d+(\.\d+)?(mm|cm|m|in|pt|deg|rad|s|%)?(?![A-Za-z_0-9])/
+STRING: /"([^"\\\n]|\\.)*"/
+NAME: /[A-Za-z_][A-Za-z_0-9]*/
+CMP_OP: "==" | "!=" | "<=" | ">=" | "<" | ">"
+MUL_OP: "*" | "/"
+ARC_DIR.3: /(cw|ccw)(?![A-Za-z_0-9])/
+LARGE.3: /large(?![A-Za-z_0-9])/
+
+COMMENT: /#[^\n]*/
+%import common.WS
+%ignore WS
+%ignore COMMENT

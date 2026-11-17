@@ -1,0 +1,97 @@
+pdl 0.1
+
+# A straight tuck end folding carton with a reusable closure component,
+# a window, a hang hole and an optional tear-open perforation.
+
+component tuck_closure(depth: length, tuck: length = 15mm, corner: length = 3mm) on edge {
+  panel lid: closure = extend(depth) on edge
+  panel tuck: tuck = extend(tuck, inset: 0.5mm, round: corner) on lid.outer
+  export lid, tuck
+}
+
+design tuck_end "Straight tuck end carton" {
+  meta { standard: "ECMA A20.20.03.01" }
+
+  param L: length = 80mm in 20mm..400mm "Inner length"
+  param W: length = 40mm in 10mm..300mm "Inner width"
+  param H: length = 120mm in 20mm..600mm "Inner height"
+  param window: bool = true "Die-cut window in the front panel"
+  param opening: enum(tuck, tear) = tuck "How the consumer opens the pack"
+  param vents: int = 0 in 0..6 "Vent holes in the back panel"
+
+  material board = folding_boxboard { caliper: 0.45mm  grammage: 300  grain: x }
+
+  let t = board.caliper
+  let dust = min(W / 2, L / 2) - 1mm
+  let glue_width = clamp(W * 0.4, 10mm, 18mm)
+
+  panel front: wall = rect(L, H)
+  panel right: wall = extend(W) on front.right
+  panel back: wall = extend(L) on right.right
+  panel left: wall = extend(W - t) on back.right
+  panel glue_flap: glue = extend(glue_width, taper: 12deg) on front.left
+
+  use top: tuck_closure(W, tuck: 14mm) on back.top
+  use bottom: tuck_closure(W, tuck: 14mm) on back.bottom
+
+  panel dust_tr: dust = extend(dust, taper: (8deg, 20deg), inset: 0.5mm) on right.top
+  panel dust_tl: dust = extend(dust, taper: (20deg, 8deg), inset: 0.5mm) on left.top
+  panel dust_br: dust = extend(dust, taper: (20deg, 8deg), inset: 0.5mm) on right.bottom
+  panel dust_bl: dust = extend(dust, taper: (8deg, 20deg), inset: 0.5mm) on left.bottom
+
+  if window {
+    draw cut window in front = rect(L * 0.6, H * 0.4, round: 5mm, origin: center)
+      at front.center + (0mm, H * 0.1)
+  }
+
+  for i in 0..vents - 1 {
+    draw cut vent[i] in back = circle(6mm)
+      at back.center + ((i - (vents - 1) / 2) * 12mm, 0mm)
+  }
+
+  if opening == tear {
+    # a perforated line across the front: the consumer tears the top away
+    draw perf(cut: 3mm, tie: 1mm) tear_line in front = path {
+      move (0mm, H - 25mm)
+      line to (L, H - 25mm)
+    }
+    # a half cut from the outside lets the back panel hinge open cleanly
+    draw half_cut(side: outside, depth: 50%) relief in back = path {
+      move (0mm, H - 25mm)
+      line to (L, H - 25mm)
+    }
+  }
+
+  nick front.bottom @ 50% { width: 0.4mm }
+
+  check dust < W "Dust flaps do not collide with the opposite wall"
+  check min_gap(cut, crease) >= 1.5mm
+
+  folding erect "Erect and close" {
+    base: front
+    step "Glue the side seam" {
+      fold right, back, left, glue_flap to 90deg
+    }
+    join glue seam: glue_flap.outside to left.inside
+    step "Dust flaps" {
+      fold dust_tr, dust_tl, dust_br, dust_bl to 90deg
+    }
+    step "Tuck the closures" {
+      fold top.lid, bottom.lid to 90deg
+      fold top.tuck, bottom.tuck to 90deg
+    }
+    join tuck top_lock: top.tuck.outside to front.inside
+    join tuck bottom_lock: bottom.tuck.outside to front.inside
+  }
+
+  folding shipped "Glued and folded flat for shipping" {
+    base: front
+    step "Fold the glue flap over" {
+      fold glue_flap to 180deg
+    }
+    step "Fold the back over and glue" {
+      fold back to 180deg
+    }
+    join glue seam: glue_flap.outside to left.inside
+  }
+}
