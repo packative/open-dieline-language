@@ -265,6 +265,7 @@ panel body: wall = path {
   line to (120mm, 60mm)
   line to (0mm, 60mm)
   follow seam.run
+  close
 }
 ```
 

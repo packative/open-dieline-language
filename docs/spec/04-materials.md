@@ -68,8 +68,9 @@ material with `of` (2.5).
 
 ## 4.4 Grain
 
-`grain` states the direction on the flat blank. A processor that draws a grain mark
-places it itself; the mark is not part of the program. Checks may use it:
+`grain` states the direction on the flat blank. A design may draw a grain mark itself
+with the kind `grain_mark` (6.3); otherwise a tool that wants one places it. A piece may
+state its own `grain_axis` (2.5). Checks may use it:
 
 ```odl
 check board.grain == y "Flutes must run vertically in the walls"

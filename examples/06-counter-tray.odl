@@ -10,7 +10,7 @@ component lock_tab(depth: length, corner: length = 3mm) on edge {
     line to (edge.length, depth) fillet corner
     line to (0mm, depth) fillet corner
     line to (0mm, 0mm)
-  } on edge
+  } on edge as crease(side: inside)      # the tab folds outward
   export tab
 }
 
@@ -49,7 +49,7 @@ design counter_tray "Counter display tray" [ko: "카운터 진열 트레이", ja
   # the left side is its reflection; `side` then hangs from base.left
   mirror left_side: right_side about axis(base.center, 90deg)
 
-  dimension d_length = base.bottom.start to base.bottom.end { offset: -(H + 15mm), label: "L" }
+  dimension d_base = base.bottom.start to base.bottom.end { offset: -(H + 15mm), label: "Base" }
   output blank_length = bounds().width "Blank length" [ko: "전개 길이"]
   output blank_width = bounds().height "Blank width" [ko: "전개 폭"]
   check bounds().width <= 1200mm "Blank fits the sheet"

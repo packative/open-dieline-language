@@ -149,6 +149,10 @@
               },
               "label": {
                 "$ref": "#/$defs/text"
+              },
+              "type": {
+                "type": "string",
+                "description": "length, angle, number, int, bool, string, time or area; lengths in mm."
               }
             }
           }
@@ -916,6 +920,9 @@
                 },
                 "minItems": 2,
                 "maxItems": 2
+              },
+              "flush": {
+                "type": "boolean"
               }
             }
           }

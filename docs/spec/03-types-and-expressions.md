@@ -19,6 +19,7 @@ description: "Types, dimension rules, parameters with ranges, derived values, op
 | point | a position or offset, two lengths | `(10mm, 5mm)` |
 | list | an ordered sequence | `[a, b, c]` |
 | shape | an outline or open path (5.4, 5.5) | `rect(10mm, 5mm)` |
+| line | an infinite straight line, from `axis(point, angle)` or an edge (5.11) | `axis(base.center, 90deg)` |
 | panel, edge, face, hinge, piece, material | references to declared entities (5.8) | `front`, `front.top` |
 
 The first eight are the types of a design parameter. A component parameter (7.5) may
@@ -85,7 +86,10 @@ output blank_width = bounds().width "Blank width"
 
 `output` declares a value a tool shows read-only: a blank size, a computed count, an
 allowance. It is evaluated after the geometry is complete, like a `check` (8.3), and may
-name only what is declared before it. Outputs are part of the resolved dieline (11.2).
+name only what is declared before it. Only a `check` or another `output` may name an
+output (E200 otherwise): nothing that shapes the geometry can depend on one. In a design
+of several pieces, `bounds()` in an output needs a piece argument, as in a check.
+Outputs are part of the resolved dieline (11.2).
 
 ## 3.4 Derived values
 
@@ -136,7 +140,7 @@ exactly. Division by zero is an error (E210).
 | `asin(x)`, `acos(x)`, `atan(x)`, `atan2(y, x)` | angle from numbers or lengths |
 | `len(list)` | number of items |
 | `distance(p, q)` | length between two points |
-| `panel_at(point)`, `hinge_at(point)` | the panel that contains the point of the piece frame, the hinge within the drawing `tolerance` of it (E220 when there is none, E221 when several) |
+| `panel_at(point)`, `hinge_at(point)`, each also with a piece as second argument | the panel whose interior contains the point of the piece frame (a point on a boundary matches none, E220); the hinge within the drawing `tolerance` of it (E221 when several are). The piece is required when the design has more than one. |
 | `axis(point, angle)` | the line through the point at the angle, for `mirror` (5.11) |
 | `bounds()`, `bounds(piece)` | bounding box of the current or named piece: `.width`, `.height`, `.min`, `.max` |
 | `min_gap(kind_a, kind_b)`, `min_gap(kind_a, kind_b, piece)` | smallest distance between a chain of the first kind and a chain of the second that do not touch each other, in the current or named piece (8.3) |

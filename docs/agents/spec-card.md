@@ -169,6 +169,7 @@ distance bounds min_gap panel_at hinge_at axis`, and `if C then A else B`.
 ## Strings
 
 Any title, label or message may carry translations: `"Inner length" [ko: "내측 길이", ja: "内寸長さ"]`.
+Inside a `group`, names are bare; outside, `GROUP.name`. An `output` may be named only by a `check` or another `output`.
 
 ## Mistakes to Avoid
 

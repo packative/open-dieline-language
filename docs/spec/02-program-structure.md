@@ -21,10 +21,12 @@ designs of the imported file are ignored.
 ## 2.2 Designs
 
 ```
-design = "design" NAME [ STRING ] "{" { design-item } "}"
+design = "design" NAME [ string ] "{" { design-item } "}"
 ```
 
-A design is one package: its parameters, materials, pieces, process and foldings. The
+A design is one package: its parameters, materials, pieces, process and foldings.
+`meta`, `drawing` and `process` are read before the rest of the body, wherever they
+stand; their values may use literals and parameters only. The
 optional string is its title. Items may appear in any order, but a name MUST be declared
 before it is used (2.6).
 
@@ -42,7 +44,7 @@ design rsc "Regular slotted container" {
 |---|---|---|
 | `meta { ... }` | 0..1 | 2.3 |
 | `drawing { ... }` | 0..1 | 2.4 |
-| `param` | any | 3 |
+| `param`, `output`, `table` | any | 3 |
 | `let`, `require`, `check` | any | 3, 8 |
 | `material` | any | 4 |
 | `piece` | any | 5 |
@@ -101,8 +103,8 @@ Attributes of a piece, written in its body:
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
-| `count` | int | 1 | The design holds this many identical blanks of the piece. In a folding they are `name[0]`, `name[1]`, ... (9.7). |
-| `grain_axis` | `x`, `y`, `any` | `any` | The axis of the piece that must lie along the grain of the board. A layout tool needs this to know which turns of the blank are allowed. |
+| `count` | int | 1 | The design holds this many identical blanks of the piece. In a folding the blanks are `name[0]`, `name[1]`, ..., and so are their panels and hinges (9.7). |
+| `grain_axis` | `x`, `y`, `any` | the material's `grain` | The axis of this piece that must lie along the grain of the board, when it differs from the material's `grain` (4.2); `any` when the piece may be laid either way. A layout tool needs this to know which turns of the blank are allowed. |
 
 Each piece has its own coordinate frame (5.1). Pieces do not share geometry; they meet
 only in a folding (9.7).
@@ -122,14 +124,25 @@ There are three kinds of name.
    fixed meaning in their position and are not declared. They never clash with an entity:
    a panel may be named `tuck` and have the role `tuck`.
 
-**Bare names.** A bare name that is declared is an entity. A bare name that is not
-declared is read as a word where a value of an enumeration is expected: as the default
-or override of an `enum` parameter, as an operand of `==` or `!=` with a value of an
-`enum` type, as an argument or attribute whose type is an enumeration (`grain: x`,
-`side: outside`), and as the value of an extension attribute or of an unknown metadata
-key. Anywhere else an undeclared name is an error (E200). So a declared name always
-wins: a program SHOULD NOT declare an entity with the name of an enumerated value it
-uses.
+**Bare names.** Three cases, in this order:
+
+1. Where the language itself defines the position as taking one of a fixed set of words
+   (a role, a line kind, a join type, a fit relation; attributes and arguments such as
+   `role`, `grain`, `side`, `method`, `pattern`), the bare name is that word, whatever
+   is declared. `role: width` is the role even in a design with a parameter `width`.
+2. Otherwise, a bare name that is declared is an entity.
+3. Otherwise, it is read as a word where a value of a user-declared enumeration is
+   expected: as the default or override of an `enum` parameter, as an operand of `==`
+   or `!=` with a value of an `enum` type, as the key in the index of a table (3.8), and
+   as the value of an extension attribute or of an unknown metadata key. Anywhere else
+   an undeclared name is an error (E200).
+
+Because of case 2, a program SHOULD NOT declare an entity with the name of a value of
+one of its own enumerations.
+
+**Groups.** A `group` (5.11) is a namespace of its own. Inside it, its names are used
+bare; outside, as `<group>.<name>`. Two groups may declare the same name. A hinge made by
+attaching a panel inside a group is named like that panel, qualified the same way.
 
 Scopes:
 
@@ -177,4 +190,5 @@ falls back to the base text. Translations never change evaluation.
 
 This applies to the titles of designs, pieces and foldings, the labels of parameters,
 outputs, enumerated values and steps, the messages of `require` and `check`, the string
-of a `text`, the `label` of a `dimension`, and string values in `meta`.
+of a `text`, the `label` of a `dimension`, the `group` of a parameter, and string values
+in `meta`. A tag that is not a plain name is written as a string: `"pt-BR": "..."`.

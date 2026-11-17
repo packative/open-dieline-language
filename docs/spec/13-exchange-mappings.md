@@ -45,12 +45,13 @@ unchanged.
 | `bleed` | Bleed |
 | `varnish_free` | The inverse of the varnish group: the area the varnish leaves out |
 | `text`, `annotation` | Legend |
+| `dimension` | Dimensions |
 
 No confirmed counterpart: `perf` (written as Cutting after expansion into individual
 cuts), `kiss_cut`, `safety`, `registration`, `construction`.
 
 Processing steps with no ODL kind in this draft: Drilling, FoilStamping, ColdFoilStamping,
-Braille, Dimensions, Positions, White. An importer keeps them as custom kinds (6.5).
+Braille, Positions, White. An importer keeps them as custom kinds (6.5).
 
 ## 13.3 CFF2 line types
 

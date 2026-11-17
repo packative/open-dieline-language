@@ -21,6 +21,7 @@ design tuck_end "Straight tuck end carton" {
   param vents: int = 0 in 0..6 "Vent holes in the back panel"
 
   material board = folding_boxboard { caliper: 0.45mm  grammage: 300  grain: x }
+  process { perf_cut: 3mm  perf_tie: 1mm  nick_width: 0.4mm }
 
   let t = board.caliper
   let dust_depth = min(W / 2, L / 2) - 1mm
@@ -67,7 +68,6 @@ design tuck_end "Straight tuck end carton" {
     }
   }
 
-  process { perf_cut: 3mm  perf_tie: 1mm  nick_width: 0.4mm }
   nick front.bottom @ 50%
 
   check dust_depth < L / 2 "Opposite dust flaps do not meet"

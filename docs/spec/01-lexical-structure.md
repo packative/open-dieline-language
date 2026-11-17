@@ -82,8 +82,9 @@ start or continue an expression are excluded from this: `and`, `or`, `not`, `if`
 Type names (`length`, `angle`, ...), shape functions (`rect`, `extend`, ...) and words
 (roles, line kinds, join types, fit relations) are not reserved. A program SHOULD NOT
 declare an entity with the name of a built-in function. The words `free`, `relate`,
-`mate`, `align`, `symmetric` and `clearance` are set aside for later versions (8.4), and
-`all` and `defaults` have a meaning in a folding (9.2); none of them SHOULD be declared.
+`mate`, `align`, `symmetric` and `clearance` are set aside for later versions (8.4) and
+SHOULD NOT be declared. `all` and `defaults` have a meaning in a folding (9.2) and MUST
+NOT be declared (E200).
 
 ## 1.7 Version line
 

@@ -60,7 +60,8 @@ Other role names are allowed.
 
 **Free panel.** Without `on`, the panel is placed at `at` (default `(0, 0)`) and turned
 by `rotate` (default `0deg`). With `mirrored`, its shape is first reflected about its
-own y axis (x becomes −x).
+own y axis (x becomes −x). The same holds for the placement of a `draw` (7.1); a `text`
+moves with it but keeps its reading direction.
 
 ```odl
 panel front: wall = rect(L, H)
@@ -182,15 +183,24 @@ options  = [ "as" NAME ] [ "kind" kind ] [ "fillet" length | "chamfer" length ]
   where it meets the next one (after `close`: the corner at the start point). The
   fillet is the arc of radius `r` tangent to both segments; the chamfer cuts each by
   `c`. `0mm` leaves the corner sharp, so one expression can switch a corner between
-  round and sharp. Defined where a line meets a line or an arc; `r` or `c` MUST fit on
-  both segments (E303). The arc or bevel belongs to neither segment and has no name; it
-  takes the kind of the segment it follows.
-- `follow` appends another open path: it is moved so that its start lies at the current
-  point, after being turned by `rotate`, reflected about its own x axis by `mirrored`,
-  and run backwards by `reversed`, in that order. Named segments of the followed path
-  become edges of the panel; when the path comes from a component instance, as
-  `<instance>.<label>`. Its segments keep their kinds. This is how a design closes an
-  outline with a run of boundary that a component supplies (7.5).
+  round and sharp. The arc or bevel belongs to neither segment and has no name; it takes
+  the kind of the segment it follows. Limits (E303 otherwise):
+    - the corner is between a line and a line, or a line and an arc;
+    - the segment is not the last of an open path, nor the last of the outline of an
+      attached panel (the corners at the hinge stay sharp), nor directly before a
+      `follow`;
+    - what a segment loses to the corners at its two ends fits on it together.
+
+    An edge keeps its declared extent, corner to corner: `length`, `@` and `from ... to`
+    do not change when its ends are filleted. A panel attached to the whole of such an
+    edge gets the straight part that remains as its hinge.
+- `follow` appends another open path. The path is first run backwards if `reversed`,
+  then reflected about the line through its own start and end if `mirrored`, then turned
+  by `rotate`, then moved so that its start lies at the current point. Each option may
+  appear once. Named segments of the followed path become edges of the panel; when the
+  path comes from a component instance, as `<instance>.<label>`. Its segments keep their
+  kinds and any fillets written inside it. This is how a design closes an outline with a
+  run of boundary that a component supplies (7.5).
 - `as` names the segment; the name is then an edge of the panel (5.8).
 - `kind` sets the line kind of that segment (chapter 6). Without it, a segment of a panel
   outline is `cut`, or takes the kind of the hinge that lies on it.
@@ -352,20 +362,27 @@ group right_side {
 mirror left_side: right_side about axis(body.center, 90deg)
 ```
 
-A `group` names a set of statements. Its entities are visible outside as
-`<group>.<name>`, here `right_side.ear`.
+A `group` is a namespace (2.6): inside it, its names are used bare; outside, they are
+`<group>.<name>`, here `right_side.ear`. `split` is not allowed in a group (E205).
 
 `mirror` declares the reflection of a group about a line, as a new group: here
 `left_side.ear` and `left_side.slot_line`. The line is an edge, or `axis(point, angle)`.
+The source is a group, named bare or qualified.
 
-- Every panel, drawn line, text and dimension of the group is reflected. Texts keep
-  their reading direction.
+What is reflected: every panel, declared hinge, drawn line, text, dimension and nick of
+the group; every component instance in it, as `<new>.<instance>.<name>`; every group
+nested in it.
+
 - A panel of the group attached to a panel **outside** the group is attached to the
-  reflection of its edge part, which MUST lie on an edge of that same outside panel
+  reflection of its hinge, which MUST lie on one edge of that same outside panel
   (E313). So a body that is symmetric about the line gets the mirrored flap on its
   opposite edge.
-- Pairs of values are stored for the reflected geometry: what was the right side is now
-  the left. `inside` and `outside` do not swap: the mirror image is on the same face of
-  the board.
+- A line of the group drawn `in` a panel outside it is drawn, reflected, in that same
+  panel; a closed cut is subtracted from it there.
+- The reflected geometry is what counts afterwards: the frame of a reflected panel, its
+  directional edges, `side_a` and `side_b`, and `from ... to` positions are those of the
+  panel where it now lies (5.1, 5.3). Texts keep their reading direction.
+- `inside` and `outside` do not swap: the mirror image is on the same face of the board.
 - A hinge in the reflected group is named like its panel, as always (5.6).
-- A group may contain groups and may be mirrored more than once, under different names.
+- A group may be mirrored more than once, under different names. Inside a loop, group
+  and mirror names carry an index.

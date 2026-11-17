@@ -3,7 +3,8 @@
 Status: accepted into draft 0.3. The syntax below is the sketch that was proposed; where
 it differs from the specification, the specification holds. Differences: translations
 are written in square brackets after a string; `defaults` in a folding takes a colon;
-a fillet is written `fillet`, not `round`; a mirrored instance needs no axis.
+a fillet is written `fillet`, not `round`; a mirrored instance needs no axis; a table
+has no `by` clause.
 
 ## Motivation
 

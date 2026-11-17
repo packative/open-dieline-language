@@ -19,8 +19,8 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E201 | A parameter value is outside its range or of the wrong type. |
 | E202 | A `require` condition is false. |
 | E203 | An operation mixes dimensions or types (3.2); a condition is not a `bool`. |
-| E204 | A required value is missing: a component argument, the `caliper` of a material, `of` on a piece when the design has several materials, the width of a nick. |
-| E205 | A statement is not allowed where it stands: a `nick` when the process says `nicks: none`, a `piece` block beside geometry of the implicit piece. |
+| E204 | A required value is missing: a component argument, the `caliper` of a material, `of` on a piece when the design has several materials, the width of a nick, the lengths of a `perf` or `perf_crease`. |
+| E205 | A statement is not allowed where it stands: a `nick` when the process says `nicks: none`, a `piece` block beside geometry of the implicit piece, a `split` in a group, a `fit` of a counted piece without an index, an option given twice. |
 | E210 | Division by zero, or a function argument outside its domain. |
 | E220 | A selector matches nothing. |
 | E221 | A selector matches more than one thing. |
@@ -44,14 +44,14 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E312 | A part of an edge given with `from ... to` is out of range, or overlaps the part another panel is attached to. |
 | E313 | A mirrored panel has no edge to attach to: the reflection of its edge part does not lie on an edge of the same panel. |
 | E330 | A nick is not on a `cut` line. |
-| E401 | A hinge is folded twice in one step. |
+| E401 | A hinge is folded twice in one step, or a folding has two `fold all`. |
 | E402 | A fold angle is outside `-180deg..180deg`. |
 | E403 | A folding names a base panel twice for one piece, or a base that is not a panel. |
 | E404 | `slides_into` cannot determine the slide axis and `along` is not given. |
 | E405 | A piece moves in more than one fit, or fits form a cycle. |
 | E420 | A closing hinge does not reach its stated angle (Level 2). |
 | E421 | A join does not hold at the end of a step (Level 2). |
-| E422 | A join has operands of the wrong kind: a face with an edge, or `through` without a tab panel and a slot. |
+| E422 | A join has operands of the wrong kind: a face with an edge, or `through` without a tab panel and a slot. A slit of a `crosses` fit is not a straight cut from the outline. |
 
 ## 12.2 Warnings
 

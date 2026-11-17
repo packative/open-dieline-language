@@ -10,8 +10,8 @@ complete, manufacturable dieline; a design may also have several, for example on
 the erected pack and one for the glued blank folded flat for shipping.
 
 ```
-folding = "folding" NAME [ STRING ] "{" { attribute | step | join | fit | if } "}"
-step    = "step" [ STRING ] "{" { fold | attribute | if } "}"
+folding = "folding" NAME [ string ] "{" { attribute | step | join | fit | if } "}"
+step    = "step" [ string ] "{" { fold | attribute | if } "}"
 fold    = "fold" hinge { "," hinge } "to" angle
 join    = "join" type NAME ":" operand ( "to" | "through" ) operand [ attributes ]
 fit     = "fit" piece [ "[" index "]" ] relation piece [ "[" index "]" ] [ attributes ]
@@ -54,15 +54,20 @@ The name `default` is taken by the implicit folding (9.2). `if`, with `else` and
 
     ```odl
     folding erect {
-      defaults: { crease: 90deg, score: 90deg, perf_crease: -90deg, half_cut: -90deg, perf: 0deg }
+      defaults: { crease: 90deg, score: 90deg, perf_crease: 90deg, perf: 0deg }
       step "Fold up" { fold all to defaults }
       step "Seam" { fold glue_flap to 180deg }
     }
     ```
 
-    `all` stands for every hinge that no other `fold` of the folding names. `defaults` as
-    the target gives each hinge the angle of its kind; a kind without an entry stays
-    flat. This is how a library states its house rule once per design.
+    `all` stands for every hinge of the design that no other `fold` statement of this
+    folding names, whether or not that statement is inside an `if` that is taken. A
+    folding has at most one `fold all` (E401). Its target is `defaults`, which gives
+    each hinge the angle of its kind (a kind without an entry stays flat), or one angle
+    for all. `defaults` is a target only with `all`. A key of `defaults` is the name of
+    a kind, without arguments: a design that folds some creases the other way declares
+    them `crease(side: inside)` and folds them by name. This is how a library states
+    its house rule once per design.
 - For designs whose names were generated, for example by an importer, a hinge or panel
   can be named by position: `fold hinge_at((120, 45)) to 90deg`, `base: panel_at((60, 40))`
   (3.6). A saved folding then survives a re-import that renames things.
@@ -243,8 +248,9 @@ is a word, not a declared name (2.6).
 | `along` | `x`, `y` | by rule | Slide axis, for `slides_into`. |
 | `face` | `outside`, `inside` | `outside` | Face of the target the moving piece is laminated onto. |
 | `gap` | length | `20mm` | Distance between the pieces, for `next_to`. |
-| `at` | list of two slits | required | For `crosses`: the slit of the moving piece and the slit of the target that engage. |
-| `angle` | angle | `90deg` | For `crosses`: the angle between the two pieces. |
+| `at` | list of two slits | required | For `crosses`: the slit of the moving piece, then the slit of the target. |
+| `angle` | angle | `90deg` | For `crosses`: the angle between the two pieces, more than 0° and less than 180°. |
+| `flush` | bool | `true` | For `crosses`: whether the two pieces must end level with each other. |
 
 ### Placement
 
@@ -267,6 +273,7 @@ are applied afterwards, in T's base frame.
 | `inside` | Same as T. | `(0, 0, 0)` | +z of T | 1.25 × rim(T), at least 10 mm |
 | `laminated_onto` | Same as T. | `(0, 0, 0)` | none | 0 |
 | `next_to` | Same as T. | Beside T along +x, with `gap` between the bounding boxes of the two folded pieces, base planes level. | none | 0 |
+| `crosses` | See below. | The roots of the two slits coincide. | along T's slit, from its root to its open end | the sum of the two slit lengths |
 
 - **`sits_on`.** The lid rests on the rim of the tray when the tray is the taller piece,
   and on the surface the tray stands on when the lid is deeper. Turning M about T's x
@@ -280,17 +287,33 @@ are applied afterwards, in T's base frame.
 - The position at `open: k` is the closed placement moved by `k × travel` in the opening
   direction.
 
-**`crosses`.** Both pieces stay flat. Each has a slit, an open `cut` line that starts on
-its outline. In the closed placement the two slits lie on one line, pointing opposite
-ways, the planes of the two pieces meet along that line at `angle`, and the outline ends
-of the two slits are apart by the sum of their lengths, so that each piece fills the
-other's slit. A Level 2 processor verifies that the two slits together are at least as
-long as either piece is deep along the line (E421).
+**`crosses`.** Two flat pieces slotted into each other, as in a set of dividers. Each
+has a **slit**: a straight open `cut` line that starts on the outline, its **open end**,
+and stops inside the piece, at its **root** (E422 when a slit is not straight or does
+not start on the outline).
 
-**Counted pieces.** A piece with `count: n` (2.5) is n blanks, named `name[0]` to
-`name[n-1]` in a `fit`. A `fit` that names the piece without an index applies to all of
-them, each with the same attributes; write the fits in a list of statements or use
-indices to place them differently.
+- Placement. The root of M's slit lies on the root of T's slit. The two slits lie on one
+  line and point opposite ways: from the common root, T's slit runs to T's open end and
+  M's slit to M's open end. The plane of M contains that line and is the plane of T
+  turned about it by `angle`, by the right-hand rule about the direction from the root
+  to T's open end. The material of each piece beyond its root then stands in the slit of
+  the other.
+- Opening. M leaves along T's slit, toward T's open end.
+- Verification (Level 2). Let `a` and `b` be the lengths of T's and M's slits, and `hT`,
+  `hM` how far each piece extends along the slit line. The material of M beyond its
+  root, `hM - b`, must fit in T's slit, and that of T in M's: `hM - b <= a + τ` and
+  `hT - a <= b + τ`. With `flush: true`, both hold with equality within `τ`, so the
+  pieces end level. A failure is E421.
+
+A blank may be the moving piece of several `crosses` fits, and such fits may form a
+cycle: this is what a grid of dividers is. The first one written places the blank; the
+others are verified against that placement.
+
+**Counted pieces.** A piece with `count: n` (2.5) is n blanks, `name[0]` to `name[n-1]`.
+Their panels and hinges take the same index: `divider_panel[2]`. In a folding, a `fold`,
+`base` or `join` that names such a panel or hinge without an index applies to every
+copy. A `fit` MUST name one blank by its index (E205), except with `next_to`, where the
+copies are set out in a row.
 
 A Level 2 processor SHOULD report pieces whose panels cross each other in the closed
 placement (W422), apart from `laminated_onto` and `crosses`.

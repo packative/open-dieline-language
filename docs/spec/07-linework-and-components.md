@@ -7,7 +7,7 @@ description: "The draw statement for windows, holes, notches, slits and tear lin
 ## 7.1 Drawing lines
 
 ```
-draw = "draw" kind name [ "in" panel ] "=" shape [ "at" point [ "rotate" angle ] ] [ attributes ]
+draw = "draw" kind name [ "in" panel ] "=" shape [ "at" point [ "rotate" angle ] [ "mirrored" ] ] [ attributes ]
 ```
 
 `draw` adds linework that is not a panel outline: windows, holes, slits, tear lines,
@@ -25,7 +25,8 @@ draw perf(cut: 3mm, tie: 1mm) tear_line in front = path {
 - With `in`, the shape and `at` are read in that panel's frame (5.1) and the line belongs
   to that panel. It moves with the panel when the blank folds.
 - Without `in`, the shape is read in the piece frame and belongs to the piece.
-- `at` moves the shape's origin to the point; `rotate` turns it about its origin first.
+- `at` moves the shape's origin to the point; `rotate` turns it about its origin first,
+  and `mirrored` reflects it about its own y axis before that.
 
 **Closed cut shapes remove material.** A closed shape drawn with `cut` is subtracted from
 the panel named by `in`, or from every panel of the piece it overlaps when there is no
@@ -48,7 +49,7 @@ A drawn line has `.length`, `.start`, `.end` and `.kind`, and a closed one `.are
 ## 7.2 Text and dimensions
 
 ```
-text = "text" name [ "in" panel ] "=" string [ "at" point [ "rotate" angle ] ] [ attributes ]
+text = "text" name [ "in" panel ] "=" string [ "at" point [ "rotate" angle ] [ "mirrored" ] ] [ attributes ]
 ```
 
 ```odl
@@ -179,8 +180,8 @@ use top: tuck_closure(W, tuck_depth: 14mm) on back.top
     ```
 
 - **Mirrored instances.** `use ... on <edge> mirrored` reflects the instance about the
-  line perpendicular to the edge through its middle, so a component drawn for one end of
-  an edge serves the other end. `use ... at <point> mirrored` reflects it about its own
+  line perpendicular to the edge through the middle of the edge, or of the part given by
+  `from ... to`, so a component drawn for one end serves the other. `use ... at <point> mirrored` reflects it about its own
   y axis before `rotate`. The rules for pairs and faces are those of 5.11.
 - **Choosing a component.** The call may be a conditional expression:
 

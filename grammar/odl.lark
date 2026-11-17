@@ -40,8 +40,7 @@ table: "table" NAME attr_block
 type: any_name ["(" enum_item ("," enum_item)* ")"]     // "panel" and "material" are also type names
 enum_item: NAME lstring?
 
-piece: "piece" NAME lstring? ["of" NAME] "{" (geom_stmt | piece_attr)* "}"
-piece_attr: NAME ":" expr
+piece: "piece" NAME lstring? ["of" NAME] "{" (geom_stmt | attr)* "}"
 
 // ---- geometry statements ---------------------------------------------------
 
@@ -75,8 +74,8 @@ split: "split" target ":" expr "along" expr ["as" kind_spec] "into" target "," t
 draw: "draw" kind_spec target ["in" expr] "=" expr [placement] attr_block?
 text: "text" target ["in" expr] "=" expr [placement] attr_block?
 dimension: "dimension" target "=" expr "to" expr attr_block?
-group: "group" NAME "{" geom_stmt* "}"
-mirror: "mirror" NAME ":" NAME "about" expr
+group: "group" target "{" geom_stmt* "}"
+mirror: "mirror" target ":" expr "about" expr
 nick: "nick" expr attr_block?
 use: "use" target ":" expr [use_attach | placement] attr_block?
 use_attach: "on" expr ["from" expr "to" expr] mirrored?
@@ -137,7 +136,9 @@ arg: [any_name ":"] expr
 
 // A string, optionally with translations: "Length" [ko: "길이", ja: "長さ"]
 lstring: STRING ["[" lang ("," lang)* "]"]
-lang: NAME ":" STRING
+lang: lang_tag ":" STRING
+// a language tag: any word, or a string when it has a hyphen ("pt-BR")
+!lang_tag: any_name | "and" | "or" | "not" | "if" | "then" | "else" | "true" | "false" | STRING
 
 // A member, an attribute key or an argument name may be a reserved word, except the
 // words that continue or start an expression: and, or, not, if, then, else, true, false.

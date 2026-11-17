@@ -24,7 +24,8 @@ samples parameter values uses them, together with parameter ranges, to stay insi
 
 Chapter 5.9 lists what a processor verifies for every program without being asked:
 closed outlines, no overlap in the flat, hinges on shared boundaries, a connected fold
-graph. These failures are errors. They cannot be switched off.
+graph. These failures are errors; two of the rules give warnings (W310, W321). None can
+be switched off.
 
 ## 8.3 Checks
 
