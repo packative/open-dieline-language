@@ -50,8 +50,9 @@ panel front: wall = rect(L, H)
 panel label = rect(40mm, 20mm) at (300mm, 0mm) rotate 90deg
 ```
 
-**Attached panel.** With `on <edge>`, the panel hangs from a straight edge of a panel
-declared earlier, and that edge becomes a hinge between the two (5.6):
+**Attached panel.** With `on <edge>`, the panel hangs from an edge of a panel declared
+earlier, and that edge becomes a hinge between the two (5.6). The edge is straight, or
+one curved segment (an arc or a Bézier segment) for a curved crease:
 
 ```pdl
 panel right: wall = extend(W) on front.right
@@ -60,8 +61,11 @@ panel lid = extend(W) on back.top as perf_crease(cut: 4mm, crease: 4mm)
 
 The frame of an attached panel is the **hinge frame**: its origin is the end point of the
 parent edge (in the parent's counter-clockwise order), its x axis runs back along the
-edge and its y axis points away from the parent. In this frame the hinge is the segment
-from `(0, 0)` to `(b, 0)`, where `b` is the edge length, and the panel lies at `y > 0`.
+edge and its y axis points away from the parent. In this frame a straight hinge is the
+segment from `(0, 0)` to `(b, 0)`, where `b` is the edge length, and the panel lies at
+`y > 0`. For a curved edge the frame is built on its **chord**, the straight line between
+its end points; `b` is the chord length, and the hinge is the curve itself, which runs
+between the same two points.
 
 The kind after `as` is the line kind of the hinge (chapter 6). The default is `crease`.
 
@@ -84,7 +88,7 @@ Attached shape, valid only with `on`:
 
 | Function | Shape |
 |---|---|
-| `extend(depth, inset: i, taper: a, round: r, chamfer: c)` | A flap over the full hinge, `depth` deep. |
+| `extend(depth, inset: i, taper: a, round: r, chamfer: c)` | A flap over the full hinge, `depth` deep. The hinge MUST be straight (E303); a panel on a curved edge takes a `path`. |
 
 `extend` in the hinge frame, with hinge length `b`:
 
@@ -127,7 +131,8 @@ options  = [ "as" NAME ] [ "kind" kind ]
   outline is `cut`, or takes the kind of the hinge that lies on it.
 
 When a `path` is the outline of an attached panel it is written in the hinge frame: it
-MUST start at `(b, 0)` and end at `(0, 0)`, without `close`. The hinge closes it.
+MUST start at `(b, 0)` and end at `(0, 0)`, without `close`. The hinge closes it, along
+the parent's edge, straight or curved.
 
 ```pdl
 panel tongue: lock = path {
@@ -149,9 +154,9 @@ A hinge is a fold line shared by exactly two panels. There are three ways to get
    hinge spine: cover ~ flap as crease
    ```
 
-   The two outlines MUST share one straight segment, or several collinear ones, longer
-   than the drawing `tolerance` (E304). This is the form the solved profile uses, and the
-   way to close a ring of panels in the flat.
+   The two outlines MUST share one straight segment, several collinear ones, or one
+   curved segment, longer than the drawing `tolerance` (E304). This is the form the
+   solved profile uses, and the way to close a ring of panels in the flat.
 3. **Split.** `split` divides one panel along an open path into two:
 
    ```pdl
@@ -161,10 +166,17 @@ A hinge is a fold line shared by exactly two panels. There are three ways to get
    } as crease into side_lower, side_upper
    ```
 
-   The path is written in the frame of the panel being split, MUST be straight and MUST
-   run from boundary to boundary. The original name stops being a panel. The first new
-   name is the part to the right of the path direction, the second the part to the left.
-   Both keep the role of the original.
+   The path is written in the frame of the panel being split. It is one straight
+   segment or one curved segment and MUST run from boundary to boundary without touching
+   the outline in between. The original name stops being a panel. The first new name is
+   the part to the right of the path direction, the second the part to the left. Both
+   keep the role of the original. Hinges and lines of the original go to the part they
+   lie in; a hinge or line that the path crosses is an error (E308).
+
+**Curved hinges.** A curved hinge is one circular arc or one cubic Bézier segment that
+does not cross its own chord and has no inflection (E307). Board folded along a curved
+crease does not stay flat: the panels on both sides bend. Chapter 9.4 says how PDL folds
+it.
 
 Hinge attributes:
 
@@ -173,7 +185,8 @@ Hinge attributes:
 | `angle` | angle | Default fold angle when no folding block sets one (9.2). |
 | `relief` | length | Shortens the crease by this amount at each end, leaving a cut gap. |
 
-A hinge has `.length`, `.start`, `.end` and `.kind`.
+A hinge has `.length` (along the line), `.chord` (straight distance between its ends),
+`.start`, `.end`, `.kind` and `.curved`.
 
 ## 5.7 The fold graph
 
@@ -201,7 +214,8 @@ built. They are the usual way to attach a panel.
 
 | Selector | Value |
 |---|---|
-| `edge.length`, `edge.start`, `edge.end`, `edge.mid` | Length and points of an edge, in the owner's counter-clockwise order. |
+| `edge.length`, `edge.start`, `edge.end`, `edge.mid` | Length along the edge and points of an edge, in the owner's counter-clockwise order. |
+| `edge.chord` | Straight distance between the ends of an edge; equal to `length` for a straight edge. |
 | `edge @ t` | The point at `t` along the edge: a number or `%` is a fraction of its length, a length is a distance from its start. |
 | `p.width`, `p.height` | Extent of the panel along its local x and y axes. |
 | `p.center`, `p.origin` | Centre of the local bounding box; origin of the local frame. |

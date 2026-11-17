@@ -101,5 +101,7 @@ only in a folding (9.5).
 ## 2.7 Indexed names
 
 A declaration inside a loop may carry an index: `draw cut vent[i] ...`. The index is an
-integer expression. `vent[0]`, `vent[1]`, ... are separate entities; `vent` alone is the
-list of all of them, in index order.
+integer, or a declared entity when the loop runs over a list of entities (7.2):
+`panel top[w] ...` with `w` a panel gives `top[front]`, `top[right]`, ... Each is a
+separate entity. The bare name (`vent`, `top`) is the list of all of them, in the order
+they were declared.

@@ -1,4 +1,4 @@
-# PDL: Parametric Dieline Language
+# PDL: Packaging Dieline Language
 
 PDL is a text language for packaging dielines. A program names the panels of a package,
 the fold lines between them, the cuts, creases, perforations and half cuts in the board,
@@ -46,10 +46,10 @@ design sleeve "Open-ended sleeve" {
 | Area | In PDL |
 |---|---|
 | Parameters | Typed, with units, ranges and defaults; derived values as expressions |
-| Structure | Named panels attached edge to edge; reusable components with exported parts |
+| Structure | Named panels attached edge to edge, straight or curved hinges; loops over panels; reusable components with exported parts |
 | Line kinds | `cut`, `crease`, `perf`, `perf_crease`, `half_cut`, each with its arguments; nicks; annotation kinds |
 | Material | Class, caliper, grain or flute direction, bend radius; usable in expressions |
-| Folding (3D) | Named foldings with steps, signed fold angles, glue / tuck / lock joins, multi-piece fits |
+| Folding (3D) | Named foldings with steps, signed fold angles, curved creases, glue / tuck / lock joins, multi-piece fits with defined placement |
 | Verification | `require` on inputs, built-in geometry rules, `check` on results, checkable joins |
 | Output | A resolved dieline (JSON) and a solved profile that is itself PDL |
 
@@ -74,4 +74,4 @@ python tools/check.py
 
 ## License
 
-Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+MIT. Copyright (c) 2026 PROVOTIVE CO., LTD. See [`LICENSE`](LICENSE).

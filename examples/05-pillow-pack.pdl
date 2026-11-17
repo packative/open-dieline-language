@@ -1,0 +1,64 @@
+pdl 0.1
+
+# A pillow pack: two panels glued into a flat sleeve, closed at each end by two
+# lens-shaped flaps on curved creases. Folding the flaps in bows the body.
+
+design pillow "Pillow pack" {
+  param W: length = 70mm in 30mm..250mm "Flat width"
+  param L: length = 120mm in 40mm..400mm "Length between the end creases, at the sides"
+  param sag: length = 12mm in 4mm..40mm "Depth of the curved creases"
+  param glue_width: length = 10mm in 6mm..20mm "Glue flap width"
+
+  material board = folding_boxboard { caliper: 0.35mm  grain: y }
+
+  require sag <= W / 4 "The end creases are shallow arcs"
+
+  let k = 2 * sag / W                 # bulge of an arc with chord W and depth sag
+
+  # Both body panels end in creases that curve into the panel.
+  panel front: wall = path {
+    move (0mm, 0mm)
+    arc to (W, 0mm) bulge -k as end_a
+    line to (W, L)
+    arc to (0mm, L) bulge -k as end_b
+    close
+  }
+  panel back: wall = path {
+    move (L, 0mm)
+    arc to (L, W) bulge -k as end_a
+    line to (0mm, W)
+    arc to (0mm, 0mm) bulge -k as end_b
+  } on front.right
+  panel glue_flap: glue = extend(glue_width, taper: 8deg) on front.left
+
+  # One lens-shaped flap on each curved edge; the edge is the crease.
+  for p in [front, back] {
+    panel flap_a[p]: closure = path {
+      move (W, 0mm)
+      arc to (0mm, 0mm) bulge k
+    } on p.end_a
+    panel flap_b[p]: closure = path {
+      move (W, 0mm)
+      arc to (0mm, 0mm) bulge k
+    } on p.end_b
+  }
+
+  # a thumb notch in the outer flap of one end
+  draw cut thumb in flap_a[front] = circle(14mm) at flap_a[front].center + (0mm, sag)
+
+  check front.end_a.chord == W "The end creases span the full width"
+
+  folding erect "Glue flat, then close the ends" {
+    base: front
+    step "Fold and glue the sleeve" {
+      fold back, glue_flap to 180deg
+    }
+    join glue seam: glue_flap.inside to back.outside
+    step "Inner end flaps" {
+      fold flap_a[back], flap_b[back] to 100deg
+    }
+    step "Outer end flaps" {
+      fold flap_a[front], flap_b[front] to 100deg
+    }
+  }
+}

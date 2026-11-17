@@ -25,9 +25,19 @@ Arguments:
 | `half_cut` | `side` | `inside`, `outside` | `outside` | The face the knife enters. |
 | `half_cut` | `depth` | number | `50%` | Cut depth as a fraction of the caliper, more than 0 and less than 1. |
 
-A dashed kind (`perf`, `perf_crease`) starts and ends with a tie or a creased length, so
-it never cuts into the line it meets. A processor that expands the pattern into
-individual cuts MUST centre it on the line.
+**Layout of a dashed kind.** A dashed kind (`perf`, `perf_crease`) starts and ends with
+a tie or a creased length, so it never cuts into the line it meets. A processor that
+expands the pattern into individual cuts MUST lay it out as follows, so that every
+processor produces the same cuts:
+
+1. The pattern is laid out separately on each **run**: the part of the line between two
+   consecutive points where it ends or meets another tooling line.
+2. With run length `r`, cut length `c` and gap length `g` (the tie or the creased
+   length), the number of cuts is `n = floor((r - g) / (c + g))`, and at least 0.
+3. The `n` cuts are spaced `g` apart and the group is centred on the run. The two end
+   gaps are equal and at least `g` long.
+4. A run with `n = 0` has no cut: it is a tie, or a plain crease for `perf_crease`.
+5. Lengths are measured along the line, also on a curve.
 
 ## 6.2 Where kinds appear
 

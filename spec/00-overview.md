@@ -4,7 +4,7 @@ Status: **draft 0.1**. Nothing in this document is stable yet.
 
 ## 0.1 What PDL is
 
-PDL, the Parametric Dieline Language, is a text language for packaging dielines. A PDL
+PDL, the Packaging Dieline Language, is a text language for packaging dielines. A PDL
 program describes a package as a set of named panels joined by fold lines, the tooling
 lines that are cut, creased, perforated or half-cut into the board, the material it is
 made of, and, optionally, how the flat blank folds into its three-dimensional shape.

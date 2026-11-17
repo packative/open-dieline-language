@@ -1,4 +1,4 @@
-// PDL - Parametric Dieline Language
+// PDL - Packaging Dieline Language
 // Normative grammar for PDL 0.1 (draft). Lark syntax, LALR(1).
 // Whitespace and newlines are insignificant; '#' starts a comment to end of line.
 
@@ -62,7 +62,7 @@ draw: "draw" kind_spec target ["in" expr] "=" expr [placement] attr_block?
 nick: "nick" expr attr_block?
 use: "use" target ":" expr "on" expr
 
-for_stmt: "for" NAME "in" expr ".." expr "{" geom_stmt* "}"
+for_stmt: "for" NAME "in" expr [".." expr] "{" geom_stmt* "}"   // integer range, or a list
 if_stmt: "if" expr "{" geom_stmt* "}" ["else" (if_stmt | "{" geom_stmt* "}")]
 
 target: NAME ["[" expr "]"]

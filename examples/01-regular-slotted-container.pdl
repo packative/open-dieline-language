@@ -36,15 +36,11 @@ design rsc "Regular slotted container" {
   panel left: wall = extend(wall_w - t) on back.right
   panel glue_flap: glue = extend(glue_width, taper: 15deg) on front.left
 
-  panel front_top: flap = extend(flap, inset: slot / 2) on front.top
-  panel right_top: flap = extend(flap, inset: slot / 2) on right.top
-  panel back_top: flap = extend(flap, inset: slot / 2) on back.top
-  panel left_top: flap = extend(flap, inset: slot / 2) on left.top
-
-  panel front_bottom: flap = extend(flap, inset: slot / 2) on front.bottom
-  panel right_bottom: flap = extend(flap, inset: slot / 2) on right.bottom
-  panel back_bottom: flap = extend(flap, inset: slot / 2) on back.bottom
-  panel left_bottom: flap = extend(flap, inset: slot / 2) on left.bottom
+  # the same flap on the top and the bottom edge of every wall
+  for w in [front, right, back, left] {
+    panel top[w]: flap = extend(flap, inset: slot / 2) on w.top
+    panel bottom[w]: flap = extend(flap, inset: slot / 2) on w.bottom
+  }
 
   check front.width == back.width "Opposite walls are equal"
   check bounds().width <= 2400mm "Blank fits the corrugator width"
@@ -64,17 +60,17 @@ design rsc "Regular slotted container" {
     join glue seam: glue_flap.outside to left.inside { adhesive: "PVA" }
 
     step "Bottom inner flaps" {
-      fold right_bottom, left_bottom to 90deg
+      fold bottom[right], bottom[left] to 90deg
     }
     step "Bottom outer flaps" {
-      fold front_bottom, back_bottom to 90deg
+      fold bottom[front], bottom[back] to 90deg
     }
     step "Top inner flaps" {
-      fold right_top, left_top to 90deg
+      fold top[right], top[left] to 90deg
     }
     step "Top outer flaps" {
       duration: 1.5s
-      fold front_top, back_top to 90deg
+      fold top[front], top[back] to 90deg
     }
   }
 }

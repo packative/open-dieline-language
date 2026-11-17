@@ -28,10 +28,14 @@ do not. A processor MAY add its own diagnostics with codes outside the ranges be
 | E304 | A hinge does not lie on the boundary of both its panels. |
 | E305 | The fold graph of a piece is not connected. |
 | E306 | A cut shape separates a panel into two regions. |
+| E307 | A curved hinge crosses its chord, has an inflection, or is made of more than one segment. |
+| E308 | A `split` path crosses a hinge or a line of the panel. |
 | E330 | A nick is not on a `cut` line. |
 | E401 | A hinge is folded twice in one step. |
 | E402 | A fold angle is outside `-180deg..180deg`. |
 | E403 | A folding names a base panel twice for one piece, or a base that is not a panel. |
+| E404 | `slides_into` cannot determine the slide axis and `along` is not given. |
+| E405 | A piece moves in more than one fit, or fits form a cycle. |
 | E420 | A closing hinge does not reach its stated angle (Level 2). |
 | E421 | A join does not hold at the end of a step (Level 2). |
 

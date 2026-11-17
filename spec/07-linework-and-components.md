@@ -36,7 +36,7 @@ Other kinds are drawn as given and do not change any outline.
 ## 7.2 Loops
 
 ```
-for = "for" NAME "in" expr ".." expr "{" { geometry-statement } "}"
+for = "for" NAME "in" ( expr ".." expr | list ) "{" { geometry-statement } "}"
 ```
 
 ```pdl
@@ -45,11 +45,26 @@ for i in 0..vents - 1 {
 }
 ```
 
-Both bounds are integers and inclusive. The body runs once per value, in order; when the
-upper bound is below the lower bound it does not run. Bounds are evaluated once, before
-the first pass. A processor MAY refuse loops of more than 10 000 passes (E240).
+**Over a range.** Both bounds are integers and inclusive. The body runs once per value,
+in order; when the upper bound is below the lower bound it does not run. Bounds are
+evaluated once, before the first pass.
 
-Entities declared in a loop body MUST carry an index (2.7) that is different in each pass.
+**Over a list.** The body runs once per item, in order. The items are usually panels, so
+that the same flap or feature is put on several of them:
+
+```pdl
+for w in [front, right, back, left] {
+  panel top[w]: flap = extend(W / 2, inset: 3mm) on w.top
+  panel bottom[w]: flap = extend(W / 2, inset: 3mm) on w.bottom
+}
+```
+
+This declares `top[front]`, `top[right]`, ... and `top` as the list of all four. A list
+may also hold numbers, lengths, points or tuples of values for the body to use.
+
+A processor MAY refuse loops of more than 10 000 passes (E240). Entities declared in a
+loop body MUST carry an index (2.7) that is different in each pass: the loop variable,
+or an expression of it.
 
 ## 7.3 Conditions
 

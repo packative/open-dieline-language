@@ -40,7 +40,7 @@ no components, only named geometry.
 | Diagnostics | errors and warnings, each with code, message and source position |
 
 Names of entities created by a component instance are written `instance.name`; indexed
-names are written `name[i]`.
+names are written `name[i]` or `name[entity]`.
 
 ## 11.3 JSON form
 
@@ -94,7 +94,7 @@ Canonical form, so that two processors write the same text for the same dieline:
 4. Coordinates are plain numbers in millimetres, rounded to the drawing `precision`,
    without trailing zeros. Fold angles keep the `deg` suffix.
 5. Names from component instances replace `.` with `__`; indexed names replace `[i]`
-   with `_i`.
+   with `_i` (`vent[2]` becomes `vent_2`, `top[front]` becomes `top_front`).
 6. Metadata, drawing settings, materials and process are written with every attribute.
    Parameters, `let`, `require` and `check` are not written.
 7. Foldings are written with one `fold` per hinge and step, joins after the step they
