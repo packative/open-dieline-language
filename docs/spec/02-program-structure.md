@@ -13,7 +13,9 @@ import    = "import" STRING "as" NAME
 
 A file holds any number of designs and components. `import "closures.odl" as closures`
 makes the components of another file available as `closures.<name>`. The path is relative
-to the importing file. Imports MUST NOT form a cycle. Only components are imported;
+to the importing file. Imports MUST NOT form a cycle, and an import that cannot be read
+is an error (E102). A processor MUST NOT read an import from outside the directory tree
+it was told to work in, and SHOULD limit the number and size of imported files. Only components are imported;
 designs of the imported file are ignored.
 
 ## 2.2 Designs
@@ -24,7 +26,7 @@ design = "design" NAME [ STRING ] "{" { design-item } "}"
 
 A design is one package: its parameters, materials, pieces, process and foldings. The
 optional string is its title. Items may appear in any order, but a name MUST be declared
-before it is used (2.5).
+before it is used (2.6).
 
 ```odl
 design rsc "Regular slotted container" {
@@ -55,11 +57,19 @@ design rsc "Regular slotted container" {
 | Key | Value | Meaning |
 |---|---|---|
 | `standard` | string | A catalogue code this design follows, e.g. `"FEFCO 0201"`. |
+| `scheme`, `code`, `edition` | string | The same in parts: `"FEFCO"`, `"0201"`, the edition of the catalogue. |
+| `dimensions` | `inner`, `outer`, `crease` | What the main parameters measure: the inside of the package, its outside, or crease to crease on the blank. |
+| `joint` | `glued`, `stitched`, `taped`, `none` | How the manufacturer's joint is closed. |
 | `description` | string | One sentence about the design. |
-| `author`, `license` | string | Provenance. |
+| `author`, `license`, `revision` | string | Provenance. |
 | `tags` | list of strings | Free classification. |
 
 Other keys are allowed and are passed through to the resolved dieline unchanged.
+
+**Extension attributes.** In any attribute block of any statement, a key that starts
+with `x_` is an extension attribute. A processor that does not know it MUST keep it and
+write it to the resolved dieline and to the solved profile unchanged. This is how a tool
+carries its own data through ODL.
 
 ## 2.4 Drawing settings
 
@@ -90,22 +100,50 @@ only in a folding (9.5).
 
 ## 2.6 Names and scopes
 
-- A design has one namespace for parameters, `let` values, materials, pieces, panels,
-  hinges, drawn lines, component instances and foldings. Every name is declared once.
+There are three kinds of name.
+
+1. **Entities.** A design has one namespace for parameters, `let` values, materials,
+   pieces, panels, drawn lines, texts, component instances and foldings. Every name is
+   declared once (E200).
+2. **Hinges.** Hinges have their own namespace. A hinge made by attaching a panel has
+   the name of that panel, and the two do not clash: `right` is a panel wherever a panel
+   or an expression is expected, and a hinge where a hinge is expected (a `fold`, the
+   operand of `.kind`, `.curved`, `.chord` on a hinge).
+3. **Words.** Roles, line kinds, join types, fit relations and enumerated values have a
+   fixed meaning in their position and are not declared. They never clash with an entity:
+   a panel may be named `tuck` and have the role `tuck`.
+
+**Enumerated values.** A bare name is read as an enumerated value, not as an entity,
+exactly where a value of an enumeration is expected: as the default or override of an
+`enum` parameter, as the other operand of `==` or `!=` with a value of an `enum` type,
+as an argument or attribute whose type is an enumeration (`grain: x`, `side: outside`).
+Everywhere else a bare name is an entity.
+
+Scopes:
+
 - Panels are design-wide names even when declared inside a piece, so a folding can name
   any panel without qualification.
-- A name is visible from the end of its declaration to the end of the design.
+- A name MUST be declared earlier in the text than every use of it (E200). This also
+  holds for `check`, which is evaluated late (8.3) but may only name what is declared
+  before it.
 - A `for` variable is visible in the loop body only. A `let` inside a `for`, `if` or
   component body is visible to the end of that body.
 - A name declared inside an `if` branch exists only when the branch is taken. Using it
-  when it does not exist is an error.
+  when it does not exist is an error (E200), except in a folding (7.4).
 - A component body sees its own parameters and declarations only, never the names of the
-  design that uses it (7.4).
+  design that uses it (7.5).
 
 ## 2.7 Indexed names
 
-A declaration inside a loop may carry an index: `draw cut vent[i] ...`. The index is an
-integer, or a declared entity when the loop runs over a list of entities (7.2):
-`panel top[w] ...` with `w` a panel gives `top[front]`, `top[right]`, ... Each is a
-separate entity. The bare name (`vent`, `top`) is the list of all of them, in the order
-they were declared.
+A declaration may carry an index: `draw cut vent[i] ...`. The index is an integer, or a
+declared entity when a loop runs over a list of entities (7.3): `panel top[w] ...` with
+`w` a panel gives `top[front]`, `top[right]`, ... Each is a separate entity, identified
+by its index value, not by its position: after `for i in 1..3`, `vent[1]` is the entity
+declared when `i` was 1.
+
+The bare name (`vent`, `top`) is the list of all of them, in the order they were
+declared. It is an empty list when the loop made no pass. An indexed name may also be
+declared outside a loop.
+
+Qualified names in a declaration (`panel top.lid = ...`) are allowed in the solved
+profile only (11.5).

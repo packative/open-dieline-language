@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4.3 -4.3 264.1 236.5" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif" role="img">
-<path d="M16.00,54.00 L96.00,54.00 L96.00,174.00 L16.00,174.00 L16.00,54.00Z M80.00,78.00 L32.00,78.00 L32.00,126.00 L80.00,126.00 L80.00,78.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
+<path d="M16.00,54.00 L96.00,54.00 L96.00,174.00 L16.00,174.00 L16.00,54.00Z M75.33,143.99 L75.65,143.96 L75.98,143.90 L76.29,143.83 L76.61,143.73 L76.91,143.62 L77.21,143.48 L77.50,143.33 L77.78,143.16 L78.04,142.97 L78.30,142.76 L78.54,142.54 L78.76,142.30 L78.97,142.04 L79.16,141.78 L79.33,141.50 L79.48,141.21 L79.62,140.91 L79.73,140.61 L79.83,140.29 L79.90,139.98 L79.96,139.65 L79.99,139.33 L80.00,139.00 L80.00,101.00 L79.99,100.67 L79.96,100.35 L79.90,100.02 L79.83,99.71 L79.73,99.39 L79.62,99.09 L79.48,98.79 L79.33,98.50 L79.16,98.22 L78.97,97.96 L78.76,97.70 L78.54,97.46 L78.30,97.24 L78.04,97.03 L77.78,96.84 L77.50,96.67 L77.21,96.52 L76.91,96.38 L76.61,96.27 L76.29,96.17 L75.98,96.10 L75.65,96.04 L75.33,96.01 L75.00,96.00 L37.00,96.00 L36.67,96.01 L36.35,96.04 L36.02,96.10 L35.71,96.17 L35.39,96.27 L35.09,96.38 L34.79,96.52 L34.50,96.67 L34.22,96.84 L33.96,97.03 L33.70,97.24 L33.46,97.46 L33.24,97.70 L33.03,97.96 L32.84,98.22 L32.67,98.50 L32.52,98.79 L32.38,99.09 L32.27,99.39 L32.17,99.71 L32.10,100.02 L32.04,100.35 L32.01,100.67 L32.00,101.00 L32.00,139.00 L32.01,139.33 L32.04,139.65 L32.10,139.98 L32.17,140.29 L32.27,140.61 L32.38,140.91 L32.52,141.21 L32.67,141.50 L32.84,141.78 L33.03,142.04 L33.24,142.30 L33.46,142.54 L33.70,142.76 L33.96,142.97 L34.22,143.16 L34.50,143.33 L34.79,143.48 L35.09,143.62 L35.39,143.73 L35.71,143.83 L36.02,143.90 L36.35,143.96 L36.67,143.99 L37.00,144.00 L75.00,144.00 L75.33,143.99Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
 <path d="M96.00,54.00 L96.00,174.00 L136.00,174.00 L136.00,54.00 L96.00,54.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
 <path d="M136.00,54.00 L136.00,174.00 L216.00,174.00 L216.00,54.00 L136.00,54.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
 <path d="M216.00,54.00 L216.00,174.00 L255.55,174.00 L255.55,54.00 L216.00,54.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
@@ -8,10 +8,10 @@
 <path d="M136.50,14.00 L215.50,14.00 L215.50,0.00 L136.50,0.00 L136.50,14.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
 <path d="M216.00,174.00 L136.00,174.00 L136.00,214.00 L216.00,214.00 L216.00,174.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
 <path d="M215.50,214.00 L136.50,214.00 L136.50,228.00 L215.50,228.00 L215.50,214.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
-<path d="M96.50,54.00 L135.50,54.00 L128.58,35.00 L99.17,35.00 L96.50,54.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
-<path d="M216.50,54.00 L255.05,54.00 L252.38,35.00 L223.42,35.00 L216.50,54.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
-<path d="M135.50,174.00 L96.50,174.00 L99.17,193.00 L128.58,193.00 L135.50,174.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
-<path d="M255.05,174.00 L216.50,174.00 L223.42,193.00 L252.38,193.00 L255.05,174.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
+<path d="M96.00,54.00 L136.00,54.00 L129.08,35.00 L98.67,35.00 L96.00,54.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
+<path d="M136.00,174.00 L96.00,174.00 L98.67,193.00 L129.08,193.00 L136.00,174.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
+<path d="M216.00,54.00 L255.55,54.00 L252.88,35.00 L222.92,35.00 L216.00,54.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
+<path d="M255.55,174.00 L216.00,174.00 L222.92,193.00 L252.88,193.00 L255.55,174.00Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="0.49" stroke-linejoin="round"/>
 <polyline points="96.00,174.00 96.00,54.00" fill="none" stroke="#f5f0ff" stroke-width="1.18"/>
 <polyline points="96.00,174.00 96.00,54.00" fill="none" stroke="#2f6bff" stroke-width="0.49" stroke-dasharray="2.45 1.47"/>
 <polyline points="136.00,174.00 136.00,54.00" fill="none" stroke="#f5f0ff" stroke-width="1.18"/>
@@ -30,13 +30,13 @@
 <polyline points="136.00,214.00 216.00,214.00" fill="none" stroke="#2f6bff" stroke-width="0.49" stroke-dasharray="2.45 1.47"/>
 <polyline points="136.00,54.00 96.00,54.00" fill="none" stroke="#f5f0ff" stroke-width="1.18"/>
 <polyline points="136.00,54.00 96.00,54.00" fill="none" stroke="#2f6bff" stroke-width="0.49" stroke-dasharray="2.45 1.47"/>
-<polyline points="255.55,54.00 216.00,54.00" fill="none" stroke="#f5f0ff" stroke-width="1.18"/>
-<polyline points="255.55,54.00 216.00,54.00" fill="none" stroke="#2f6bff" stroke-width="0.49" stroke-dasharray="2.45 1.47"/>
 <polyline points="96.00,174.00 136.00,174.00" fill="none" stroke="#f5f0ff" stroke-width="1.18"/>
 <polyline points="96.00,174.00 136.00,174.00" fill="none" stroke="#2f6bff" stroke-width="0.49" stroke-dasharray="2.45 1.47"/>
+<polyline points="255.55,54.00 216.00,54.00" fill="none" stroke="#f5f0ff" stroke-width="1.18"/>
+<polyline points="255.55,54.00 216.00,54.00" fill="none" stroke="#2f6bff" stroke-width="0.49" stroke-dasharray="2.45 1.47"/>
 <polyline points="216.00,174.00 255.55,174.00" fill="none" stroke="#f5f0ff" stroke-width="1.18"/>
 <polyline points="216.00,174.00 255.55,174.00" fill="none" stroke="#2f6bff" stroke-width="0.49" stroke-dasharray="2.45 1.47"/>
-<text x="69.6" y="150.1" font-size="6.1" text-anchor="middle" dominant-baseline="central" fill="#5b03af">front</text>
+<text x="64.0" y="75.1" font-size="6.1" text-anchor="middle" dominant-baseline="central" fill="#5b03af">front</text>
 <text x="116.0" y="114.0" font-size="6.1" text-anchor="middle" dominant-baseline="central" fill="#5b03af">right</text>
 <text x="176.0" y="114.0" font-size="6.1" text-anchor="middle" dominant-baseline="central" fill="#5b03af">back</text>
 <text x="235.8" y="114.0" font-size="6.1" text-anchor="middle" dominant-baseline="central" fill="#5b03af">left</text>
@@ -46,7 +46,7 @@
 <text x="176.0" y="194.0" font-size="6.1" text-anchor="middle" dominant-baseline="central" fill="#5b03af">bottom.lid</text>
 <text x="176.0" y="221.0" font-size="6.1" text-anchor="middle" dominant-baseline="central" fill="#5b03af">bottom.tuck</text>
 <text x="115.0" y="44.9" font-size="6.1" text-anchor="middle" dominant-baseline="central" fill="#5b03af">dust_tr</text>
-<text x="236.8" y="44.9" font-size="6.1" text-anchor="middle" dominant-baseline="central" fill="#5b03af">dust_tl</text>
 <text x="115.0" y="183.1" font-size="6.1" text-anchor="middle" dominant-baseline="central" fill="#5b03af">dust_br</text>
+<text x="236.8" y="44.9" font-size="6.1" text-anchor="middle" dominant-baseline="central" fill="#5b03af">dust_tl</text>
 <text x="236.8" y="183.1" font-size="6.1" text-anchor="middle" dominant-baseline="central" fill="#5b03af">dust_bl</text>
 </svg>

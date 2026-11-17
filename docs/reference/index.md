@@ -9,7 +9,7 @@ reference decides.
 
 | Document | What it defines |
 |---|---|
-| [Specification](../spec/00-overview.md) | The meaning of every construct, in chapters 0 to 12 |
+| [Specification](../spec/00-overview.md) | The meaning of every construct, in chapters 0 to 13 |
 | [Grammar](grammar.md) | The syntax, as an LALR(1) grammar. Normative for what parses |
 | [Resolved Dieline Schema](schema.md) | The JSON form of an evaluated design |
 | [Diagnostics](../spec/12-diagnostics.md) | Every error and warning code |
@@ -31,5 +31,6 @@ reference decides.
 | 10 | [Process](../spec/10-process.md) | Manufacturing defaults and limits |
 | 11 | [Resolved Dieline](../spec/11-resolved-dieline.md) | Evaluation, JSON form, solved profile |
 | 12 | [Diagnostics](../spec/12-diagnostics.md) | Error and warning codes |
+| 13 | [Exchange Mappings](../spec/13-exchange-mappings.md) | Informative: PDF processing steps, CFF2, DXF |
 
-Status: draft 0.1. See [Known Issues](../project/known-issues.md) before relying on a rule.
+Status: draft 0.2. See [Known Issues](../project/known-issues.md) before relying on a rule.

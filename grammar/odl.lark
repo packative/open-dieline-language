@@ -1,6 +1,9 @@
 // ODL - Open Dieline Language
-// Normative grammar for ODL 0.1 (draft). Lark syntax, LALR(1).
-// Whitespace and newlines are insignificant; '#' starts a comment to end of line.
+// Normative grammar for ODL 0.2 (draft). Lark syntax, LALR(1).
+// White space and line breaks are insignificant; '#' starts a comment to end of line.
+// The grammar uses no lookahead and no terminal priorities, so it can drive
+// token-level constrained decoding. Load it with a lexer that reserves keywords
+// everywhere (Lark: parser="lalr", lexer="basic").
 
 start: version_decl import_stmt* (design | component)*
 
@@ -14,7 +17,6 @@ design: "design" NAME STRING? "{" design_item* "}"
 ?design_item: meta
             | drawing
             | param
-            | require
             | material
             | process
             | piece
@@ -31,56 +33,63 @@ process: "process" attr_block
 material: "material" NAME "=" NAME attr_block?
 
 param: "param" NAME ":" type "=" expr ["in" expr ".." expr] STRING?
-type: NAME ["(" NAME ("," NAME)* ")"]
-require: "require" expr STRING?
+type: any_name ["(" NAME ("," NAME)* ")"]     // "panel" and "material" are also type names
 
 piece: "piece" NAME STRING? ["of" NAME] "{" geom_stmt* "}"
 
 // ---- geometry statements ---------------------------------------------------
 
 ?geom_stmt: let
+          | require
           | check
           | panel
           | hinge
           | split
           | draw
+          | text
           | nick
           | use
           | for_stmt
           | if_stmt
 
 let: "let" NAME "=" expr
+require: "require" expr STRING?
 check: "check" expr STRING?
 
 panel: "panel" target [":" NAME] "=" expr [attach | placement] attr_block?
-attach: "on" expr ["as" kind_spec]
+attach: "on" expr ["from" expr "to" expr] ["as" kind_spec]
 placement: "at" expr ["rotate" expr]
 
-hinge: "hinge" target ":" expr "~" expr ["as" kind_spec] attr_block?
-split: "split" target ":" expr "along" expr ["as" kind_spec] "into" NAME "," NAME
+hinge: "hinge" target ":" expr ["along" expr] ["as" kind_spec] attr_block?
+split: "split" target ":" expr "along" expr ["as" kind_spec] "into" target "," target
 draw: "draw" kind_spec target ["in" expr] "=" expr [placement] attr_block?
+text: "text" target ["in" expr] "=" expr [placement] attr_block?
 nick: "nick" expr attr_block?
-use: "use" target ":" expr "on" expr
+use: "use" target ":" expr [attach | placement]
 
 for_stmt: "for" NAME "in" expr [".." expr] "{" geom_stmt* "}"   // integer range, or a list
 if_stmt: "if" expr "{" geom_stmt* "}" ["else" (if_stmt | "{" geom_stmt* "}")]
 
-target: NAME ["[" expr "]"]
+// A declared name. Qualified forms (a.b) are for the solved profile only.
+target: NAME ("." NAME | "[" expr "]")*
 kind_spec: NAME ["(" [arg ("," arg)*] ")"]
 
 // ---- folding ---------------------------------------------------------------
 
 folding: "folding" NAME STRING? "{" folding_item* "}"
-?folding_item: attr | step | join | fit
-step: "step" STRING? "{" (fold | attr)* "}"
+?folding_item: attr | step | join | fit | folding_if
+step: "step" STRING? "{" step_item* "}"
+?step_item: fold | attr | step_if
 fold: "fold" expr ("," expr)* "to" expr
-join: "join" NAME NAME ":" expr "to" expr attr_block?
+!join: "join" NAME NAME ":" expr ("to" | "through") expr attr_block?
 fit: "fit" NAME NAME NAME attr_block?
+folding_if: "if" expr "{" folding_item* "}" ["else" "{" folding_item* "}"]
+step_if: "if" expr "{" step_item* "}" ["else" "{" step_item* "}"]
 
 // ---- attributes ------------------------------------------------------------
 
 attr_block: "{" attr* "}"
-attr: NAME ":" (expr | attr_block) ","?
+attr: any_name ":" (expr | attr_block) ","?
 
 // ---- expressions -----------------------------------------------------------
 
@@ -94,10 +103,11 @@ if_expr: "if" expr "then" expr "else" expr
 !?sum: term (("+" | "-") term)*
 ?term: unary (MUL_OP unary)*
 ?unary: "-" unary -> neg
-      | at_expr
+      | pair
+?pair: at_expr ["~" at_expr]
 ?at_expr: postfix ["@" postfix]
 ?postfix: atom
-        | postfix "." NAME -> member
+        | postfix "." any_name -> member
         | postfix "[" expr "]" -> index
         | postfix "(" [arg ("," arg)*] ")" -> call
 ?atom: NUMBER
@@ -109,28 +119,38 @@ if_expr: "if" expr "then" expr "else" expr
      | "(" expr ("," expr)+ ")" -> tuple
      | "[" [expr ("," expr)*] "]" -> list
      | path
-arg: [NAME ":"] expr
+arg: [any_name ":"] expr
+
+// A member, an attribute key or an argument name may be any word, reserved or not.
+!any_name: NAME
+         | "along" | "and" | "arc" | "as" | "at" | "bulge" | "ccw" | "check" | "close"
+         | "component" | "curve" | "cw" | "design" | "draw" | "drawing" | "else" | "export"
+         | "false" | "fit" | "fold" | "folding" | "for" | "from" | "hinge" | "if" | "import"
+         | "in" | "into" | "join" | "kind" | "large" | "let" | "line" | "material" | "meta"
+         | "move" | "nick" | "not" | "odl" | "of" | "on" | "or" | "panel" | "param" | "path"
+         | "piece" | "process" | "radius" | "require" | "rotate" | "split" | "step" | "text"
+         | "then" | "through" | "to" | "true" | "use" | "via"
 
 // ---- paths -----------------------------------------------------------------
 
-path: "path" "{" path_cmd* "}"
-?path_cmd: "move" expr -> move_to
-         | "line" "to" expr seg_opts -> line_to
-         | "arc" "to" expr arc_shape ARC_DIR? LARGE? seg_opts -> arc_to
+path: "path" "{" move_to path_seg* close? "}"
+move_to: "move" expr
+?path_seg: "line" "to" expr seg_opts -> line_to
+         | "arc" "to" expr arc_shape arc_dir? large? seg_opts -> arc_to
          | "curve" "to" expr "via" expr "," expr seg_opts -> curve_to
-         | "close" seg_opts -> close
+close: "close" seg_opts
 arc_shape: "radius" expr | "bulge" expr
+!arc_dir: "cw" | "ccw"
+!large: "large"
 seg_opts: ["as" NAME] ["kind" kind_spec]
 
 // ---- terminals -------------------------------------------------------------
 
-NUMBER.2: /\d+(\.\d+)?(mm|cm|m|in|pt|deg|rad|s|%)?(?![A-Za-z_0-9])/
-STRING: /"([^"\\\n]|\\.)*"/
+NUMBER: /\d+(\.\d+)?(mm|cm|m|in|pt|deg|rad|s|%)?/
+STRING: /"([^"\\\n]|\\["\\])*"/
 NAME: /[A-Za-z_][A-Za-z_0-9]*/
 CMP_OP: "==" | "!=" | "<=" | ">=" | "<" | ">"
 MUL_OP: "*" | "/"
-ARC_DIR.3: /(cw|ccw)(?![A-Za-z_0-9])/
-LARGE.3: /large(?![A-Za-z_0-9])/
 
 COMMENT: /#[^\n]*/
 %import common.WS

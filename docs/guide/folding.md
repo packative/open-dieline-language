@@ -43,12 +43,19 @@ hinge was drawn.
 
 ## Joins
 
-A join states that two faces lie against each other after a step.
+A join states that two things meet after a step. There are three forms.
 
 ```odl
 join glue seam: glue_flap.outside to left.inside { adhesive: "hot melt" }
-join tuck top_lock: tuck.outside to front.inside
+join contact corner: left.right to front.left
+join lock catch: tab through slot_line { clearance: 1mm }
 ```
+
+| Form | States |
+|---|---|
+| Face to face | Two faces lie against each other; the faces also say which panel is on which side |
+| Edge to edge | Two edges lie along each other: a tube or a corner closes |
+| Panel through slot | A tab passes through a cut |
 
 | Type | Meaning |
 |---|---|
@@ -57,16 +64,16 @@ join tuck top_lock: tuck.outside to front.inside
 | `lock` | A tab held in a slot or behind an edge |
 | `contact` | Touching without holding |
 
-Write a join after the step that brings the faces together. It holds from then on. The
-two faces say which panel lies on which side of the other.
+Write a join after the step that brings the parts together. It holds from then on.
 
-A processor at Level 2 verifies each join from the geometry: the panels are parallel,
-the named faces look at each other, and they overlap within a tolerance.
+A processor at Level 2 verifies each join from the geometry. A wall that is too long, a
+glue flap on the wrong panel or a tab that misses its slot fails a join instead of
+producing a plausible picture.
 
-!!! warning "Limits of join checking in draft 0.1"
-    The reference model has no board thickness, so a join cannot tell an inside lap from
-    an outside lap, and it does not prove that a tube closes edge to edge. See
-    [Known Issues](../project/known-issues.md).
+!!! warning "What verification does not prove"
+    The reference model has no board thickness. It verifies sizes, angles and joins to
+    within a tolerance of about one caliper, and it records, without measuring, which of
+    two glued panels is on the inside. Thickness-exact fit is left to tools.
 
 ## Several Foldings
 

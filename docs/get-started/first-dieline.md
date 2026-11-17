@@ -17,7 +17,7 @@ a tear line. It takes about ten minutes to read.
 Every file starts with the language version. A `design` is one package.
 
 ```odl
-odl 0.1
+odl 0.2
 
 design sleeve "Open-ended sleeve" {
 }
@@ -74,13 +74,15 @@ shape removes material: here, a window.
 ```odl
 draw cut window in front = rect(45mm, 30mm, round: 4mm, origin: center) at front.center
 draw perf(cut: 3mm, tie: 1mm) tear_line in back = path {
-  move back.base @ 50%
-  line to back.outer @ 50%
+  move (45mm, 0mm)
+  line to (45mm, 60mm)
 }
 ```
 
-`back.base` is the hinge edge of `back` and `back.outer` the edge opposite it. `@ 50%`
-is the point half-way along an edge. The tear line runs between the two.
+Coordinates inside `in back` are measured from the lower-left corner of `back`, x to the
+right and y up, as you see the panel on the blank. The tear line runs up the middle of
+the back wall. In the full program it is written with the parameters: `(L / 2, 0mm)` to
+`(L / 2, H)`.
 
 ## 6. Fold It
 
@@ -95,8 +97,13 @@ folding erect {
     fold right, back, left, glue_flap to 90deg
   }
   join glue seam: glue_flap.outside to left.inside
+  join contact corner: left.right to front.left
 }
 ```
+
+The first join says the glue flap lies against the inside of the last wall. The second
+says the free edge of that wall meets the front: the tube closes. A processor can verify
+both from the geometry.
 
 The hinge of an attached panel is named like the panel, so `fold right` folds the
 crease that `right` hangs from.

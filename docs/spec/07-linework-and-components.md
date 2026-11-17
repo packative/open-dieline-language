@@ -1,8 +1,8 @@
 ---
-description: "The draw statement for windows, holes, slits and tear lines; loops; conditions; reusable components."
+description: "The draw statement for windows, holes, notches, slits and tear lines; text; loops; conditions; reusable components placed on an edge or at a point."
 ---
 
-# 7. Linework, components and control flow
+# 7. Linework, text, components and control flow
 
 ## 7.1 Drawing lines
 
@@ -33,11 +33,41 @@ the panel named by `in`, or from every panel of the piece it overlaps when there
 shape that lies outside the panel is discarded. A shape that cuts a panel into two
 separate regions is an error (E306).
 
-**Open cut paths are slits.** They do not remove material and MUST stay inside the panel.
+The cut is applied where the statement stands. Statements after it see the panel with
+the hole or notch; statements before it saw the panel without. An edge that a notch
+interrupts keeps its name (5.8). A panel MUST be attached to an edge before a notch
+removes the part of the edge it hangs from (E304).
+
+**Open cut paths are slits.** They do not remove material and MUST stay inside the panel
+(E311).
 
 Other kinds are drawn as given and do not change any outline.
 
-## 7.2 Loops
+A drawn line has `.length`, `.start`, `.end` and `.kind`, and a closed one `.area`.
+
+## 7.2 Text
+
+```
+text = "text" name [ "in" panel ] "=" string [ "at" point [ "rotate" angle ] ] [ attributes ]
+```
+
+```odl
+text glue_note in glue_flap = "GLUE" at glue_flap.center { height: 3mm }
+```
+
+`text` puts a note on the drawing: a panel name, a glue instruction, a part number. It
+is of class `annotation` (6.3) and is never tooled.
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `height` | length | `3mm` | Height of the capital letters. |
+| `anchor` | `center`, `start`, `end` | `center` | Which point of the text sits at `at`. |
+| `face` | `inside`, `outside` | the drawn side | The face the note belongs to. |
+
+ODL has no statement for dimension lines. A tool draws dimensions itself, from the
+parameters and the geometry.
+
+## 7.3 Loops
 
 ```
 for = "for" NAME "in" ( expr ".." expr | list ) "{" { geometry-statement } "}"
@@ -67,10 +97,10 @@ This declares `top[front]`, `top[right]`, ... and `top` as the list of all four.
 may also hold numbers, lengths, points or tuples of values for the body to use.
 
 A processor MAY refuse loops of more than 10 000 passes (E240). Entities declared in a
-loop body MUST carry an index (2.7) that is different in each pass: the loop variable,
-or an expression of it.
+loop body MUST carry an index (2.7) that is different in each pass (E242): the loop
+variable, or an expression of it.
 
-## 7.3 Conditions
+## 7.4 Conditions
 
 ```
 if = "if" expr "{" { geometry-statement } "}" [ "else" ( if | "{" { geometry-statement } "}" ) ]
@@ -84,40 +114,61 @@ if opening == tear {
 
 The condition is a `bool`. Only the taken branch is evaluated. Because the fold graph may
 change with a condition, a folding that names a panel which does not exist for the
-current parameter values skips that panel with a warning (W410) instead of failing.
+current parameter values skips that panel with a warning (W410) instead of failing. A
+folding can also choose statements itself, with `if` inside the folding or a step (9).
 
-## 7.4 Components
+## 7.5 Components
 
 A component is a reusable group of panels and linework with its own parameters.
 
 ```
 component = "component" NAME "(" [ parameters ] ")" [ "on" NAME ] "{" { geometry-statement | export } "}"
 export    = "export" NAME { "," NAME }
-use       = "use" name ":" call "on" edge
+use       = "use" name ":" call [ "on" edge [ "from" a "to" b ] | "at" point [ "rotate" angle ] ]
 ```
 
 ```odl
-component tuck_closure(depth: length, tuck: length = 15mm, corner: length = 3mm) on edge {
+component tuck_closure(depth: length, tuck_depth: length = 15mm, corner: length = 3mm) on edge {
   panel lid: closure = extend(depth) on edge
-  panel tuck: tuck = extend(tuck, inset: 0.5mm, round: corner) on lid.outer
+  panel tuck: tuck = extend(tuck_depth, inset: 0.5mm, round: corner) on lid.outer
   export lid, tuck
 }
 ```
 
 ```odl
-use top: tuck_closure(W, tuck: 14mm) on back.top
+use top: tuck_closure(W, tuck_depth: 14mm) on back.top
 ```
 
 - A component parameter has a type and may have a default. Parameters without a default
-  MUST be supplied by `use`.
-- The name after `on` in the header stands for the edge the component is attached to.
-  Inside the body it is an edge like any other.
-- The body sees only its parameters, its own declarations and the attachment edge. It
-  cannot read parameters, materials or panels of the design; pass what it needs.
+  MUST be supplied by `use` (E204). Besides the parameter types of 3.1, a component
+  parameter may be a `point`, a `panel`, an `edge` or a `material`, so that a design can
+  hand a component what it is to work on.
+- **Edge components.** A component with `on <name>` in its header attaches to an edge.
+  The name stands for that edge inside the body. It is used with `use ... on <edge>`,
+  and `from ... to` narrows it to a part of the edge (5.3).
+- **Free components.** A component without `on` in its header is placed with
+  `use ... at <point>`, or with neither when it only works on what it is passed. Inside
+  its body the piece frame is moved to `at` and turned by `rotate`.
+
+    ```odl
+    component euro_hole(target: panel, width: length = 32mm) {
+      draw cut hole in target = slot(width, 8mm) at target.center + (0mm, 4mm)
+      draw cut top_notch in target = circle(8mm) at target.center + (0mm, 8mm)
+      export hole
+    }
+    ```
+
+    ```odl
+    use hang: euro_hole(header)
+    ```
+
+- The body sees only its parameters and its own declarations. It cannot read
+  parameters, materials or panels of the design; pass what it needs. `require` in a
+  body checks its parameters.
 - `export` lists the entities that are visible from outside, as `<instance>.<name>`:
   `top.lid`, `top.tuck`, `top.lid.outer`. Everything else is private.
 - A component MAY use other components. Use MUST NOT be recursive (E241).
-- Entities created by an instance belong to the piece of the edge it is attached to.
+- Entities created by an instance belong to the piece of the edge or panel it works on.
 
 Components are the unit of reuse for closures, locks, handles and inserts, and the unit a
 standard library is built from.

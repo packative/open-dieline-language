@@ -36,9 +36,10 @@ reads it.
 
 ## Which Line Types Does It Know?
 
-Cut, crease, perforation, cut-crease and half cut, with arguments such as cut and tie
-length or cut depth, plus annotation kinds for bleed, safety, glue and varnish-free
-areas. More tooling kinds are planned; see [Known Issues](known-issues.md).
+Cut, crease, score, perforation, cut-crease, half cut, kiss cut and emboss, with
+arguments such as cut and tie length, cut depth, rule thickness and bridges; print kinds
+for bleed, safety, glue and varnish-free areas; and custom kinds, so a special rule of
+another system passes through unchanged. See [Line Kinds](../spec/06-line-kinds.md).
 
 ## Why Should an AI Agent Write ODL Instead of Coordinates?
 

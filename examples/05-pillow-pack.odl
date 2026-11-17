@@ -1,4 +1,4 @@
-odl 0.1
+odl 0.2
 
 # A pillow pack: two panels glued into a flat sleeve, closed at each end by two
 # lens-shaped flaps on curved creases. Folding the flaps in bows the body.
@@ -15,7 +15,9 @@ design pillow "Pillow pack" {
 
   let k = 2 * sag / W                 # bulge of an arc with chord W and depth sag
 
-  # Both body panels end in creases that curve into the panel.
+  # Both body panels end in creases that curve into the panel. `back` is attached to a
+  # right edge, so its outline is written in the hinge frame: x runs down the hinge
+  # from its top end, y to the right.
   panel front: wall = path {
     move (0mm, 0mm)
     arc to (W, 0mm) bulge -k as end_a
@@ -43,8 +45,9 @@ design pillow "Pillow pack" {
     } on p.end_b
   }
 
-  # a thumb notch in the outer flap of one end
-  draw cut thumb in flap_a[front] = circle(14mm) at flap_a[front].center + (0mm, sag)
+  # a thumb notch in the rim of one flap; that flap hangs below `front`, so its rim
+  # is `sag` below its centre
+  draw cut thumb in flap_a[front] = circle(14mm) at flap_a[front].center - (0mm, sag)
 
   check front.end_a.chord == W "The end creases span the full width"
 

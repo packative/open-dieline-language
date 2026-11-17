@@ -17,5 +17,5 @@
 <text x="177.0" y="30.0" font-size="6.0" text-anchor="middle" dominant-baseline="central" fill="#5b03af">back</text>
 <text x="236.8" y="30.0" font-size="6.0" text-anchor="middle" dominant-baseline="central" fill="#5b03af">left</text>
 <text x="6.1" y="30.0" font-size="6.0" text-anchor="middle" dominant-baseline="central" fill="#5b03af" transform="rotate(-90 6.1 30.0)">glue_flap</text>
-<line x1="132.00" y1="30.00" x2="222.00" y2="30.00" stroke="#d97706" stroke-width="0.48" stroke-dasharray="1.44 0.48"/>
+<line x1="177.00" y1="60.00" x2="177.00" y2="0.00" stroke="#d97706" stroke-width="0.48" stroke-dasharray="1.44 0.48"/>
 </svg>

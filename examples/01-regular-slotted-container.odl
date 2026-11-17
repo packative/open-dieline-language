@@ -1,4 +1,4 @@
-odl 0.1
+odl 0.2
 
 # A regular slotted container (the FEFCO 0201 style): four walls in a row,
 # a glue flap, and four flaps at the top and at the bottom.
@@ -6,6 +6,8 @@ odl 0.1
 design rsc "Regular slotted container" {
   meta {
     standard: "FEFCO 0201"
+    dimensions: inner
+    joint: glued
     description: "One-piece shipping case with a glued manufacturer's joint"
   }
 
@@ -25,24 +27,24 @@ design rsc "Regular slotted container" {
   let wall_l = L + t                  # scored panel sizes include the board allowance
   let wall_w = W + t
   let wall_h = H + 2 * t
-  let flap = (W + t) / 2              # outer flaps meet in the middle
-  let slot = 2 * t                    # slot between neighbouring flaps
+  let flap_depth = (W + t) / 2        # outer flaps meet in the middle
+  let slot_width = 2 * t              # slot between neighbouring flaps
 
   require W <= L "W is the shorter side of the case"
 
   panel front: wall = rect(wall_l, wall_h)
-  panel right: wall = extend(wall_w) on front.right
-  panel back: wall = extend(wall_l) on right.right
-  panel left: wall = extend(wall_w - t) on back.right
-  panel glue_flap: glue = extend(glue_width, taper: 15deg) on front.left
+  panel right: wall = extend(wall_w) on front.right as score
+  panel back: wall = extend(wall_l) on right.right as score
+  panel left: wall = extend(wall_w - t) on back.right as score
+  panel glue_flap: glue = extend(glue_width, taper: 15deg) on front.left as score
 
   # the same flap on the top and the bottom edge of every wall
   for w in [front, right, back, left] {
-    panel top[w]: flap = extend(flap, inset: slot / 2) on w.top
-    panel bottom[w]: flap = extend(flap, inset: slot / 2) on w.bottom
+    panel top[w]: flap = extend(flap_depth, inset: slot_width / 2) on w.top as score
+    panel bottom[w]: flap = extend(flap_depth, inset: slot_width / 2) on w.bottom as score
   }
 
-  check front.top.length == back.top.length "Opposite walls are equal"
+  check front.width == back.width "Opposite walls are equal"
   check bounds().width <= 2400mm "Blank fits the corrugator width"
 
   process {
@@ -58,6 +60,7 @@ design rsc "Regular slotted container" {
       fold right, back, left, glue_flap to 90deg
     }
     join glue seam: glue_flap.outside to left.inside { adhesive: "PVA" }
+    join contact corner: left.right to front.left
 
     step "Bottom inner flaps" {
       fold bottom[right], bottom[left] to 90deg

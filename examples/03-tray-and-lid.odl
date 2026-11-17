@@ -1,4 +1,4 @@
-odl 0.1
+odl 0.2
 
 # A two-piece set: a glued-corner tray and a lid that sits over it.
 # Each piece is its own blank; the folding block says how they fit.
@@ -9,39 +9,46 @@ design tray_and_lid "Tray with lift-off lid" {
   param H: length = 40mm in 15mm..200mm "Tray height"
   param lid_h: length = 25mm in 10mm..200mm "Lid height"
 
-  material greyboard = solid_board { caliper: 1.2mm  grain: x }
+  material board = solid_board { caliper: 1.2mm  grain: x }
 
-  let t = greyboard.caliper
+  let t = board.caliper
   let ear = min(H, lid_h) - 2mm
-  let clearance = 2 * t + 0.5mm         # the lid passes over the tray walls
+  let fit_gap = 2 * t + 0.5mm           # the lid passes over the tray walls
 
-  piece tray "Tray" of greyboard {
+  piece tray "Tray" of board {
     panel tray_base: base = rect(L, W)
     panel tray_front: wall = extend(H) on tray_base.bottom
     panel tray_back: wall = extend(H) on tray_base.top
     panel tray_left: wall = extend(H) on tray_base.left
     panel tray_right: wall = extend(H) on tray_base.right
 
+    # glue ears on the side edges of the front and back walls; a pair of tapers on a
+    # vertical edge is (bottom, top), and the relief goes at the end next to the base
     panel tray_ear_fl: glue = extend(ear, taper: (0deg, 10deg)) on tray_front.left
-    panel tray_ear_fr: glue = extend(ear, taper: (10deg, 0deg)) on tray_front.right
+    panel tray_ear_fr: glue = extend(ear, taper: (0deg, 10deg)) on tray_front.right
     panel tray_ear_bl: glue = extend(ear, taper: (10deg, 0deg)) on tray_back.left
-    panel tray_ear_br: glue = extend(ear, taper: (0deg, 10deg)) on tray_back.right
+    panel tray_ear_br: glue = extend(ear, taper: (10deg, 0deg)) on tray_back.right
   }
 
-  piece lid "Lid" of greyboard {
-    panel lid_top: base = rect(L + clearance, W + clearance)
+  piece lid "Lid" of board {
+    panel lid_top: base = rect(L + fit_gap, W + fit_gap)
     panel lid_front: wall = extend(lid_h) on lid_top.bottom
     panel lid_back: wall = extend(lid_h) on lid_top.top
     panel lid_left: wall = extend(lid_h) on lid_top.left
     panel lid_right: wall = extend(lid_h) on lid_top.right
 
-    # thumb cut-outs so the lid can be gripped
-    draw cut grip_l in lid_left = slot(24mm, 12mm) at lid_left.outer @ 50%
-    draw cut grip_r in lid_right = slot(24mm, 12mm) at lid_right.outer @ 50%
+    panel lid_ear_fl: glue = extend(ear, taper: (0deg, 10deg)) on lid_front.left
+    panel lid_ear_fr: glue = extend(ear, taper: (0deg, 10deg)) on lid_front.right
+    panel lid_ear_bl: glue = extend(ear, taper: (10deg, 0deg)) on lid_back.left
+    panel lid_ear_br: glue = extend(ear, taper: (10deg, 0deg)) on lid_back.right
+
+    # thumb notches so the lid can be gripped: a closed cut placed on an edge
+    draw cut grip_l in lid_left = slot(12mm, 24mm) at lid_left.outer @ 50%
+    draw cut grip_r in lid_right = slot(12mm, 24mm) at lid_right.outer @ 50%
   }
 
   folding assemble "Erect both pieces and close" {
-    base: tray_base
+    base: [tray_base, lid_top]
 
     step "Tray walls" {
       fold tray_front, tray_back to 90deg
@@ -50,14 +57,23 @@ design tray_and_lid "Tray with lift-off lid" {
     step "Tray sides" {
       fold tray_left, tray_right to 90deg
     }
-    join glue corner_fl: tray_ear_fl.outside to tray_left.inside
-    join glue corner_fr: tray_ear_fr.outside to tray_right.inside
-    join glue corner_bl: tray_ear_bl.outside to tray_left.inside
-    join glue corner_br: tray_ear_br.outside to tray_right.inside
+    join glue tray_fl: tray_ear_fl.outside to tray_left.inside
+    join glue tray_fr: tray_ear_fr.outside to tray_right.inside
+    join glue tray_bl: tray_ear_bl.outside to tray_left.inside
+    join glue tray_br: tray_ear_br.outside to tray_right.inside
 
     step "Lid walls" {
-      fold lid_front, lid_back, lid_left, lid_right to 90deg
+      fold lid_front, lid_back to 90deg
+      fold lid_ear_fl, lid_ear_fr, lid_ear_bl, lid_ear_br to 90deg
     }
+    step "Lid sides" {
+      fold lid_left, lid_right to 90deg
+    }
+    join glue lid_fl: lid_ear_fl.outside to lid_left.inside
+    join glue lid_fr: lid_ear_fr.outside to lid_right.inside
+    join glue lid_bl: lid_ear_bl.outside to lid_left.inside
+    join glue lid_br: lid_ear_br.outside to lid_right.inside
+
     fit lid sits_on tray { open: 0 }
   }
 }

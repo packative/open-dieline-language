@@ -9,21 +9,28 @@ description: "Evaluation order, the resolved dieline and its JSON form, validity
 A processor evaluates a design for a set of parameter values in this order:
 
 1. **Parse** the file and its imports (errors E1xx).
-2. **Bind parameters**: each takes the supplied value or its default; ranges are checked
-   in declaration order (E201).
+2. **Bind parameters**, in declaration order: each takes the supplied value or its
+   default, and its range is checked (E201).
 3. **Evaluate the body** in source order: `let`, `require`, materials, and geometry
    statements. Loops and conditions are expanded; components are instantiated. Each
-   panel, hinge and line is computed when its statement is reached, so a statement sees
-   exactly the entities declared before it.
-4. **Apply cuts**: closed `cut` shapes are subtracted from panels (7.1), in source order.
-5. **Verify the built-in rules** (5.9).
-6. **Evaluate checks** (8.3).
-7. **Evaluate foldings** (chapter 9); at Level 2, verify them.
+   statement takes effect where it stands, closed cuts included (7.1), so a statement
+   sees exactly the geometry that the statements before it made. A value therefore
+   depends on where it is computed: a `let` that reads `p.area` before a window is cut
+   gets the area without the window.
+4. **Verify the built-in rules** (5.9) on the finished geometry.
+5. **Evaluate checks** (8.3) on the finished geometry.
+6. **Evaluate foldings** (chapter 9); at Level 2, verify them.
 
-Steps 1 to 5 stop at the first error. Steps 6 and 7 report every failure.
+Steps 1 to 4 stop at the first error. Steps 5 and 6 report every failure.
 
 The result is the same for the same source, imports and parameter values, on every
 conforming processor, up to the drawing `precision`.
+
+**Limits.** So that evaluating a program from an unknown source is safe, a processor MAY
+refuse a design that exceeds 10 000 loop passes in total, 100 000 entities, 10 000
+segments in one path or 64 levels of component use (E240), and MUST refuse imports from
+outside its working tree (2.1). ODL has no other way to consume resources: no recursion,
+no I/O, no unbounded loop.
 
 ## 11.2 The resolved dieline
 
@@ -37,14 +44,20 @@ no components, only named geometry.
 | Pieces | name, material, bounding box |
 | Panels | name, role, piece, outline as segments with kinds, holes |
 | Hinges | name, the two panels, kind with arguments, line segments |
-| Lines | name, kind with arguments, owner panel or piece, geometry |
+| Lines | name, kind with arguments and class, owner panel or piece, geometry |
 | Nicks | position, width, the line they sit on |
-| Foldings | base panels, steps with the angle of every hinge after each step, joins, fits |
+| Foldings | base panels, steps with the hinges that move in each and the angle each reaches, joins, fits |
+| Texts | name, string, position, height, owner |
 | Process | every attribute |
 | Diagnostics | errors and warnings, each with code, message and source position |
 
 Names of entities created by a component instance are written `instance.name`; indexed
-names are written `name[i]` or `name[entity]`.
+names are written `name[i]` or `name[entity]`. Extension attributes (2.3) and custom
+kinds (6.5) are carried unchanged.
+
+Every physical line appears once as tooling: a hinge is listed under hinges and is not
+repeated as a tooled segment of the two outlines it lies on. An exporter writes the
+free outline segments, the hinges and the drawn lines, and nothing twice.
 
 ## 11.3 JSON form
 
@@ -90,19 +103,26 @@ design folder "Two-panel folder, solved" {
 Canonical form, so that two processors write the same text for the same dieline:
 
 1. One `piece` block per piece, in source order; panels, then hinges, then lines, then
-   nicks, each in source order. `blank` is written explicitly.
+   texts, then nicks, each in source order. `blank` is written explicitly.
 2. Every panel is a free panel with a `path` outline in the piece frame, starting at the
-   vertex with the smallest y, then smallest x, running counter-clockwise.
+   vertex with the smallest y, then smallest x, running counter-clockwise. Its frame is
+   then the piece frame.
 3. Holes and notches are already applied to outlines; a hole is written as a closed
    `draw cut` line in its panel.
 4. Coordinates are plain numbers in millimetres, rounded to the drawing `precision`,
    without trailing zeros. Fold angles keep the `deg` suffix.
-5. Names from component instances replace `.` with `__`; indexed names replace `[i]`
-   with `_i` (`vent[2]` becomes `vent_2`, `top[front]` becomes `top_front`).
-6. Metadata, drawing settings, materials and process are written with every attribute.
-   Parameters, `let`, `require` and `check` are not written.
-7. Foldings are written with one `fold` per hinge and step, joins after the step they
-   follow.
+5. Names are written as in the resolved dieline. A declaration may therefore carry a
+   qualified or indexed name: `panel top.lid = ...`, `panel flap[front] = ...`. This is
+   allowed in the solved profile only.
+6. Every hinge is written as `hinge <name>: <a> ~ <b> as <kind>`, with `along <path>`
+   when it does not cover the whole shared boundary (a `relief`, an inset flap, a part
+   of an edge) and its attributes. A hinge keeps its name; because hinges have their own
+   namespace (2.6) it may equal the name of a panel.
+7. Metadata, drawing settings, materials and process are written with every attribute,
+   extension attributes included. Parameters, `let`, `require` and `check` are not
+   written.
+8. Foldings are written with one `fold` per hinge and step, joins after the step they
+   follow, without `if`.
 
 The solved profile is also the target of importers: a drawing with typed lines but no
 parameters becomes a Level 0 program, which can later be raised to Level 1 by hand or by

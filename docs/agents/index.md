@@ -69,7 +69,7 @@ for others.
 
 ## What You Can Rely On
 
-- **The grammar.** A program that parses is syntactically valid ODL 0.1.
+- **The grammar.** A program that parses is syntactically valid ODL 0.2.
 - **Determinism.** A program has one meaning. There is no hidden state and no I/O.
 - **Termination.** No recursion, bounded loops. Every program evaluates in finite time.
 - **Stable names.** Entities are addressed by declared names, never by position.
@@ -78,22 +78,30 @@ for others.
 
 - **There is no processor.** Nothing evaluates a program today. Parsing proves syntax
   only: names, units, selectors and geometry are not checked. Say so when you return ODL.
-- **The grammar accepts more than the language allows.** For example it accepts a name
-  used before its declaration. Follow the Spec Card, not only the grammar.
-- **Draft 0.1 has known defects.** Read [Known Issues](../project/known-issues.md)
-  before you rely on a rule.
-- **Some structures cannot be written.** Several tabs on one edge, tab-in-slot locks and
-  interlocking dividers have no construct in 0.1.
+- **The grammar accepts more than the language allows.** It cannot enforce
+  declare-before-use, types or dimensions. Follow the Spec Card, not only the grammar.
+- **Draft 0.2 is unproven.** Its rules were reviewed and revised, but not yet exercised
+  by an implementation. Read [Known Issues](../project/known-issues.md).
+- **Some structures cannot be written.** Interlocking dividers and other pieces that
+  stand at an angle to each other, and mirrored halves of an asymmetric blank, have no
+  construct yet.
+
+## Constrained Decoding
+
+The grammar uses no lookahead and no terminal priorities, so it can be compiled for
+token-level constrained decoding. Reserve keywords everywhere, as the basic lexer does.
+A constrained model produces text that parses; it does not produce text that is
+well-named or well-typed.
 
 ## A Prompt to Start From
 
 ```text
-You write packaging dielines in ODL 0.1 (Open Dieline Language).
+You write packaging dielines in ODL 0.2 (Open Dieline Language).
 Follow the Spec Card exactly. Use only statements, kinds and functions listed there.
 State parameters with units, ranges and defaults. Attach panels by edge; do not compute
 coordinates that an expression or a selector can state. Name panels front, right, back,
 left, glue_flap unless the design needs others. Add require and check statements.
-Return one complete program starting with "odl 0.1". No processor exists yet: say that
+Return one complete program starting with "odl 0.2". No processor exists yet: say that
 the program was parsed, not evaluated.
 
 <spec card>

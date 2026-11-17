@@ -1,5 +1,53 @@
 # Changelog
 
+## 0.2 (draft, unreleased)
+
+Response to the review of draft 0.1. Programs written for 0.1 need changes.
+
+Changed:
+
+- Version line is `odl 0.2`.
+- Coordinates in `draw ... in <panel>` are x right, y up from the panel's lower-left
+  corner, for every panel. The hinge frame is used only for the `path` outline of an
+  attached panel.
+- `width`, `height` and `center` of a panel are measured on the blank. New: `depth`.
+- A pair of values in `extend` is (left, right) or (bottom, top). Edge `start`, `end`
+  and `@` follow the same direction.
+- Entities, hinges and words (roles, kinds, join types, enum values) have separate
+  namespaces. Reserved words may follow `.` and be attribute keys and argument names.
+- A cut takes effect where its statement stands.
+- Lengths are compared with the drawing tolerance. `min_gap` ignores lines that touch.
+- `crease(side:)` is the face the rule enters; a hinge folds away from the face its
+  tool enters.
+- `perf` and `perf_crease` have no default lengths; `nick_width` has no default.
+- Fit placement has no thickness terms and a right-handed base frame.
+- Default folding tolerance is the largest caliper plus 0.2 mm.
+
+Added:
+
+- `on <edge> from a to b`: attach to part of an edge.
+- Edge joins (`join contact corner: a.right to b.left`) and slot joins
+  (`join lock catch: tab through slot_line`), with verification rules.
+- `a ~ b` names the hinge between two panels; `hinge ... along <path>`.
+- Kinds `score`, `kiss_cut`, `emboss`; arguments `rule`, `tool`, `bridges`,
+  `bridge_width`; zipper `angle` and `direction`; custom `x_` kinds; classes.
+- `text` statement. Extension attributes (`x_...`) on any statement.
+- Free components (`use ... at <point>` or on nothing) and component parameters of type
+  `panel`, `edge`, `point`, `material`. `require` inside components and pieces.
+- `if` inside a folding and inside a step. Indexed names in `split ... into`.
+- Material attributes `inside_loss`, `outside_gain`, `ref`. Metadata keys `scheme`,
+  `code`, `edition`, `dimensions`, `joint`, `revision`.
+- Exact construction of `extend`; rules for arcs, rounded rectangles, overlap and edges
+  interrupted by a notch.
+- Chapter 13, informative exchange mappings. Evaluation limits. New diagnostic codes.
+- Reserved words `from`, `through`, `text`.
+
+Grammar:
+
+- No lookahead and no terminal priorities.
+- A path has exactly one `move`, first; nothing follows `close`.
+- Strings accept only the escapes `\"` and `\\`.
+
 ## 0.1 (draft, unreleased)
 
 First draft of the language.

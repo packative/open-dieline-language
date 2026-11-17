@@ -5,14 +5,14 @@ this repository.
 
 ## Writing or Reading ODL
 
-ODL (Open Dieline Language) is a text language for packaging dielines. Draft 0.1.
+ODL (Open Dieline Language) is a text language for packaging dielines. Draft 0.2.
 
 Read in this order, stopping when you have enough:
 
 1. `docs/agents/spec-card.md`: the whole language on one page. Read this before writing.
 2. `docs/agents/index.md`: workflow, naming conventions, what you can and cannot rely on.
 3. `examples/*.odl`: six complete programs.
-4. `docs/spec/`: the normative chapters, 00 to 12.
+4. `docs/spec/`: the normative chapters, 00 to 13.
 5. `docs/project/known-issues.md`: confirmed defects of this draft.
 
 On the published site the same content is at `llms.txt` (index), `llms-full.txt`

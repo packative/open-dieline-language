@@ -1,5 +1,5 @@
 ---
-description: "Frames, panels, attaching a panel to an edge, shape functions, paths, hinges, splits, selectors and geometry rules."
+description: "Frames, panels, attaching a panel to an edge or to part of one, shape functions with exact formulas, paths, hinges, splits, selectors and geometry rules."
 ---
 
 # 5. Panels and geometry
@@ -9,25 +9,35 @@ description: "Frames, panels, attaching a panel to an edge, shape functions, pat
 - **Piece frame.** Each piece has a right-handed frame: x to the right, y up, lengths in
   mm, angles counter-clockwise from the x axis. The drawing shows the `drawn_side` of the
   board (2.4).
-- **Panel frame.** Each panel has a local frame, defined by how the panel is placed (5.3).
-- **Current frame.** A coordinate tuple `(x, y)` is read in the current frame:
-  the panel's frame inside the outline of a `panel` and inside `draw ... in <panel>`;
-  the piece frame everywhere else. A selector such as `front.center` denotes a fixed
-  position on the blank and is converted into the current frame automatically, so
-  `front.center + (0mm, 10mm)` means "10 mm along the current y axis from the centre of
-  `front`".
+- **Panel frame.** Each panel has a frame for coordinates written inside it:
+    - a **free panel**: the piece frame moved to `at` and turned by `rotate`. Its outline
+      is written in this frame.
+    - an **attached panel**: the piece frame moved, not turned, to the lower-left corner
+      of the panel's bounding box. x runs to the right and y up, as on the blank.
+    - the parts of a `split` keep the frame of the panel that was split.
+- **Hinge frame.** Used for one thing only: the `path` outline of an attached panel (5.5).
+- **Current frame.** A coordinate tuple `(x, y)` is read in the current frame: the
+  panel's frame inside `draw ... in <panel>` and `text ... in <panel>`; the frame given
+  by 5.5 inside a panel outline; the piece frame everywhere else. A selector such as
+  `front.center` denotes a fixed position on the blank and is converted into the current
+  frame automatically, so `front.center + (0mm, 10mm)` means "10 mm up from the centre
+  of `front`".
 
 ## 5.2 Panels
 
 ```
-panel = "panel" name [ ":" role ] "=" shape [ "on" edge [ "as" kind ] | "at" point [ "rotate" angle ] ] [ attributes ]
+panel = "panel" name [ ":" role ] "=" shape [ attach | placement ] [ attributes ]
+attach    = "on" edge [ "from" a "to" b ] [ "as" kind ]
+placement = "at" point [ "rotate" angle ]
 ```
 
 A panel is a rigid region of the blank. Its outline is a simple closed curve. The
-processor normalises every outline to counter-clockwise order.
+processor normalises every outline to counter-clockwise order and merges consecutive
+collinear segments that carry no name into one edge.
 
 The optional **role** says what the panel is for. Roles do not change geometry; checkers,
-viewers and generators use them. Defined roles:
+viewers and generators use them. A role is a word, not a declared name (2.6). Defined
+roles:
 
 | Role | Meaning |
 |---|---|
@@ -46,8 +56,8 @@ Other role names are allowed.
 
 ## 5.3 Placing a panel
 
-**Free panel.** Without `on`, the panel's frame is the piece frame moved to `at`
-(default `(0, 0)`) and turned by `rotate` (default `0deg`).
+**Free panel.** Without `on`, the panel is placed at `at` (default `(0, 0)`) and turned
+by `rotate` (default `0deg`).
 
 ```odl
 panel front: wall = rect(L, H)
@@ -56,24 +66,39 @@ panel label = rect(40mm, 20mm) at (300mm, 0mm) rotate 90deg
 
 **Attached panel.** With `on <edge>`, the panel hangs from an edge of a panel declared
 earlier, and that edge becomes a hinge between the two (5.6). The edge is straight, or
-one curved segment (an arc or a Bézier segment) for a curved crease:
+one curved segment (an arc or a Bézier segment) for a curved crease.
 
 ```odl
 panel right: wall = extend(W) on front.right
 panel lid = extend(W) on back.top as perf_crease(cut: 4mm, crease: 4mm)
 ```
 
-The frame of an attached panel is the **hinge frame**: its origin is the end point of the
-parent edge (in the parent's counter-clockwise order), its x axis runs back along the
-edge and its y axis points away from the parent. In this frame a straight hinge is the
-segment from `(0, 0)` to `(b, 0)`, where `b` is the edge length, and the panel lies at
-`y > 0`. For a curved edge the frame is built on its **chord**, the straight line between
-its end points; `b` is the chord length, and the hinge is the curve itself, which runs
-between the same two points.
-
 The kind after `as` is the line kind of the hinge (chapter 6). The default is `crease`.
 
-A panel MUST NOT overlap another panel of its piece in the flat blank (E302).
+**Part of an edge.** `from a to b` attaches the panel to a part of the edge only. Both
+values are positions along the hinge direction (below): a length is a distance from the
+start of the edge, a number or `%` a fraction of its length. Several panels may hang
+from one edge when their parts do not overlap (E312). The rest of the edge stays as it
+was.
+
+```odl
+for i in 0..2 {
+  panel tab[i]: lock = extend(8mm, taper: 10deg) on wall.top from 20mm + i * 60mm to 50mm + i * 60mm
+}
+```
+
+**Hinge direction.** Every straight hinge has a direction `h`, fixed by how it lies on
+the blank and not by how it was built: the direction along the hinge whose x component
+is positive, or, for a vertical hinge, whose y component is positive. The **start** of
+the hinge is its left end (its lower end when vertical); the **end** is the other one.
+"First" and "second" in a pair of values (5.4) and `from ... to` positions follow this
+direction: left to right, or bottom to top. A hinge is vertical when it is within the
+drawing `tolerance` of vertical over its length. For a curved edge the direction is that
+of its **chord**, the straight line between its end points.
+
+A panel MUST NOT overlap another panel of its piece in the flat blank (E302). Two panels
+overlap when their interiors share an area; touching along edges or at points is not
+overlap.
 
 ## 5.4 Shape functions
 
@@ -81,62 +106,92 @@ Closed shapes:
 
 | Function | Shape | Origin |
 |---|---|---|
-| `rect(w, h, round: r, chamfer: c, origin: corner)` | Rectangle. `round` or `chamfer` treats all four corners. | Lower-left corner; `origin: center` puts it at the centre. |
+| `rect(w, h, round: r, chamfer: c, origin: corner)` | Rectangle. `round` or `chamfer` treats all four corners; `r` and `c` are at most half the shorter side (E303). | Lower-left corner; `origin: center` puts it at the centre. |
 | `circle(d)` | Circle of diameter `d`. | Centre. |
 | `ellipse(w, h)` | Ellipse. | Centre. |
 | `slot(w, h)` | Obround: a `w` × `h` rectangle with semicircular ends on the shorter sides. | Centre. |
 | `polygon(n, d)` | Regular polygon, `n` sides, circumscribed diameter `d`, one vertex on the +y axis. | Centre. |
 | `path { ... }` | Any outline (5.5). | As written. |
 
-Attached shape, valid only with `on`:
+A rounded or chamfered rectangle keeps its four straight edges, so the directional
+selectors (5.8) still apply.
+
+Attached shape, valid only with `on` and only on a straight hinge (E303):
 
 | Function | Shape |
 |---|---|
-| `extend(depth, inset: i, taper: a, round: r, chamfer: c)` | A flap over the full hinge, `depth` deep. The hinge MUST be straight (E303); a panel on a curved edge takes a `path`. |
+| `extend(depth, inset: i, taper: a, round: r, chamfer: c)` | A flap over the hinge, `depth` deep. |
 
-`extend` in the hinge frame, with hinge length `b`:
+`inset`, `taper`, `round` and `chamfer` take one value for both sides or a pair
+`(first, second)`: the first for the side at the start of the hinge, the second for the
+side at its end (5.3). So on a horizontal hinge the pair is (left, right), on a vertical
+one (bottom, top), on every edge of every panel.
 
-- `inset` moves each side in from the end of the hinge by `i` (default 0).
-- `taper` leans each side inward by angle `a` from the perpendicular (default `0deg`); a
-  negative taper flares the flap.
-- `round` rounds, and `chamfer` cuts, the two outer corners (default 0). Only one of the
-  two may be given.
-- `inset`, `taper`, `round` and `chamfer` take one value for both sides or a pair
-  `(a, b)`: `a` for the side at local `x = 0`, `b` for the side at local `x = b`.
-- The resulting outline MUST be simple; a taper or radius too large for the depth is an
-  error (E303).
+**Construction.** Let `b` be the length of the hinge or of the attached part, `d` the
+depth, `(i1, i2)` the insets, `(a1, a2)` the tapers. In coordinates `(s, v)`, `s` along
+the hinge direction from its start and `v` perpendicular to it, away from the parent, the
+outline is the quadrilateral
 
-The edges of an `extend` panel are named `base` (the hinge), `side_b` (at `x = b`),
-`outer` and `side_a` (at `x = 0`), in counter-clockwise order.
+```
+(i1, 0)   (b - i2, 0)   (b - i2 - d·tan a2, d)   (i1 + d·tan a1, d)
+```
+
+- `inset` moves each side in from the end of the hinge. The hinge is the base of the
+  quadrilateral, from `(i1, 0)` to `(b - i2, 0)`; the inset parts of the parent's edge
+  stay as they were.
+- `taper` leans each side inward by its angle from the perpendicular. A negative taper
+  flares the flap.
+- `round` replaces each of the two outer corners by an arc of that radius, tangent to
+  both edges. `chamfer` cuts each outer corner by that distance along both edges. Only
+  one of the two may be given.
+- The outline MUST be simple and its base longer than the drawing `tolerance` (E303).
+
+The edges of an `extend` panel are named `base` (the hinge), `outer` (opposite it),
+`side_a` (at the start of the hinge) and `side_b` (at its end).
 
 ## 5.5 Paths
 
 ```
-path     = "path" "{" { command } "}"
-command  = "move" point
-         | "line" "to" point options
+path     = "path" "{" "move" point { segment } [ "close" options ] "}"
+segment  = "line" "to" point options
          | "arc" "to" point ( "radius" length | "bulge" number ) [ "cw" | "ccw" ] [ "large" ] options
          | "curve" "to" point "via" point "," point options
-         | "close" options
 options  = [ "as" NAME ] [ "kind" kind ]
 ```
 
 - `move` sets the start. A path has exactly one `move`, first.
 - `line to` draws a straight segment to the point.
-- `arc to` draws a circular arc. With `radius`, the arc turns `ccw` (default) or `cw`
-  and is the shorter of the two candidates unless `large` is given. With `bulge`, the
-  number is the tangent of a quarter of the included angle, positive for
-  counter-clockwise.
+- `arc to` draws a circular arc.
+    - With `radius`: `ccw` (the default) turns to the left along the direction of travel,
+      so the centre is on the left; `cw` turns to the right. Of the two arcs that fit,
+      the shorter is taken unless `large` is given. The chord MUST NOT be longer than
+      twice the radius (E303); when it is exactly twice, the arc is a semicircle and
+      `large` has no effect.
+    - With `bulge`: the number is the tangent of a quarter of the included angle,
+      positive for counter-clockwise. `cw`, `ccw` and `large` MUST NOT be given (E303).
 - `curve to` draws a cubic Bézier segment with two control points.
-- `close` draws a straight segment back to the start and makes the path closed. A path
-  without `close` is open.
+- `close` draws a straight segment back to the start and makes the path closed; when the
+  path is already at its start, `close` adds no segment. A path without `close` is open.
 - `as` names the segment; the name is then an edge of the panel (5.8).
 - `kind` sets the line kind of that segment (chapter 6). Without it, a segment of a panel
   outline is `cut`, or takes the kind of the hinge that lies on it.
 
-When a `path` is the outline of an attached panel it is written in the hinge frame: it
-MUST start at `(b, 0)` and end at `(0, 0)`, without `close`. The hinge closes it, along
-the parent's edge, straight or curved.
+**Outline of an attached panel.** It is written in the **hinge frame**: a right-handed
+frame with its origin at one end of the hinge, its x axis along the hinge and its y axis
+pointing away from the parent. The path MUST start at `(b, 0)` and end at `(0, 0)`,
+without `close` (E310); the hinge closes it, along the parent's edge, straight or curved.
+`b` is the length of the hinge, of the attached part, or of the chord of a curved edge.
+So that the frame is right-handed, its origin depends on the edge:
+
+| Attached on | Origin at | x runs | y runs |
+|---|---|---|---|
+| a top edge | the left end | to the right | up |
+| a right edge | the top end | down | to the right |
+| a bottom edge | the right end | to the left | down |
+| a left edge | the bottom end | up | to the left |
+
+In general: the origin is the end point of the hinge in the parent's counter-clockwise
+order, and x runs back along the edge.
 
 ```odl
 panel tongue: lock = path {
@@ -149,33 +204,40 @@ panel tongue: lock = path {
 
 ## 5.6 Hinges
 
-A hinge is a fold line shared by exactly two panels. There are three ways to get one:
+A hinge is a fold line shared by exactly two panels. Hinges have their own namespace
+(2.6). There are three ways to get one:
 
 1. **Attach.** `panel b = ... on a.edge` creates a hinge named like the attached panel.
-2. **Declare.** `hinge` joins two panels that already share a boundary segment:
+2. **Declare.** `hinge` joins two panels that already share a boundary:
 
-   ```odl
-   hinge spine: cover ~ flap as crease
-   ```
+    ```odl
+    hinge spine: cover ~ flap as crease
+    ```
 
-   The two outlines MUST share one straight segment, several collinear ones, or one
-   curved segment, longer than the drawing `tolerance` (E304). This is the form the
-   solved profile uses, and the way to close a ring of panels in the flat.
+    `a ~ b` denotes the hinge between two panels. The two outlines MUST share one
+    straight segment, several collinear ones, or one curved segment, longer than the
+    drawing `tolerance` (E304); the hinge is all of it. With `along <path>`, the hinge is
+    that path instead, which MUST lie on the shared boundary; the rest of the shared
+    boundary is a cut. This is the form the solved profile uses, and the way to close a
+    ring of panels in the flat.
 3. **Split.** `split` divides one panel along an open path into two:
 
-   ```odl
-   split fold_line: side along path {
-     move (0mm, side.height / 2)
-     line to (side.width, side.height / 2)
-   } as crease into side_lower, side_upper
-   ```
+    ```odl
+    split fold_line: side along path {
+      move (0mm, 40mm)
+      line to (side.width, 40mm)
+    } as crease into side_lower, side_upper
+    ```
 
-   The path is written in the frame of the panel being split. It is one straight
-   segment or one curved segment and MUST run from boundary to boundary without touching
-   the outline in between. The original name stops being a panel. The first new name is
-   the part to the right of the path direction, the second the part to the left. Both
-   keep the role of the original. Hinges and lines of the original go to the part they
-   lie in; a hinge or line that the path crosses is an error (E308).
+    The path is written in the frame of the panel being split. It is one straight
+    segment or one curved segment and MUST run from boundary to boundary without touching
+    the outline in between. The original name stops being a panel. The first new name is
+    the part to the right of the path direction, the second the part to the left. Both
+    keep the role and the frame of the original. Hinges and lines of the original go to
+    the part they lie in and keep their names; a hinge or line that the path crosses is
+    an error (E308).
+
+Once declared, a hinge can be referred to by its name or as `a ~ b` (5.8).
 
 **Curved hinges.** A curved hinge is one circular arc or one cubic Bézier segment that
 does not cross its own chord and has no inflection (E307). Board folded along a curved
@@ -187,7 +249,7 @@ Hinge attributes:
 | Key | Type | Meaning |
 |---|---|---|
 | `angle` | angle | Default fold angle when no folding block sets one (9.2). |
-| `relief` | length | Shortens the crease by this amount at each end, leaving a cut gap. |
+| `relief` | length | Shortens the tooled line by this amount at each end. The two ends are left untooled. |
 
 A hinge has `.length` (along the line), `.chord` (straight distance between its ends),
 `.start`, `.end`, `.kind` and `.curved`.
@@ -212,22 +274,29 @@ than one thing, is an error (E220, E221). It is never resolved by guessing.
 | `p.<label>` | A path segment named with `as`. |
 
 The directional selectors depend on how the panel lies on the blank, not on how it was
-built. They are the usual way to attach a panel.
+built. They are the usual way to attach a panel. Edges shorter than the drawing
+`tolerance` are ignored.
+
+**An edge keeps its identity.** When a notch (7.1) or an attached part (5.3) interrupts
+an edge, it is still one edge with one name. Its `length` is the length that remains; a
+position on it (`@`, `from ... to`) is measured along its original extent.
 
 **Properties**
 
 | Selector | Value |
 |---|---|
-| `edge.length`, `edge.start`, `edge.end`, `edge.mid` | Length along the edge and points of an edge, in the owner's counter-clockwise order. |
+| `edge.length`, `edge.start`, `edge.end`, `edge.mid` | Length along the edge and points of an edge. `start` and `end` follow the hinge direction of 5.3: left to right, or bottom to top. |
 | `edge.chord` | Straight distance between the ends of an edge; equal to `length` for a straight edge. |
-| `edge @ t` | The point at `t` along the edge: a number or `%` is a fraction of its length, a length is a distance from its start. |
-| `p.width`, `p.height` | Extent of the panel along its local x and y axes. |
-| `p.center`, `p.origin` | Centre of the local bounding box; origin of the local frame. |
+| `edge @ t` | The point at `t` along the edge from its `start`: a number or `%` is a fraction of its length, a length is a distance. |
+| `p.width`, `p.height` | Extent of the panel along the x and y axes of the piece frame. |
+| `p.center`, `p.origin` | Centre of the panel's bounding box in the piece frame; origin of the panel frame. |
+| `p.depth` | For an attached panel: its extent perpendicular to its hinge. |
 | `p.area` | Area of the panel, holes removed. |
-| `p.inside`, `p.outside` | The two faces of the panel (9.6). |
+| `p.inside`, `p.outside` | The two faces of the panel (9.5). |
 | `p.piece` | The piece the panel belongs to. |
-| `m.<attribute>` | A numeric or enum attribute of a material (4.3). |
-| `c.<name>` | An exported entity of a component instance (7.4). |
+| `a ~ b` | The hinge between panels `a` and `b` (E220 when there is none). |
+| `m.<attribute>` | A numeric or enumerated attribute of a material (4.3). |
+| `c.<name>` | An exported entity of a component instance (7.5). |
 
 ## 5.9 Well-formed geometry
 
@@ -242,5 +311,5 @@ A processor MUST verify, for every piece:
 ## 5.10 Tolerance
 
 Two points closer than the drawing `tolerance` are the same point. A processor uses it
-when it matches shared boundaries, closes paths and compares lengths in checks. Resolved
+when it matches shared boundaries, closes paths and compares lengths (3.5). Resolved
 coordinates are rounded to the drawing `precision`.

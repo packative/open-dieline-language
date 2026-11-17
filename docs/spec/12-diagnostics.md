@@ -6,25 +6,29 @@ description: "Every error and warning code with the condition that raises it."
 
 A diagnostic has a code, a severity, a message, and the source position (file, line,
 column) of the statement that caused it. Errors make the result invalid (11.4); warnings
-do not. A processor MAY add its own diagnostics with codes outside the ranges below.
+do not. A processor MAY add its own diagnostics; their codes start with `X`.
 
 ## 12.1 Errors
 
 | Code | Raised when |
 |---|---|
-| E100 | The text does not match the grammar. |
+| E100 | The text does not match the grammar, or a reserved word is declared as a name. |
 | E101 | The version line is missing or the version is not supported. |
 | E102 | An import cannot be read, or imports form a cycle. |
 | E200 | A name is used before it is declared, or declared twice. |
 | E201 | A parameter value is outside its range or of the wrong type. |
 | E202 | A `require` condition is false. |
-| E203 | An operation mixes dimensions (3.2). |
+| E203 | An operation mixes dimensions or types (3.2); a condition is not a `bool`. |
+| E204 | A required value is missing: a component argument, the `caliper` of a material, `of` on a piece when the design has several materials, the width of a nick. |
+| E205 | A statement is not allowed where it stands: a `nick` when the process says `nicks: none`, a `piece` block beside geometry of the implicit piece, a qualified name outside the solved profile. |
 | E210 | Division by zero, or a function argument outside its domain. |
 | E220 | A selector matches nothing. |
 | E221 | A selector matches more than one thing. |
 | E230 | Unknown line kind, or an unknown argument of a kind. |
-| E240 | A loop exceeds the processor's limit. |
+| E231 | A kind is not allowed in its position: a kind that cannot fold on a hinge, `emboss` on an open line. |
+| E240 | A design exceeds a limit of the processor (11.1). |
 | E241 | A component uses itself, directly or through others. |
+| E242 | Two passes of a loop declare the same name. |
 | E250 | A `check` condition is false. |
 | E301 | A panel outline is not closed or crosses itself. |
 | E302 | Two panels of a piece overlap in the flat. |
@@ -34,6 +38,9 @@ do not. A processor MAY add its own diagnostics with codes outside the ranges be
 | E306 | A cut shape separates a panel into two regions. |
 | E307 | A curved hinge crosses its chord, has an inflection, or is made of more than one segment. |
 | E308 | A `split` path crosses a hinge or a line of the panel. |
+| E310 | The outline path of an attached panel does not run from `(b, 0)` to `(0, 0)`. |
+| E311 | A slit leaves its panel. |
+| E312 | Two panels are attached to overlapping parts of one edge. |
 | E330 | A nick is not on a `cut` line. |
 | E401 | A hinge is folded twice in one step. |
 | E402 | A fold angle is outside `-180deg..180deg`. |
@@ -42,6 +49,7 @@ do not. A processor MAY add its own diagnostics with codes outside the ranges be
 | E405 | A piece moves in more than one fit, or fits form a cycle. |
 | E420 | A closing hinge does not reach its stated angle (Level 2). |
 | E421 | A join does not hold at the end of a step (Level 2). |
+| E422 | A join has operands of the wrong kind: a face with an edge, or `through` without a tab panel and a slot. |
 
 ## 12.2 Warnings
 

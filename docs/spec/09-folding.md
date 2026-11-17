@@ -1,19 +1,19 @@
 ---
-description: "Foldings: steps, signed fold angles, the reference kinematics, joins and their verification, and fitting pieces together."
+description: "Foldings: steps, signed fold angles, the reference kinematics, joins between faces, edges and tabs with their verification, and fitting pieces together."
 ---
 
 # 9. Folding
 
 A folding says how the flat blank becomes the package: which hinge folds, by what angle,
-in which step, and which faces end up joined. It is optional. A design without one is a
+in which step, and what ends up joined. It is optional. A design without one is a
 complete, manufacturable dieline; a design may also have several, for example one for
 the erected pack and one for the glued blank folded flat for shipping.
 
 ```
-folding = "folding" NAME [ STRING ] "{" { attribute | step | join | fit } "}"
-step    = "step" [ STRING ] "{" { fold | attribute } "}"
+folding = "folding" NAME [ STRING ] "{" { attribute | step | join | fit | if } "}"
+step    = "step" [ STRING ] "{" { fold | attribute | if } "}"
 fold    = "fold" hinge { "," hinge } "to" angle
-join    = "join" type NAME ":" face "to" face [ attributes ]
+join    = "join" type NAME ":" operand ( "to" | "through" ) operand [ attributes ]
 fit     = "fit" piece relation piece [ attributes ]
 ```
 
@@ -26,26 +26,29 @@ folding erect "Erect and close" {
   join glue seam: glue_flap.outside to left.inside
   step "Close the bottom" {
     duration: 1.5s
-    fold right_bottom, left_bottom to 90deg
+    fold bottom to 90deg
   }
 }
 ```
+
+The name `default` is taken by the implicit folding (9.2). `if` inside a folding or a
+step chooses statements by a condition, as in 7.4.
 
 ## 9.1 Attributes of a folding
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
-| `base` | panel, or list of panels | first panel of each piece | The panel that stays still. At most one per piece. |
-| `tolerance` | length | 1.5 × caliper + 0.5 mm | How far apart two faces may be and still count as joined (9.6). |
+| `base` | panel, or list of panels | first panel of each piece | The panel that stays still. At most one per piece (E403). |
+| `tolerance` | length | largest caliper of the design + 0.2 mm | How far apart two things may be and still count as joined (9.6). |
 
 ## 9.2 Steps and folds
 
 - Steps run in source order. A step has an optional label and a `duration` (default
-  `1s`) for animation.
+  `1s`), a hint for tools that animate.
 - `fold` names one or more hinges and the angle they reach at the end of the step. A
-  hinge created by attaching a panel is named like that panel (5.6), so `fold right to
-  90deg` folds the hinge that `right` hangs from. A list stands for all its items:
-  `fold top to 90deg` folds every `top[...]` (2.7).
+  hinge is named by its own name or as a pair of panels: `fold right to 90deg` and
+  `fold front ~ right to 90deg` fold the same hinge when `right` was attached to `front`.
+  A list stands for all its items: `fold top to 90deg` folds every `top[...]` (2.7).
 - Every hinge starts at `0deg`, flat. A hinge keeps its angle until a later step changes
   it. A hinge may be folded in several steps (pre-break to 180°, then back to 90°) but at
   most once per step (E401).
@@ -68,84 +71,123 @@ A fold angle is the angle between the two panels of a hinge, measured from flat.
 - The sign does not depend on `drawn_side`, on which panel is the base or on the
   direction the hinge was drawn in.
 
-## 9.4 Kinematics
+## 9.4 Reference model
 
-The reference model treats the board as having no thickness.
+The reference model defines the positions that joins are verified against. It treats
+the board as a surface without thickness. It is not a rendering model: how a tool shows
+the folded package is outside the language (0.3).
 
 1. For each piece, build the **fold tree**: a breadth-first traversal of the fold graph
    from the base panel, visiting hinges in declaration order. Hinges not in the tree are
    **closing hinges**.
 2. Let `z_in` be the unit normal of the flat blank on its inside face: toward the viewer
-   when `drawn_side` is `inside`, away otherwise. For a tree hinge with unit direction
-   `u`, let `n` be the unit vector in the blank, perpendicular to `u`, pointing into the
-   panel farther from the base. Let `s` be the sign of `(u × n) · z_in`.
-3. A fold angle `θ` rotates that panel, and everything behind it in the tree, about the
-   hinge line by `s·θ` (right-hand rule about `u`).
+   when `drawn_side` is `inside`, away otherwise. For a tree hinge, let `P` be its panel
+   nearer the base and `C` the other. Let `n` be the unit vector in the blank,
+   perpendicular to the hinge, pointing out of `P` at the hinge (the outward normal of
+   `P`'s outline there). Let `u` be either unit direction of the hinge and `s` the sign
+   of `(u × n) · z_in`.
+3. A fold angle `θ` rotates `C`, and everything behind it in the tree, about the hinge
+   line by `s·θ` (right-hand rule about `u`). The result does not depend on the choice
+   of `u`.
 4. Rotations compose along the tree, from the base outward.
 5. Closing hinges are not driven. A `fold` that names one states the angle it must have;
    a Level 2 processor verifies it (E420).
 
 **Curved hinges.** A fold angle on a curved hinge is a statement of intent: the angle
 the designer wants between the two panels at the crease. ODL records it and defines no
-folded shape for it. Board folded along a curved crease bends, and how that shape is
-computed or shown is outside the language (0.3). The reference model above applies to
-straight hinges only: a panel that hangs from a curved hinge, and everything behind it
-in the fold tree, has no position in the reference model.
+folded shape for it. A panel that hangs from a curved hinge, and everything behind it in
+the fold tree, has no position in the reference model.
 
-**Board thickness.** The reference model has none. How a tool shows thickness and bend
-radius is outside the language; `caliper` and `bend_radius` (4.2) are the data it has
-to work with. No presentation may change the flat geometry or the meaning of an angle.
+**Board thickness.** The reference model has none. `caliper` and `bend_radius` (4.2) are
+the data a tool has to work with. Two consequences for verification:
 
-**Fold direction and kinds.** A `half_cut` hinge is meant to fold away from the cut
-face, and a `crease` away from its bead: with the default `side: outside`, toward the
-inside (positive angles). A fold of more than 15° the other way SHOULD be reported
-(W420).
+- Board allowances show as gaps. A wall drawn one caliper short so that the board fits
+  ends one caliper away from where it meets its neighbour. The default folding
+  `tolerance` allows for this.
+- Which of two joined panels lies on which side of the other cannot be measured, since
+  both lie in one plane. A join states it (9.5); a processor records it.
+
+**Fold direction and kinds.** A hinge is meant to fold away from the face its tool
+enters (6.1): with the default `side: outside`, toward the inside (positive angles). A
+fold of more than 15° the other way SHOULD be reported (W420).
 
 ## 9.5 Joins
 
-A join states that two faces lie against each other.
+A join states that two things meet. There are three forms.
 
 ```odl
 join glue seam: glue_flap.outside to left.inside { adhesive: "hot melt" }
-join tuck top_lock: top.tuck.outside to front.inside
+join contact corner: left.right to front.left
+join lock catch: tab through slot_line { clearance: 0.5mm }
 ```
+
+| Form | Operands | States |
+|---|---|---|
+| Face join | `panel.inside` or `panel.outside`, `to`, a face of another panel | The two faces lie against each other. The faces also state the layering: which panel lies on which side of the other. |
+| Edge join | an edge, `to`, an edge of another panel | The two edges lie along each other. This is how a design states that a tube or a corner closes. |
+| Slot join | a panel (the tab), `through`, a `cut` line or closed `cut` shape (the slot) | The tab passes through the slot. |
 
 | Type | Meaning |
 |---|---|
-| `glue` | The faces are bonded with adhesive. |
-| `tuck` | A flap is pushed in behind a panel and held by friction. |
-| `lock` | A tab or tongue is held in a slot or behind an edge. |
-| `contact` | The faces touch without holding each other. |
+| `glue` | Bonded with adhesive. |
+| `tuck` | A flap pushed in behind a panel and held by friction. |
+| `lock` | A tab or tongue held in a slot or behind an edge. |
+| `contact` | Touching without holding each other. |
 
-- A face is `panel.inside` or `panel.outside`. The two faces state the layering: which
-  panel lies on which side of the other.
+A type is a word, not a declared name (2.6). Any type may be used with any form.
+
 - A join takes effect at the end of the step written before it, or at the start when no
   step comes before it. From then on it holds at the end of every later step.
 - The name of a join is local to its folding.
+- A join between panels of different pieces is verified in the final state only, after
+  the fits (9.7).
 
 | Key | Type | Meaning |
 |---|---|---|
 | `adhesive` | string | Adhesive type, for `glue`. |
 | `area` | name | A `glue_area` line (6.3) that outlines where the adhesive goes. |
 | `permanent` | bool | `false` for a join the user opens and closes. Default `true` for `glue`, `false` otherwise. |
+| `clearance` | length | For a slot join: how much longer the slot must be than the tab is wide where it passes. Default 0. |
+| `tolerance` | length | Overrides the folding `tolerance` for this join. |
 
 ## 9.6 Verifying a folding (Level 2)
 
-At the end of each step a Level 2 processor verifies every join in effect:
+At the end of each step a Level 2 processor verifies every join in effect, with the
+positions of the reference model and the tolerance `τ` of the join.
+
+**Face join**
 
 1. the two panels are parallel within 1°;
-2. the named faces point toward each other;
-3. their distance is at most the folding `tolerance`;
-4. their projections onto each other overlap in more than a point.
+2. their inside normals are opposite when the two named faces are of the same kind
+   (`inside` to `inside`, `outside` to `outside`), and equal when they differ;
+3. the distance between their planes is at most `τ`;
+4. their projections onto one plane overlap in an area of more than `τ²`.
 
-A join that involves a panel without a position in the reference model (9.4, curved
-hinges) is not verified; it is recorded as unverified (W423). A join that fails is
-reported (E421) with the step and the measured distance. A
-processor SHOULD also report panels that pass through each other in the final state
-(W422), apart from panels in a join.
+**Edge join**
 
-Joins and closing hinges are what make a folding checkable: a tube closes only if the
-panel sizes, the angles and the seam agree.
+1. the two edges are parallel within 1°;
+2. every point of the shorter edge is within `τ` of the line of the longer one;
+3. they overlap, along their direction, over more than half the length of the shorter.
+
+**Slot join**
+
+1. the plane of the tab crosses the panel that holds the slot, at an angle of more
+   than 30°;
+2. the line where they cross lies within `τ` of the slot;
+3. the slot is at least as long as the tab is wide along that line, plus `clearance`.
+
+A join that fails is reported (E421) with the step and the measured values. A join that
+involves a panel without a position in the reference model (9.4, curved hinges) is not
+verified; it is recorded as unverified (W423).
+
+A processor SHOULD also report two panels whose interiors cross each other in the final
+state (W422). Panels that lie in one plane, and the two panels of a slot join, are not
+reported.
+
+**What verification proves.** That the panel sizes, the fold angles and the stated joins
+agree to within the tolerance. It does not prove fit to better than that: an error
+smaller than `τ`, by default about one caliper, passes. Thickness-exact checking needs a
+model of the board and is left to tools.
 
 ## 9.7 Fitting pieces
 
@@ -156,7 +198,8 @@ fit lid sits_on tray { open: 0 }
 ```
 
 The first piece moves; the second, the target, stays. A piece is the target of any
-number of fits and moves in at most one (E405). Fits MUST NOT form a cycle.
+number of fits and moves in at most one (E405). Fits MUST NOT form a cycle. A relation
+is a word, not a declared name (2.6).
 
 | Relation | Meaning |
 |---|---|
@@ -178,35 +221,37 @@ number of fits and moves in at most one (E405). Fits MUST NOT form a cycle.
 
 ### Placement
 
-Fits are applied to the final state, after the last step. Three definitions:
+Fits are applied to the final state, after the last step. Two definitions:
 
-- The **base frame** of a folded piece has its origin at the centre of the base panel
-  (5.8), its x and y axes along those of the piece frame, and its z axis along the
-  inside normal of the base panel.
+- The **base frame** of a folded piece is right-handed. Its origin is the centre of the
+  base panel (5.8), its z axis the inside normal of the base panel, its x axis the x
+  axis of the piece frame, and its y axis `z × x`.
 - The **rim** of a piece is the largest z, in its base frame, of any point of the piece
   in the final state. It is 0 for a piece that does not rise from its base.
-- `t_m` and `t_t` are the calipers of the moving piece and of the target.
 
 The closed placement puts the base frame of the moving piece M relative to that of the
-target T. `offset` and `turn` are applied afterwards, in T's base frame.
+target T. Like the reference model, it has no board thickness. `turn`, then `offset`,
+are applied afterwards, in T's base frame.
 
 | Relation | Orientation of M | Origin of M in T's base frame | Opening direction | Default `travel` |
 |---|---|---|---|---|
 | `sits_on` | Turned 180° about T's x axis: the insides face each other. | `(0, 0, max(rim(T), rim(M)))` | +z of T | 1.25 × min(rim(T), rim(M)), at least 10 mm |
-| `slides_into` | Same as T. | `(0, 0, (t_m + t_t) / 2)` | along the slide axis of T, positive direction | extent of M along the slide axis |
-| `inside` | Same as T. | `(0, 0, (t_m + t_t) / 2)` | +z of T | 1.25 × rim(T), at least 10 mm |
-| `laminated_onto` | Same as T. | `(0, 0, -(t_m + t_t) / 2)` for `face: outside`, `(0, 0, (t_m + t_t) / 2)` for `face: inside` | none | 0 |
+| `slides_into` | Same as T. | `(0, 0, 0)` | the slide axis of T, positive direction | extent of M along the slide axis |
+| `inside` | Same as T. | `(0, 0, 0)` | +z of T | 1.25 × rim(T), at least 10 mm |
+| `laminated_onto` | Same as T. | `(0, 0, 0)` | none | 0 |
 | `next_to` | Same as T. | Beside T along +x, with `gap` between the bounding boxes of the two folded pieces, base planes level. | none | 0 |
 
 - **`sits_on`.** The lid rests on the rim of the tray when the tray is the taller piece,
-  and on the surface the tray stands on when the lid is deeper.
+  and on the surface the tray stands on when the lid is deeper. Turning M about T's x
+  axis puts the edge of M that is at the top of its blank over the edge of T that is at
+  the bottom of its blank. For the other way round, give `turn: 180deg`.
 - **Slide axis.** With `along`, that axis of T's base frame. Without it: the one axis of
-  T's base frame that no hinge of T's base panel crosses, so the open ends of a sleeve
-  decide. If both axes qualify, or neither, `along` is required (E404).
+  T's base frame that no hinge of T's base panel is perpendicular to, so the open ends
+  of a sleeve decide. If both axes qualify, or neither, `along` is required (E404).
 - **`laminated_onto`.** The base panels coincide and M keeps its own folding, so a wrap
-  follows the board it covers. `open` has no effect.
+  follows the board it covers. `face` records the side; `open` has no effect.
 - The position at `open: k` is the closed placement moved by `k × travel` in the opening
   direction.
 
-A Level 2 processor SHOULD report pieces that pass through each other in the closed
+A Level 2 processor SHOULD report pieces whose panels cross each other in the closed
 placement (W422), apart from `laminated_onto`.

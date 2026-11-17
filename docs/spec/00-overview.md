@@ -4,7 +4,7 @@ description: "What ODL is, its goals and scope, conformance levels 0 to 3, and t
 
 # 0. Overview
 
-Status: **draft 0.1**. Nothing in this document is stable yet.
+Status: **draft 0.2**. Nothing in this document is stable yet.
 
 ## 0.1 What ODL is
 
@@ -62,8 +62,8 @@ uses. A processor states the highest level it supports.
 
 | Level | Name | Constructs |
 |---|---|---|
-| 0 | Solved | `design`, `piece`, `panel` with literal `path` outlines, `hinge`, `draw` with literal geometry, `folding`. Numeric literals only. |
-| 1 | Parametric | Level 0 plus `param`, `let`, expressions, `material`, attached panels (`on`), shape functions, `split`, `nick`, `for`, `if`, `component` / `use`, `require`, `check`, `process`. |
+| 0 | Solved | `design`, `meta`, `drawing`, `material`, `process`, `piece`, `panel` with literal `path` outlines, `hinge`, `draw` and `text` with literal geometry, `nick`, `folding`. Numeric literals only. |
+| 1 | Parametric | Level 0 plus `param`, `let`, expressions, attached panels (`on`), shape functions, `split`, `for`, `if`, `component` / `use`, `require`, `check`. |
 | 2 | Folding-verified | Level 1 plus verification of `join` and `fit` statements against the folded shape (chapter 9.6). |
 | 3 | Solver-aided | Reserved for a later version: free variables and geometric relations solved by the processor (chapter 8.4). |
 
@@ -78,6 +78,7 @@ of plain drawings reads.
 | Piece | One blank of a design. A design has one or more pieces (a tray and its lid). |
 | Panel | A flat region of a piece bounded by its outline; it stays rigid when the piece folds. |
 | Hinge | A fold line shared by exactly two panels. |
+| Word | A name with a fixed meaning in its position: a role, a line kind, a join type, a fit relation, an enumerated value. Words are not declared. |
 | Line kind | The manufacturing operation of a line: cut, crease, perforation, ... (chapter 6). |
 | Inside / outside | The two faces of the board. The inside is the face toward the packed product. |
 | Caliper | Board thickness. |
@@ -107,3 +108,4 @@ informative copies. Complete programs are in the [examples](../examples/index.md
 | 10 | [Process](10-process.md) |
 | 11 | [Evaluation and the resolved dieline](11-resolved-dieline.md) |
 | 12 | [Diagnostics](12-diagnostics.md) |
+| 13 | [Exchange mappings](13-exchange-mappings.md) (informative) |

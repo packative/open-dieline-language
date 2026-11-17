@@ -43,22 +43,17 @@ Coordinates are read in a frame.
 | Where you write | Frame |
 |---|---|
 | Directly in a piece or design | The piece frame: x right, y up, millimetres |
-| In the outline of an attached panel, or in `draw ... in <panel>` | That panel's frame |
+| In `draw ... in <panel>` or `text ... in <panel>` | The panel frame: the same axes, measured from the lower-left corner of that panel |
+| In the `path` outline of an attached panel | The hinge frame of that panel |
 
-The frame of an attached panel is its **hinge frame**: x runs along the hinge, y points
-away from the parent panel. This matters when you write coordinates inside an attached
-panel. Which way x runs depends on the edge:
+Inside a panel you write coordinates as you see the panel on the blank: x to the right,
+y up. The one exception is the outline of an attached panel written as a `path`, which
+uses the hinge frame: x along the hinge, y away from the parent. See
+[chapter 5.5](../spec/05-panels-and-geometry.md).
 
-| Attached on | Local origin | Local x runs | Local y runs |
-|---|---|---|---|
-| `p.top` | left end of the edge | to the right | up |
-| `p.right` | top end | down | to the right |
-| `p.bottom` | right end | to the left | down |
-| `p.left` | bottom end | up | to the left |
-
-To stay clear of frames, use selectors instead of numbers: `back.base @ 50%`,
-`front.center`. A selector names a fixed place on the blank and is converted into
-whatever frame you are writing in.
+**Pairs follow the blank too.** Where a flap option takes two values, the first is for
+the left end of a horizontal hinge, or the bottom end of a vertical one:
+`taper: (8deg, 20deg)` on a top or a bottom edge means left 8°, right 20°.
 
 ## Selectors
 
@@ -68,10 +63,11 @@ thing, is an error; it is never resolved by guessing.
 | Selector | Meaning |
 |---|---|
 | `p.top`, `p.bottom`, `p.left`, `p.right` | The one straight edge of `p` facing that way on the blank |
-| `p.base`, `p.outer`, `p.side_a`, `p.side_b` | Edges of an `extend` panel: the hinge, the edge opposite, the two sides |
+| `p.base`, `p.outer`, `p.side_a`, `p.side_b` | Edges of an `extend` panel: the hinge, the edge opposite, the side at the left or bottom end, the side at the right or top end |
 | `p.<label>` | A path segment named with `as` |
-| `edge @ 50%`, `edge.mid`, `edge.length` | A point on an edge, its middle, its length |
-| `p.center`, `p.width`, `p.height` | Centre and extent of a panel in its own frame |
+| `edge @ 50%`, `edge.mid`, `edge.length` | A point on an edge (measured from its left or bottom end), its middle, its length |
+| `p.center`, `p.width`, `p.height` | Centre and extent of a panel as it lies on the blank |
+| `a ~ b` | The hinge between two panels |
 | `p.inside`, `p.outside` | The two faces of the board, for joins |
 
 ## Line Kinds
@@ -81,10 +77,13 @@ Every line has a kind: the operation the tooling performs.
 | Kind | Operation |
 |---|---|
 | `cut` | Cuts through the board |
-| `crease` | Presses a fold line |
+| `crease` | Presses a fold line into a channel |
+| `score` | Presses or crushes a fold line, as on corrugated board |
 | `perf(cut, tie)` | Perforation: cuts alternating with ties |
 | `perf_crease(cut, crease)` | Cut-crease: cuts alternating with creased lengths |
 | `half_cut(side, depth)` | Cuts part of the way through, from one face |
+| `kiss_cut` | Cuts the top layer of a laminate |
+| `emboss` | Raises or sinks an area |
 
 Free outline edges are `cut`. Hinges are `crease` unless stated. Everything else is
 drawn with `draw <kind>`. See [Line Kinds](../spec/06-line-kinds.md).

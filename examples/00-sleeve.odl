@@ -1,4 +1,4 @@
-odl 0.1
+odl 0.2
 
 # An open-ended sleeve: the smallest complete design.
 
@@ -18,8 +18,8 @@ design sleeve "Open-ended sleeve" {
 
   draw cut window in front = rect(L * 0.5, H * 0.5, round: 4mm, origin: center) at front.center
   draw perf(cut: 3mm, tie: 1mm) tear_line in back = path {
-    move back.base @ 50%
-    line to back.outer @ 50%
+    move (L / 2, 0mm)
+    line to (L / 2, H)
   }
 
   folding erect {
@@ -28,5 +28,6 @@ design sleeve "Open-ended sleeve" {
       fold right, back, left, glue_flap to 90deg
     }
     join glue seam: glue_flap.outside to left.inside
+    join contact corner: left.right to front.left
   }
 }

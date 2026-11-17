@@ -82,6 +82,7 @@ nav:
           - 10. Process: spec/10-process.md
           - 11. Resolved Dieline: spec/11-resolved-dieline.md
           - 12. Diagnostics: spec/12-diagnostics.md
+          - 13. Exchange Mappings: spec/13-exchange-mappings.md
       - Grammar: reference/grammar.md
       - Resolved Dieline Schema: reference/schema.md
   - For AI Agents:

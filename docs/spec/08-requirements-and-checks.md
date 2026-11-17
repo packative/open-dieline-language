@@ -40,12 +40,17 @@ its message and the values of both sides of a comparison; it does not stop evalu
 so one run reports every failed check. A resolved dieline with a failed check is marked
 invalid (11.4).
 
-A check outside any piece of a multi-piece design may refer to panels of all pieces.
-Geometry functions such as `bounds()` and `min_gap()` then need a piece argument.
+A check may name only what is declared before it in the text (2.6). A check outside any
+piece of a multi-piece design may refer to panels of all pieces; `bounds()` and
+`min_gap()` then need a piece argument.
+
+`min_gap(a, b)` ignores pairs of lines that touch: a crease always ends on a cut, and
+that is not a gap. It measures what matters to the die maker, for example a window cut
+close to a crease.
 
 ## 8.4 Reserved: solver-aided relations (Level 3)
 
-ODL 0.1 is constructive: every size is computed from parameters by expressions, in
+ODL 0.2 is constructive: every size is computed from parameters by expressions, in
 declaration order. A later version adds values the processor solves for, and relations
 it must satisfy:
 
@@ -56,4 +61,4 @@ relate symmetric(left_flap, right_flap, about: front.center)
 ```
 
 The words `free`, `relate`, `mate`, `align`, `symmetric` and `clearance` are set aside
-for this. A 0.1 program SHOULD NOT use them as names.
+for this. A program SHOULD NOT use them as names.

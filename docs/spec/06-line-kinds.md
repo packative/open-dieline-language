@@ -1,33 +1,57 @@
 ---
-description: "The tooling line kinds (cut, crease, perf, perf_crease, half_cut) with their arguments, annotation kinds and nicks."
+description: "The tooling line kinds (cut, crease, score, perf, perf_crease, half_cut, kiss_cut, emboss) with their arguments, custom kinds, print and annotation kinds, bridges and nicks."
 ---
 
 # 6. Line kinds
 
 Every line of a dieline has a kind: the operation the tooling performs along it. A kind
-is written as a name, optionally with arguments: `crease`, `perf(cut: 3mm, tie: 1mm)`.
+is written as a word, optionally with arguments: `crease`, `perf(cut: 3mm, tie: 1mm)`.
+A kind is a word, not a declared name (2.6).
 
 ## 6.1 Tooling kinds
 
-| Kind | Operation | Goes through the board | Can be a hinge |
+| Kind | Operation | Through the board | Can be a hinge |
 |---|---|---|---|
 | `cut` | The knife cuts through the board. | yes | no |
-| `crease` | The board is pressed along the line so that it folds there. | no | yes |
+| `crease` | A creasing rule presses the board into a channel so that it folds there. | no | yes |
+| `score` | A rule presses or crushes the board along the line without a channel, as on corrugated board. | no | yes |
 | `perf` | Perforation: cuts through the board alternating with uncut ties. | in part | yes |
 | `perf_crease` | Cut-crease: cuts through the board alternating with creased lengths. | in part | yes |
 | `half_cut` | The knife cuts part of the way through the board, from one face. | no | yes |
+| `kiss_cut` | The knife cuts through the top layer of a laminate and leaves the carrier whole. | no | no |
+| `emboss` | The board is raised or sunk inside a closed outline. | no | no |
 
-Arguments:
+Arguments of each kind:
 
 | Kind | Argument | Type | Default | Meaning |
 |---|---|---|---|---|
-| `crease` | `side` | `inside`, `outside` | `outside` | The face the crease bead is raised on. The default suits a fold toward the inside. |
+| `crease`, `score` | `side` | `inside`, `outside` | `outside` | The face the rule enters. |
 | `crease` | `width` | length | by process | Width of the creasing rule. |
-| `perf` | `cut`, `tie` | length | `3mm`, `2mm` | Length of each cut and of each tie between cuts. |
-| `perf` | `pattern` | `straight`, `zipper` | `straight` | `zipper` is the angled tear pattern of tear strips. |
-| `perf_crease` | `cut`, `crease` | length | `4mm`, `4mm` | Length of each cut and of each creased length. |
-| `half_cut` | `side` | `inside`, `outside` | `outside` | The face the knife enters. |
+| `perf` | `cut`, `tie` | length | required | Length of each cut and of each tie between cuts. |
+| `perf` | `pattern` | `straight`, `zipper` | `straight` | `zipper`: each cut is angled to the line, the pattern of tear strips. |
+| `perf` | `angle` | angle | `45deg` | For `zipper`: angle of each cut to the line. |
+| `perf` | `direction` | `forward`, `backward` | `forward` | For `zipper`: the way the teeth lean along the line, which is the direction it tears. |
+| `perf_crease` | `cut`, `crease` | length | required | Length of each cut and of each creased length. |
+| `perf_crease` | `side` | `inside`, `outside` | `outside` | The face the creasing rule enters. |
+| `half_cut`, `kiss_cut` | `side` | `inside`, `outside` | `outside` | The face the knife enters. |
 | `half_cut` | `depth` | number | `50%` | Cut depth as a fraction of the caliper, more than 0 and less than 1. |
+| `emboss` | `side` | `inside`, `outside` | `outside` | The face that is raised. |
+| `emboss` | `height` | length | none | Height of the relief. |
+
+Arguments every tooling kind accepts:
+
+| Argument | Type | Meaning |
+|---|---|---|
+| `rule` | length | Thickness of the steel rule for this line. Overrides the process value (chapter 10). |
+| `tool` | string | Identifier of the tool or rule type in the maker's own system. |
+| `bridges` | int | On `cut`: number of bridges, spaced evenly along the line (6.4). |
+| `bridge_width` | length | Width of each bridge. |
+
+**Fold direction.** A hinge folds away from the face its tool enters. With the default
+`side: outside`, the rule or knife enters the outside face and the panels fold toward
+the inside (positive angles, 9.3): for a crease the bead forms on the inside of the
+corner, for a half cut the cut opens on the outside. A reverse crease is
+`crease(side: inside)`.
 
 **Layout of a dashed kind.** A dashed kind (`perf`, `perf_crease`) starts and ends with
 a tie or a creased length, so it never cuts into the line it meets. A processor that
@@ -35,21 +59,26 @@ expands the pattern into individual cuts MUST lay it out as follows, so that eve
 processor produces the same cuts:
 
 1. The pattern is laid out separately on each **run**: the part of the line between two
-   consecutive points where it ends or meets another tooling line.
+   consecutive points where it ends or meets another tooling line. A closed line that
+   meets no other line is one run, starting at the first point of its path.
 2. With run length `r`, cut length `c` and gap length `g` (the tie or the creased
    length), the number of cuts is `n = floor((r - g) / (c + g))`, and at least 0.
 3. The `n` cuts are spaced `g` apart and the group is centred on the run. The two end
    gaps are equal and at least `g` long.
 4. A run with `n = 0` has no cut: it is a tie, or a plain crease for `perf_crease`.
 5. Lengths are measured along the line, also on a curve.
+6. For `pattern: zipper`, each cut of length `c` is turned by `angle` about its own
+   middle point, leaning the way `direction` says.
 
 ## 6.2 Where kinds appear
 
 | Position | Allowed kinds | Default |
 |---|---|---|
-| A free segment of a panel outline | any tooling kind | `cut` |
-| A hinge (`on ... as`, `hinge ... as`, `split ... as`) | every kind that can be a hinge | `crease` |
-| `draw` (7.1) | any tooling or annotation kind | none; the kind is required |
+| A free segment of a panel outline | any tooling kind that is not closed-only | `cut` |
+| A hinge (`on ... as`, `hinge ... as`, `split ... as`) | every kind that can be a hinge (E231 otherwise) | `crease` |
+| `draw` (7.1) | any kind | none; the kind is required |
+
+`emboss` is drawn as a closed shape only.
 
 A free outline segment with a kind other than `cut` leaves the panel attached to the
 waste or to a neighbouring blank along it. This is rarely intended; a processor SHOULD
@@ -59,34 +88,58 @@ A line of a hinge-capable kind drawn with `draw` inside a panel is not a hinge. 
 stays rigid. Typical uses are a tear line (`perf`) and a relief score (`half_cut`). To
 make a panel fold along a line, use `split` (5.6).
 
-## 6.3 Annotation kinds
+## 6.3 Print and annotation kinds
 
-Annotation kinds carry information and are never tooled.
+These kinds carry information and are never tooled. Each kind belongs to a **class**,
+which exporters use to choose a layer.
 
-| Kind | Meaning |
-|---|---|
-| `annotation` | Any note or outline for people. |
-| `construction` | Helper geometry; not exported to manufacturing files. |
-| `bleed` | Outline of the print bleed area. |
-| `safety` | Outline of the area that text and marks must stay inside. |
-| `glue_area` | Area where adhesive is applied. Argument `face`: `inside` or `outside`. |
-| `varnish_free` | Area kept free of coating, usually under a glue area. Argument `face`. |
-| `registration` | A registration mark for print-to-cut alignment. |
+| Kind | Class | Meaning |
+|---|---|---|
+| `bleed` | print | Outline of the print bleed area. |
+| `safety` | print | Outline of the area that text and marks must stay inside. |
+| `glue_area` | print | Area where adhesive is applied. Argument `face`: `inside` or `outside`. |
+| `varnish_free` | print | Area kept free of coating, usually under a glue area. Argument `face`. |
+| `registration` | print | A registration mark for print-to-cut alignment. |
+| `annotation` | annotation | Any note or outline for people. |
+| `construction` | annotation | Helper geometry; not exported to manufacturing files. |
 
-## 6.4 Nicks
+Tooling kinds are of class `tooling`. Text is written with the `text` statement (7.2).
 
-A nick is a short gap in a cut line that keeps the blank attached to the sheet until it
-is stripped.
+## 6.4 Bridges and nicks
 
-```odl
-nick front.bottom @ 50% { width: 0.4mm }
-```
+A bridge or nick is a short gap in a cut line that keeps the blank attached to the sheet
+until it is stripped.
 
-The operand is a point on a `cut` line (E330 otherwise). `width` defaults to the process
-value (chapter 10). A process may instead place nicks automatically (`nicks: auto`).
+- **Evenly spaced.** `cut(bridges: 2, bridge_width: 0.5mm)` on an outline segment or a
+  drawn line places that many gaps at equal distances along it, none at its ends.
+- **At a position.** `nick` places one gap:
+
+    ```odl
+    nick front.bottom @ 50% { width: 0.4mm }
+    ```
+
+    The operand is a point on a `cut` line (E330 otherwise). `width` MUST be given here
+    or as `nick_width` in the process (chapter 10).
+- **By the maker.** A process may leave the placing to the processor or die maker
+  (`nicks: auto`).
 
 ## 6.5 Custom kinds
 
-A processor MUST reject a tooling kind it does not know (E230). A name that starts with
-`x_` is a custom annotation kind and MUST be passed through to the resolved dieline
-without interpretation.
+A processor MUST reject a kind it does not know (E230), with one exception. A kind whose
+name starts with `x_` is a custom kind. It is passed through to the resolved dieline
+with its arguments, and a processor that does not know it uses its declared class:
+
+```odl
+draw x_wave_rule(class: cutting, fold: false, tool: "W12") edge_wave in lid = path {
+  move (0mm, 20mm)
+  line to (80mm, 20mm)
+}
+```
+
+| Argument | Values | Default | Meaning |
+|---|---|---|---|
+| `class` | `cutting`, `partial`, `pressing`, `none` | `none` | What the tool does to the board: cuts through, cuts in part, presses, or nothing (an annotation). |
+| `fold` | bool | `false` | Whether the line can be a hinge. |
+
+Custom kinds let an importer keep the special rules of another system (wave, scallop,
+stripping and so on) without loss.

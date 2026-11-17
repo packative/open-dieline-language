@@ -4,7 +4,7 @@ description: "Why ODL is built on panels and hinges, why it is constructive and 
 
 # Design Rationale
 
-Why ODL 0.1 looks the way it does. Informative.
+Why ODL looks the way it does. Informative.
 
 ## A program, not a drawing
 
@@ -49,7 +49,7 @@ error. It is never resolved by position in a list.
 
 ## Constructive first, solver later
 
-In 0.1 every value is computed from earlier values. This makes evaluation deterministic,
+In this version every value is computed from earlier values. This makes evaluation deterministic,
 fast and easy to explain: the same input gives the same output on every processor, and
 an error points at one statement. Geometric relations solved by the processor (mate a
 tab with a slot, find the clearance) are useful and are reserved for a later level; they

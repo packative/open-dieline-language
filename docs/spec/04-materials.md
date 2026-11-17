@@ -37,10 +37,13 @@ A processor MUST accept an unknown class with a warning (W401) and treat it as `
 | Key | Type | Default | Meaning |
 |---|---|---|---|
 | `caliper` | length | required | Board thickness. |
-| `grain` | `x`, `y`, `none` | `none` | Machine direction or flute direction, as an axis of the piece frame. |
+| `grain` | `x`, `y`, `none` | `none` | The direction the board is stiffer along, as an axis of the piece frame: the machine direction of paperboard, the direction of the flutes of corrugated board. |
 | `bend_radius` | length | by class | Inner radius of a 90° fold (9.4). Defaults: carton and paper 0.5 × caliper, single-wall corrugated 1 × caliper, double-wall 1.25 × caliper. |
 | `flute` | string | none | Flute profile of corrugated board: `"E"`, `"B"`, `"C"`, `"BC"`, ... |
 | `walls` | int | 1 | Number of fluted layers of corrugated board. |
+| `inside_loss` | length | none | How much shorter than the crease-to-crease size the inside of a folded panel is, per 90° fold. |
+| `outside_gain` | length | none | How much longer than the crease-to-crease size the outside of a folded panel is, per 90° fold. |
+| `ref` | string | none | Code of this board in an external board table. |
 | `grammage` | number | none | Mass per area in g/m². |
 | `stiffness_md`, `stiffness_cd` | number | none | Bending stiffness along and across the grain, in mN·m. |
 | `outside`, `inside` | string | none | Surface of each face: `"kraft"`, `"white"`, `"coated"`, ... |
@@ -58,7 +61,9 @@ let t = board.caliper
 panel left: wall = extend(W - t) on back.right
 ```
 
-Changing the material then changes the allowances with no other edit. A piece takes its
+Changing the material then changes the allowances with no other edit. `inside_loss` and
+`outside_gain`, where a board table gives them, do the same job more precisely than a
+multiple of the caliper: `rect(L + 2 * board.inside_loss, H)`. A piece takes its
 material with `of` (2.5).
 
 ## 4.4 Grain

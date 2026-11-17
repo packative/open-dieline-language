@@ -24,9 +24,9 @@ panel dust: dust = extend(18mm, taper: 15deg, inset: 0.5mm) on side.top
 panel tuck: tuck = extend(14mm, round: 3mm, inset: 0.5mm) on lid.outer
 ```
 
-`inset`, `taper`, `round` and `chamfer` take one value for both sides or a pair, for the
-two ends of the hinge. Which end is first depends on the edge; see the frame table in
-[Core Concepts](../get-started/concepts.md).
+`inset`, `taper`, `round` and `chamfer` take one value for both sides or a pair. The
+first value is for the left end of a horizontal hinge, or the bottom end of a vertical
+one: `taper: (8deg, 20deg)` is left 8°, right 20°.
 
 ## Window
 
@@ -54,20 +54,56 @@ draw cut hang_hole in header = slot(32mm, 8mm) at header.center
 ## Tear Line and Relief Score
 
 A perforated or half-cut line drawn into a panel does not make the panel fold.
+Coordinates inside `in <panel>` start at the panel's lower-left corner.
 
 ```odl
 draw perf(cut: 3mm, tie: 1mm) tear_line in front = path {
-  move front.left @ 80%
-  line to front.right @ 20%
+  move (0mm, 95mm)
+  line to (front.width, 95mm)
 }
 draw half_cut(side: outside, depth: 50%) relief in back = path {
-  move back.base @ 20%
-  line to back.outer @ 80%
+  move (0mm, 95mm)
+  line to (back.width, 95mm)
 }
 ```
 
-Edges run counter-clockwise around a panel, so a point at 80% of the left edge is
-opposite a point at 20% of the right edge.
+## Several Tabs on One Edge
+
+`from ... to` attaches a panel to part of an edge, measured from its left or bottom end.
+
+```odl
+for i in 0..2 {
+  panel tab[i]: lock = extend(8mm, taper: 10deg) on wall.top from 20mm + i * 60mm to 50mm + i * 60mm
+}
+```
+
+## Tab and Slot
+
+Draw the slot as a slit, then state in the folding that the tab passes through it.
+
+```odl
+draw cut slot_line in base = path {
+  move (20mm, 10mm)
+  line to (52mm, 10mm)
+}
+```
+
+```odl
+join lock catch: tab through slot_line { clearance: 1mm }
+```
+
+## Bridges and Nicks
+
+```odl
+nick front.bottom @ 50% { width: 0.4mm }
+draw cut(bridges: 2, bridge_width: 0.5mm) window in front = rect(40mm, 40mm, origin: center) at front.center
+```
+
+## A Note on the Drawing
+
+```odl
+text glue_note in glue_flap = "GLUE" at glue_flap.center { height: 3mm }
+```
 
 ## A Hinge That Is Not a Plain Crease
 
@@ -122,9 +158,9 @@ A component has its own parameters and attaches to an edge. Only exported parts 
 visible from outside, as `top.lid` and `top.tuck`.
 
 ```odl
-component tuck_closure(depth: length, tuck: length = 15mm) on edge {
+component tuck_closure(depth: length, tuck_depth: length = 15mm) on edge {
   panel lid: closure = extend(depth) on edge
-  panel tuck: tuck = extend(tuck, inset: 0.5mm, round: 3mm) on lid.outer
+  panel tuck: tuck = extend(tuck_depth, inset: 0.5mm, round: 3mm) on lid.outer
   export lid, tuck
 }
 ```
@@ -134,10 +170,37 @@ use top: tuck_closure(40mm) on back.top
 use bottom: tuck_closure(40mm) on back.bottom
 ```
 
+## A Component That Is Not on an Edge
+
+A component can take a panel and work on it.
+
+```odl
+component euro_hole(target: panel, width: length = 32mm) {
+  draw cut hole in target = slot(width, 8mm) at target.center
+  export hole
+}
+```
+
+```odl
+use hang: euro_hole(header)
+```
+
+## A Special Rule from Another System
+
+A kind whose name starts with `x_` is passed through unchanged.
+
+```odl
+draw x_wave_rule(class: cutting, tool: "W12") wave in lid = path {
+  move (0mm, 20mm)
+  line to (80mm, 20mm)
+}
+```
+
 ## A Free Outline
 
 When no shape function fits, write the outline as a path. For an attached panel the
-path runs in the hinge frame, from the far end of the hinge `(b, 0)` back to `(0, 0)`.
+path runs in the hinge frame, x along the hinge and y away from the parent, from
+`(b, 0)` back to `(0, 0)`, where `b` is the hinge length.
 
 ```odl
 panel tongue: lock = path {
@@ -169,4 +232,11 @@ A folding then says how they go together: `fit lid sits_on tray`. See
 ```odl
 require W <= L "W is the shorter side"
 check bounds().width <= 1020mm "Blank fits the press sheet"
+check min_gap(cut, crease) >= 1.5mm "No cut close to a crease it does not meet"
+```
+
+In a folding, an edge join states that a tube or a corner closes:
+
+```odl
+join contact corner: left.right to front.left
 ```

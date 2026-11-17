@@ -8,7 +8,7 @@ description: "Source text, names, numbers with units, strings, operators, the re
 
 An ODL source file is UTF-8 text. The file extension is `.odl`. Spaces, tabs and line
 breaks separate tokens and have no other meaning. A `#` outside a string starts a comment
-that runs to the end of the line.
+that runs to the end of the line. Text that does not match the grammar is an error (E100).
 
 ## 1.2 Names
 
@@ -27,7 +27,8 @@ unit   = "mm" | "cm" | "m" | "in" | "pt" | "deg" | "rad" | "s" | "%"
 ```
 
 The unit follows the digits with no space (`3mm`, `90deg`, `50%`). There are no negative
-literals; `-3mm` is the negation operator applied to `3mm`. There is no exponent form.
+literals; `-3mm` is the negation operator applied to `3mm`. There is no exponent form and
+no leading-dot form: write `0.5`, not `.5`.
 
 | Unit | Dimension | Value in base unit |
 |---|---|---|
@@ -35,15 +36,18 @@ literals; `-3mm` is the negation operator applied to `3mm`. There is no exponent
 | `cm` | length | 10 mm |
 | `m` | length | 1000 mm |
 | `in` | length | 25.4 mm |
-| `pt` | length | 25.4 / 72 mm |
+| `pt` | length | 25.4 / 72 mm (the PostScript point) |
 | `deg` | angle | 1 degree |
 | `rad` | angle | 180 / π degrees |
 | `s` | time | 1 second |
 | `%` | number | 0.01 |
 
-A number without a unit is a plain number. Where a length is expected, a plain number is
-read as millimetres; where an angle is expected, as degrees; where a time is expected, as
-seconds (3.2). The solved profile uses plain numbers only.
+A number without a unit is a plain number (3.2). The solved profile uses plain numbers
+only.
+
+`in` is both a unit and a reserved word. `2in` is two inches; `2 in 1..4`, with a space,
+is the number 2 followed by a range. Thicknesses of steel rule are given in mm, not in
+rule points, which differ from `pt`.
 
 ## 1.4 Strings
 
@@ -62,23 +66,29 @@ escapes. Strings are used for titles, descriptions and messages; they are never 
 
 ```
 along and arc as at bulge ccw check close component curve cw design draw drawing else
-export false fit fold folding for hinge if import in into join kind large let line
+export false fit fold folding for from hinge if import in into join kind large let line
 material meta move nick not odl of on or panel param path piece process radius require
-rotate split step then to true use via
+rotate split step text then through to true use via
 ```
 
-Type names (`length`, `angle`, ...), line kinds (`cut`, `crease`, ...), shape functions
-(`rect`, `extend`, ...) and attribute keys are ordinary names with a defined meaning in
-their position. They are not reserved, but a program SHOULD NOT declare an entity with
-the name of a built-in function or line kind.
+A reserved word MUST NOT be declared as a name (E100). It may be used where no
+declaration happens: after a `.` (`h.kind`, `p.piece`), as an attribute key
+(`along: x`) and as the name of a named argument (`radius: 3mm`).
+
+Type names (`length`, `angle`, ...), shape functions (`rect`, `extend`, ...) and words
+(roles, line kinds, join types, fit relations) are not reserved. A program SHOULD NOT
+declare an entity with the name of a built-in function. The words `free`, `relate`,
+`mate`, `align`, `symmetric`, `clearance` and `mirror` are set aside for later versions
+(8.4) and SHOULD NOT be declared either.
 
 ## 1.7 Version line
 
 Every file starts with the version of the language it is written in:
 
 ```odl
-odl 0.1
+odl 0.2
 ```
 
-A processor MUST reject a file whose major version it does not support, and SHOULD accept
+A processor MUST reject a file without a version line, or whose major version it does
+not support (E101), and SHOULD accept
 a file with the same major version and a lower or equal minor version.

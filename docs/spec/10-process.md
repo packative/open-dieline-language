@@ -18,12 +18,12 @@ process {
 | Key | Type | Default | Meaning |
 |---|---|---|---|
 | `method` | `flatbed_diecut`, `rotary_diecut`, `digital_cut`, `laser` | none | How the blank is cut. |
-| `rule` | length | none | Thickness of the cutting rule (2 pt is `0.71mm`). |
+| `rule` | length | none | Thickness of the steel rule, in mm. A line may override it (6.1). |
 | `crease_width` | length | none | Default width of the creasing rule (6.1). |
 | `kerf` | length | 0 | Width of material removed by the cut (laser, milling). |
 | `tolerance` | length | none | Dimensional tolerance of the finished blank. |
-| `nicks` | `auto`, `manual`, `none` | `manual` | `auto`: the processor or the die maker places nicks; `manual`: only `nick` statements; `none`: no nicks, `nick` statements are an error. |
-| `nick_width` | length | `0.4mm` | Default width of a nick (6.4). |
+| `nicks` | `auto`, `manual`, `none` | `manual` | `auto`: the processor or the die maker places nicks; `manual`: only `nick` statements; `none`: no nicks, `nick` statements are an error (E205). |
+| `nick_width` | length | none | Width of a nick or bridge that does not state its own (6.4). |
 | `min_cut_crease_gap` | length | none | If set, an implicit check `min_gap(cut, crease) >= value` on every piece. |
 | `bleed` | length | none | Print bleed beyond the cut outline. |
 | `safety` | length | none | Distance print content keeps from cuts and creases. |

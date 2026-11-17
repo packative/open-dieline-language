@@ -1,59 +1,64 @@
 ---
-description: "The confirmed defects and limits of ODL draft 0.1 found in review, grouped by area, with what each one means for a program written today."
+description: "What draft 0.2 fixed from the review of draft 0.1, and the limits that remain: no processor, verification without board thickness, structures that cannot be written, informative exchange mappings."
 ---
 
 # Known Issues
 
 Draft 0.1 was reviewed by six independent reviewers: a die maker, a language-spec
 auditor, a geometry validator, an AI-agent reviewer, an exchange-format reviewer and a
-CAD-product reviewer. This page lists what they confirmed. Nothing here is fixed yet;
-the fixes are the content of draft 0.2.
+CAD-product reviewer. Draft 0.2 is the response. This page says what changed and what
+is still open.
 
-## Language and Grammar
+!!! warning "Draft 0.2 has not been reviewed again"
+    The fixes below were written against the review findings and checked with the
+    grammar. They have not yet been through a second independent review, and no
+    processor has evaluated them.
 
-| Issue | Effect today |
+## Fixed in 0.2
+
+| Finding | Change |
 |---|---|
-| `along`, `kind` and `piece` are reserved words, but the specification uses them as an attribute key and as members (`fit ... { along: x }`, `h.kind`, `p.piece`) | These forms do not parse |
-| `split ... into` takes plain names only | `split` cannot be used in a loop |
-| `use` requires `on` | A component cannot be placed without an edge |
-| `width` and `height` of an attached panel run along and away from its hinge | They are not the panel's size across the blank; compare edge lengths instead |
-| One namespace for parameters, panels, roles and enum values, with no stated lookup order | A parameter and a panel cannot share a name; an enum value can clash with a declared name |
-| Closed cuts are applied after the body is evaluated, while the body reads edges and areas | A value can differ between a `let` and a `check` |
-| The grammar accepts forms the specification forbids (two `move`s in a path, use before declaration, any expression as a fold target) | Parsing does not prove a program valid |
-| The solved profile cannot express every program: hinge names collide with panel names, and mangled names can collide with user names | Round trip through the solved profile is not guaranteed |
+| `along`, `kind`, `piece` could not be used as attribute key or member | Reserved words are allowed after `.`, as attribute keys and as argument names |
+| `split` could not be used in a loop; `use` required `on` | `split ... into` takes indexed names; components can be placed `at` a point or on nothing |
+| `width` and `height` of an attached panel ran along its hinge | They are the panel's extent on the blank. `depth` is the extent away from the hinge |
+| Coordinates inside an attached panel needed the hinge frame | `draw ... in <panel>` uses x right, y up from the panel's lower-left corner. Only a `path` outline of an attached panel uses the hinge frame |
+| Pairs in `extend` depended on the edge | A pair is (left, right) or (bottom, top) on every edge |
+| One namespace caused clashes | Entities, hinges and words (roles, kinds, join types, enum values) are separate |
+| Cuts were applied after the body was evaluated | A cut takes effect where its statement stands |
+| Two rules for comparing lengths | One rule, with the drawing tolerance |
+| `min_gap(cut, crease)` was always 0 | Lines that touch are ignored |
+| The grammar accepted malformed paths and bad string escapes | A path has exactly one `move`, first; only the two defined escapes parse |
+| The grammar used lookahead and terminal priorities | Removed, so the grammar can drive constrained decoding |
+| The solved profile could not express every program | Hinges have their own namespace; declarations may carry qualified names; a hinge can state its own path |
+| Crease side and fold direction contradicted trade practice | `side` is the face the tool enters; a hinge folds away from it |
+| A join proved little | Three forms: face to face, edge to edge (a tube closes), tab through slot. Each has stated verification rules |
+| Several tabs on one edge could not be written | `on <edge> from a to b` |
+| Fit placement mixed thickness models and had a left-handed frame | No thickness terms; a right-handed base frame; the mirroring of `sits_on` is stated |
+| `extend` had no formula | The outline is given vertex by vertex |
+| Few tooling kinds, no escape for unknown ones | `score`, `kiss_cut`, `emboss`; rule thickness, tool id and bridges per line; custom `x_` kinds; extension attributes |
+| No text | `text` statement |
+| No board allowance data | `inside_loss`, `outside_gain`, `ref` on a material |
+| No exchange mappings | Chapter 13, informative |
+| Errors in the examples | Tear line round three walls, lid with glued corners, corrected checks |
 
-## Geometry and Folding
+## Still Open
 
-| Issue | Effect today |
+| Limit | Effect |
 |---|---|
-| The reference folding model has no board thickness | A join cannot tell an inside lap from an outside lap, and a wall that is one caliper too long still passes |
-| A join checks the direction normal to the seam only | It does not prove that a tube closes edge to edge |
-| `min_gap(cut, crease)` has no exclusion for lines that meet | It is 0 for every real blank, so the check always fails |
-| The default crease `side` and the stated fold direction contradict trade practice | Do not rely on `crease(side: ...)` or warning W420 |
-| `sits_on` mixes thickness models and mirrors the moving piece | Placement of an asymmetric lid is ambiguous |
-| `extend` has no formula for how `inset`, `taper` and `round` combine | Two processors may draw different outer corners |
+| No reference processor | Programs can be parsed, not evaluated. Every rule on this site is unexercised |
+| Verification has no board thickness | An error smaller than the tolerance, about one caliper, passes. Which glued panel is inside is recorded, not measured |
+| Curved creases have no folded shape | Joins behind a curved crease are not verified |
+| Pieces at an angle to each other | Interlocking dividers and cross-halved partitions cannot be assembled: every fit keeps the moving piece parallel to the target |
+| No piece count, no pieces in loops | A set of identical dividers is written out one by one |
+| No mirror operation | Mirrored halves of an asymmetric blank are written twice |
+| Chapter 13 is informative | The mappings to PDF processing steps and CFF2 were compiled from public descriptions and are not confirmed against the standards |
+| No foil, braille or drilling kinds | Carried as custom kinds |
+| No dimension lines | Tools draw dimensions themselves |
+| No sheet layout, no 3D rendering | Out of scope by decision |
+| No canonical formatting of source programs | Only the solved profile has a canonical form |
+| Labels and titles in one language | One string each |
 
-## What Cannot Be Written
+## Figures
 
-| Structure | Missing construct |
-|---|---|
-| Several tabs or flaps on one edge | Partial-edge attachment |
-| Tab-in-slot locks | A join between a tab and a slot, with clearance |
-| Interlocking dividers, perpendicular pieces | A cross fit relation; pieces in loops |
-| A mirrored half of an asymmetric blank | A mirror operation |
-| Emboss, kiss cut, scoring distinct from creasing, zipper geometry | More tooling kinds |
-| Rule thickness per line, bridges | Per-line tooling data |
-| Text and dimensions | Annotation statements |
-
-## Exchange with Other Systems
-
-There are no normative mappings yet to CFF2, DDES, DXF layers or PDF processing-step
-layers, and no reference importer or exporter. See the [Roadmap](roadmap.md).
-
-## Examples
-
-- The lid of the tray-and-lid example has no glued corners.
-- In the tuck-end carton the tear line runs across the front only; a real tear-open
-  feature continues through the side walls.
-- The figures on this site are illustrations drawn by hand from the rules, not the
-  output of a processor.
+The figures on this site are illustrations drawn by hand from the rules, not the output
+of a processor.

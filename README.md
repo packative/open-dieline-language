@@ -5,11 +5,11 @@ the fold lines between them, the cuts, creases, perforations and half cuts in th
 the material, and how the flat blank folds into its shape. A processor computes the exact
 die drawing and the folded model from it.
 
-Status: **draft 0.1**. The language is being specified; there is no reference
+Status: **draft 0.2**. The language is being specified; there is no reference
 implementation yet. See [`ROADMAP.md`](ROADMAP.md).
 
 ```odl
-odl 0.1
+odl 0.2
 
 design sleeve "Open-ended sleeve" {
   param L: length = 90mm in 30mm..300mm "Inner length"
@@ -27,8 +27,8 @@ design sleeve "Open-ended sleeve" {
 
   draw cut window in front = rect(L * 0.5, H * 0.5, round: 4mm, origin: center) at front.center
   draw perf(cut: 3mm, tie: 1mm) tear_line in back = path {
-    move back.base @ 50%
-    line to back.outer @ 50%
+    move (L / 2, 0mm)
+    line to (L / 2, H)
   }
 
   folding erect {
@@ -37,6 +37,7 @@ design sleeve "Open-ended sleeve" {
       fold right, back, left, glue_flap to 90deg
     }
     join glue seam: glue_flap.outside to left.inside
+    join contact corner: left.right to front.left
   }
 }
 ```
@@ -47,9 +48,9 @@ design sleeve "Open-ended sleeve" {
 |---|---|
 | Parameters | Typed, with units, ranges and defaults; derived values as expressions |
 | Structure | Named panels attached edge to edge, straight or curved hinges; loops over panels; reusable components with exported parts |
-| Line kinds | `cut`, `crease`, `perf`, `perf_crease`, `half_cut`, each with its arguments; nicks; annotation kinds |
+| Line kinds | `cut`, `crease`, `score`, `perf`, `perf_crease`, `half_cut`, `kiss_cut`, `emboss`, each with its arguments; bridges and nicks; print and annotation kinds; custom kinds |
 | Material | Class, caliper, grain or flute direction, bend radius; usable in expressions |
-| Folding (3D) | Named foldings with steps, signed fold angles, curved creases, glue / tuck / lock joins, multi-piece fits with defined placement |
+| Folding | Named foldings with steps, signed fold angles, curved creases; joins between faces, between edges, and of a tab through a slot; multi-piece fits with defined placement |
 | Verification | `require` on inputs, built-in geometry rules, `check` on results, checkable joins |
 | Output | A resolved dieline (JSON) and a solved profile that is itself ODL |
 
@@ -58,7 +59,7 @@ design sleeve "Open-ended sleeve" {
 | Path | Content |
 |---|---|
 | [`docs/`](docs/index.md) | The documentation site: guides, examples, reference, pages for AI agents |
-| [`docs/spec/`](docs/spec/00-overview.md) | The language specification, chapters 0 to 12 |
+| [`docs/spec/`](docs/spec/00-overview.md) | The language specification, chapters 0 to 13 |
 | [`grammar/odl.lark`](grammar/odl.lark) | The normative grammar (LALR(1)) |
 | [`schema/`](schema/odl-resolved.schema.json) | JSON Schema of the resolved dieline |
 | [`examples/`](examples) | Complete programs |
