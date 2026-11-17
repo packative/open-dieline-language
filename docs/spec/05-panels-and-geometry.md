@@ -13,12 +13,14 @@ description: "Frames, panels, attaching a panel to an edge or to part of one, sh
     - a **free panel**: the piece frame moved to `at` and turned by `rotate`. Its outline
       is written in this frame.
     - an **attached panel**: the piece frame moved, not turned, to the lower-left corner
-      of the panel's bounding box. x runs to the right and y up, as on the blank.
+      of the bounding box of the panel's outline as declared. x runs to the right and y
+      up, as on the blank. Later cuts do not move the frame.
     - the parts of a `split` keep the frame of the panel that was split.
 - **Hinge frame.** Used for one thing only: the `path` outline of an attached panel (5.5).
 - **Current frame.** A coordinate tuple `(x, y)` is read in the current frame: the
-  panel's frame inside `draw ... in <panel>` and `text ... in <panel>`; the frame given
-  by 5.5 inside a panel outline; the piece frame everywhere else. A selector such as
+  panel's frame inside `draw ... in <panel>`, `text ... in <panel>` and the path of a
+  `split` of that panel; the frame given by 5.5 inside a panel outline; the piece frame
+  everywhere else, including the `along` path of a `hinge`. A selector such as
   `front.center` denotes a fixed position on the blank and is converted into the current
   frame automatically, so `front.center + (0mm, 10mm)` means "10 mm up from the centre
   of `front`".
@@ -87,14 +89,16 @@ for i in 0..2 {
 }
 ```
 
-**Hinge direction.** Every straight hinge has a direction `h`, fixed by how it lies on
-the blank and not by how it was built: the direction along the hinge whose x component
-is positive, or, for a vertical hinge, whose y component is positive. The **start** of
-the hinge is its left end (its lower end when vertical); the **end** is the other one.
-"First" and "second" in a pair of values (5.4) and `from ... to` positions follow this
-direction: left to right, or bottom to top. A hinge is vertical when it is within the
-drawing `tolerance` of vertical over its length. For a curved edge the direction is that
-of its **chord**, the straight line between its end points.
+**Hinge direction.** Every straight edge has a direction, fixed by how it lies on the
+blank and not by how it was built. Take the vector between its two end points: when its
+x extent is at least its y extent, the direction runs **left to right**; otherwise it
+runs **bottom to top**. The **start** of the edge is its left end, or its lower end;
+the **end** is the other one. "First" and "second" in a pair of values (5.4),
+`from ... to` positions and `@` (5.8) follow this direction. For a curved edge the
+direction is that of its **chord**, the straight line between its end points. An edge
+whose two end points coincide has no direction and cannot be a hinge (E307).
+
+`from a to b` needs `0 <= a < b <= length` of the edge (E312).
 
 A panel MUST NOT overlap another panel of its piece in the flat blank (E302). Two panels
 overlap when their interiors share an area; touching along edges or at points is not
@@ -218,8 +222,8 @@ A hinge is a fold line shared by exactly two panels. Hinges have their own names
     straight segment, several collinear ones, or one curved segment, longer than the
     drawing `tolerance` (E304); the hinge is all of it. With `along <path>`, the hinge is
     that path instead, which MUST lie on the shared boundary; the rest of the shared
-    boundary is a cut. This is the form the solved profile uses, and the way to close a
-    ring of panels in the flat.
+    boundary is left untooled. This is the form the solved profile uses, and the way to
+    close a ring of panels in the flat.
 3. **Split.** `split` divides one panel along an open path into two:
 
     ```odl
@@ -249,10 +253,11 @@ Hinge attributes:
 | Key | Type | Meaning |
 |---|---|---|
 | `angle` | angle | Default fold angle when no folding block sets one (9.2). |
-| `relief` | length | Shortens the tooled line by this amount at each end. The two ends are left untooled. |
+| `relief` | length | Shortens the tooled line by this amount at each end. The two ends are left untooled. Not used together with `along`. |
 
 A hinge has `.length` (along the line), `.chord` (straight distance between its ends),
-`.start`, `.end`, `.kind` and `.curved`.
+`.start`, `.end`, `.kind` and `.curved`. A `split` takes the same attributes after its
+names.
 
 ## 5.7 The fold graph
 
@@ -277,9 +282,10 @@ The directional selectors depend on how the panel lies on the blank, not on how 
 built. They are the usual way to attach a panel. Edges shorter than the drawing
 `tolerance` are ignored.
 
-**An edge keeps its identity.** When a notch (7.1) or an attached part (5.3) interrupts
-an edge, it is still one edge with one name. Its `length` is the length that remains; a
-position on it (`@`, `from ... to`) is measured along its original extent.
+**An edge keeps its identity.** A notch (7.1) or a panel attached to an edge (5.3) does
+not change the edge: it is still one edge with one name, and its `length`, `start`,
+`end`, `mid`, `@` and `from ... to` positions refer to its extent as declared. The new
+edges that a cut makes have no name and are not matched by the directional selectors.
 
 **Properties**
 
@@ -288,10 +294,10 @@ position on it (`@`, `from ... to`) is measured along its original extent.
 | `edge.length`, `edge.start`, `edge.end`, `edge.mid` | Length along the edge and points of an edge. `start` and `end` follow the hinge direction of 5.3: left to right, or bottom to top. |
 | `edge.chord` | Straight distance between the ends of an edge; equal to `length` for a straight edge. |
 | `edge @ t` | The point at `t` along the edge from its `start`: a number or `%` is a fraction of its length, a length is a distance. |
-| `p.width`, `p.height` | Extent of the panel along the x and y axes of the piece frame. |
-| `p.center`, `p.origin` | Centre of the panel's bounding box in the piece frame; origin of the panel frame. |
-| `p.depth` | For an attached panel: its extent perpendicular to its hinge. |
-| `p.area` | Area of the panel, holes removed. |
+| `p.width`, `p.height` | Extent of the panel's outline as declared, along the x and y axes of the piece frame. |
+| `p.center`, `p.origin` | Centre of the bounding box of the outline as declared, in the piece frame; origin of the panel frame. |
+| `p.depth` | For an attached panel: how far its outline as declared reaches from the chord of its hinge, away from the parent. Not defined for a free panel (E220). |
+| `p.area` | Area of the panel as it is now, holes and notches removed. |
 | `p.inside`, `p.outside` | The two faces of the panel (9.5). |
 | `p.piece` | The piece the panel belongs to. |
 | `a ~ b` | The hinge between panels `a` and `b` (E220 when there is none). |

@@ -17,7 +17,7 @@ Two blanks: a tray with glued corners and a lid that sits over it.
 - Two `piece` blocks
 - Tapered glue ears with a pair of taper values
 - A notch: a closed `cut` shape placed on an edge
-- Four glue joins and `fit lid sits_on tray`
+- Eight glue joins and `fit lid sits_on tray`
 
 ## Program
 

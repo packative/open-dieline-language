@@ -44,8 +44,10 @@ A check may name only what is declared before it in the text (2.6). A check outs
 piece of a multi-piece design may refer to panels of all pieces; `bounds()` and
 `min_gap()` then need a piece argument.
 
-`min_gap(a, b)` ignores pairs of lines that touch: a crease always ends on a cut, and
-that is not a gap. It measures what matters to the die maker, for example a window cut
+`min_gap(a, b)` measures between **chains**. A chain is all the linework of one kind
+that is connected end to end: the whole cut outline of a blank is one chain, a window is
+another. Pairs of chains that touch are ignored: a crease ends on the outline, and that
+is not a gap. What remains is what matters to the die maker, for example a window cut
 close to a crease.
 
 ## 8.4 Reserved: solver-aided relations (Level 3)

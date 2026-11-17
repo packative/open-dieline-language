@@ -7,8 +7,8 @@ Response to the review of draft 0.1. Programs written for 0.1 need changes.
 Changed:
 
 - Version line is `odl 0.2`.
-- Coordinates in `draw ... in <panel>` are x right, y up from the panel's lower-left
-  corner, for every panel. The hinge frame is used only for the `path` outline of an
+- Coordinates in `draw ... in <panel>` are x right, y up: from the lower-left corner of
+  an attached panel, from the `at` point of a free panel. The hinge frame is used only for the `path` outline of an
   attached panel.
 - `width`, `height` and `center` of a panel are measured on the blank. New: `depth`.
 - A pair of values in `extend` is (left, right) or (bottom, top). Edge `start`, `end`

@@ -49,7 +49,7 @@ design NAME "Title" {
 | Statement | Form |
 |---|---|
 | Parameter | `param NAME: TYPE = DEFAULT [in LO..HI] ["Label"]` |
-| Types | `length angle number int bool string enum(a, b)` |
+| Types | `length angle time number int bool string enum(a, b)` |
 | Value | `let NAME = EXPR` |
 | Material | `material NAME = CLASS { caliper: 3mm  grain: x }` |
 | Classes | `folding_boxboard solid_board corrugated paper plastic other` |
@@ -86,7 +86,7 @@ A pair of values in `extend` is `(left, right)` on a horizontal hinge and
 | Where | Frame |
 |---|---|
 | In a piece | x right, y up, mm |
-| In `draw ... in P`, `text ... in P` | Same axes, origin at the lower-left corner of `P` |
+| In `draw ... in P`, `text ... in P` | Same axes. Origin: the lower-left corner of an attached panel; the `at` point of a free panel (for `rect` that is also its lower-left corner) |
 | In the `path` outline of an attached panel | Hinge frame: x along the hinge, y away from the parent; start at `(b, 0)`, end at `(0, 0)`, no `close`. Top edge: origin left, x right. Right edge: origin top, x down. Bottom edge: origin right, x left. Left edge: origin bottom, x up |
 
 Prefer selectors to numbers: `at front.center`, `at lid.outer @ 50%`.
@@ -98,7 +98,7 @@ Prefer selectors to numbers: `at front.center`, `at lid.outer @ 50%`.
 | `p.top p.bottom p.left p.right` | The straight edge facing that way on the flat blank |
 | `p.base p.outer p.side_a p.side_b` | Edges of an `extend` panel: hinge, opposite edge, side at the left/bottom end, side at the right/top end |
 | `p.LABEL` | A path segment named with `as` |
-| `e.length e.chord e.start e.end e.mid`, `e @ 50%` | Edge properties; `@` measures from the left or bottom end |
+| `e.length e.chord e.start e.end e.mid`, `e @ 50%` | Edge properties; `@` measures from the left or bottom end; write `e @ (L / 2)` with parentheses |
 | `p.width p.height p.center p.area` | As the panel lies on the blank |
 | `p.depth` | Extent of an attached panel away from its hinge |
 | `p.inside p.outside` | Faces, for joins |
@@ -119,7 +119,7 @@ Prefer selectors to numbers: `at front.center`, `at lid.outer @ 50%`.
 | any tooling kind | `rule: 0.71mm`, `tool: "id"` |
 | print | `bleed safety glue_area varnish_free registration` |
 | annotation | `annotation construction` |
-| custom | `x_NAME(class: cutting\|partial\|pressing\|none, fold: false)` |
+| custom | `x_NAME(action: cutting\|partial\|pressing\|none, fold: false)` |
 
 Free outline edges are `cut`. A hinge is `crease` unless `as KIND` says otherwise. A
 closed `cut` shape drawn in a panel removes material: a hole, or a notch when it crosses
@@ -163,11 +163,11 @@ distance bounds min_gap`, and `if C then A else B`.
 
 1. Naming a hinge by the parent. `fold right` folds the hinge of the panel named `right`.
 2. Writing hinge-frame coordinates in `draw ... in P`. There x is right and y is up,
-   from the lower-left corner of `P`. Only a `path` outline of an attached panel uses
+   from the corner of `P`. Only a `path` outline of an attached panel uses
    the hinge frame.
 3. Reusing an entity name: a parameter and a drawn line cannot both be `window`.
 4. `L + 5` where `L` is a length.
 5. Leaving out `cut` and `tie` on `perf`: they have no default.
-6. Stating a glue join without the edge join that closes the tube.
+6. For a tube, stating the glue join only. Add the edge join that says it closes.
 7. Inventing statements or kinds. Only what is on this card exists in 0.2; for a special
    rule use an `x_` kind.

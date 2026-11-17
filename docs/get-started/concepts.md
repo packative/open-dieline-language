@@ -43,7 +43,7 @@ Coordinates are read in a frame.
 | Where you write | Frame |
 |---|---|
 | Directly in a piece or design | The piece frame: x right, y up, millimetres |
-| In `draw ... in <panel>` or `text ... in <panel>` | The panel frame: the same axes, measured from the lower-left corner of that panel |
+| In `draw ... in <panel>` or `text ... in <panel>` | The panel frame: the same axes, measured from the lower-left corner of an attached panel, or from the `at` point of a free one |
 | In the `path` outline of an attached panel | The hinge frame of that panel |
 
 Inside a panel you write coordinates as you see the panel on the blank: x to the right,

@@ -130,7 +130,7 @@ name starts with `x_` is a custom kind. It is passed through to the resolved die
 with its arguments, and a processor that does not know it uses its declared class:
 
 ```odl
-draw x_wave_rule(class: cutting, fold: false, tool: "W12") edge_wave in lid = path {
+draw x_wave_rule(action: cutting, fold: false, tool: "W12") edge_wave in lid = path {
   move (0mm, 20mm)
   line to (80mm, 20mm)
 }
@@ -138,8 +138,12 @@ draw x_wave_rule(class: cutting, fold: false, tool: "W12") edge_wave in lid = pa
 
 | Argument | Values | Default | Meaning |
 |---|---|---|---|
-| `class` | `cutting`, `partial`, `pressing`, `none` | `none` | What the tool does to the board: cuts through, cuts in part, presses, or nothing (an annotation). |
-| `fold` | bool | `false` | Whether the line can be a hinge. |
+| `action` | `cutting`, `partial`, `pressing`, `none` | `none` | What the tool does to the board: cuts through, cuts in part, presses, or nothing. |
+| `fold` | bool | `false` | Whether the line can be a hinge. Not with `action: cutting` (E231). |
+| `side` | `inside`, `outside` | `outside` | The face the tool enters; fixes the fold direction as in 6.1. |
+
+A custom kind is of class `tooling` (6.3) unless its `action` is `none`, when it is of
+class `annotation`. It also takes the arguments every tooling kind accepts.
 
 Custom kinds let an importer keep the special rules of another system (wave, scallop,
 stripping and so on) without loss.

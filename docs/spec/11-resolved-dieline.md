@@ -104,23 +104,25 @@ Canonical form, so that two processors write the same text for the same dieline:
 
 1. One `piece` block per piece, in source order; panels, then hinges, then lines, then
    texts, then nicks, each in source order. `blank` is written explicitly.
-2. Every panel is a free panel with a `path` outline in the piece frame, starting at the
-   vertex with the smallest y, then smallest x, running counter-clockwise. Its frame is
-   then the piece frame.
+2. Every panel is a free panel with its role and a `path` outline in the piece frame,
+   starting at the vertex with the smallest y, then smallest x, running
+   counter-clockwise; an outline without a vertex starts at its lowest point. Its frame
+   is then the piece frame. Every named edge is written with `as`, so that selectors on
+   `outer`, `side_a` or a path label still resolve; an edge that a cut interrupted is
+   written as its first remaining segment with the name.
 3. Holes and notches are already applied to outlines; a hole is written as a closed
-   `draw cut` line in its panel.
+   `draw cut` line in its panel. A drawn line keeps the start point it was written with.
 4. Coordinates are plain numbers in millimetres, rounded to the drawing `precision`,
    without trailing zeros. Fold angles keep the `deg` suffix.
 5. Names are written as in the resolved dieline. A declaration may therefore carry a
-   qualified or indexed name: `panel top.lid = ...`, `panel flap[front] = ...`. This is
-   allowed in the solved profile only.
-6. Every hinge is written as `hinge <name>: <a> ~ <b> as <kind>`, with `along <path>`
-   when it does not cover the whole shared boundary (a `relief`, an inset flap, a part
-   of an edge) and its attributes. A hinge keeps its name; because hinges have their own
-   namespace (2.6) it may equal the name of a panel.
-7. Metadata, drawing settings, materials and process are written with every attribute,
-   extension attributes included. Parameters, `let`, `require` and `check` are not
-   written.
+   qualified or indexed name: `panel top.lid = ...`, `panel flap[front] = ...` (2.7).
+6. Every hinge is written as `hinge <name>: <a> ~ <b> as <kind>`. When it does not cover
+   the whole shared boundary (a `relief`, an inset flap, a part of an edge) it is
+   written with `along <path>` and without a `relief` attribute. A hinge keeps its
+   name; because hinges have their own namespace (2.6) it may equal the name of a panel.
+7. Metadata, drawing settings, materials and process are written with every attribute.
+   The attribute block of every statement is written, extension attributes included.
+   Parameters, `let`, `require` and `check` are not written.
 8. Foldings are written with one `fold` per hinge and step, joins after the step they
    follow, without `if`.
 

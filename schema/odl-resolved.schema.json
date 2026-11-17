@@ -324,7 +324,7 @@
                   "$ref": "#/$defs/segment"
                 },
                 "minItems": 1,
-                "description": "Closed, counter-clockwise, in the piece frame."
+                "description": "Closed, counter-clockwise, in the piece frame. A named edge carries its name on its segments."
               },
               "holes": {
                 "type": "array",
@@ -595,6 +595,9 @@
                     }
                   }
                 }
+              },
+              "attributes": {
+                "type": "object"
               }
             }
           }
@@ -769,9 +772,15 @@
                     "maxItems": 3
                   }
                 }
+              },
+              "attributes": {
+                "type": "object"
               }
             }
           }
+        },
+        "attributes": {
+          "type": "object"
         }
       }
     },

@@ -9,10 +9,11 @@ auditor, a geometry validator, an AI-agent reviewer, an exchange-format reviewer
 CAD-product reviewer. Draft 0.2 is the response. This page says what changed and what
 is still open.
 
-!!! warning "Draft 0.2 has not been reviewed again"
-    The fixes below were written against the review findings and checked with the
-    grammar. They have not yet been through a second independent review, and no
-    processor has evaluated them.
+!!! warning "How far draft 0.2 has been checked"
+    Draft 0.2 was audited once after it was written, by an independent reviewer who
+    probed the grammar and recomputed the examples by hand. The audit found two blocking
+    and nine major defects; they are fixed in this text. The fixes themselves have not
+    been audited again, and no processor has evaluated any of it.
 
 ## Fixed in 0.2
 
@@ -21,7 +22,7 @@ is still open.
 | `along`, `kind`, `piece` could not be used as attribute key or member | Reserved words are allowed after `.`, as attribute keys and as argument names |
 | `split` could not be used in a loop; `use` required `on` | `split ... into` takes indexed names; components can be placed `at` a point or on nothing |
 | `width` and `height` of an attached panel ran along its hinge | They are the panel's extent on the blank. `depth` is the extent away from the hinge |
-| Coordinates inside an attached panel needed the hinge frame | `draw ... in <panel>` uses x right, y up from the panel's lower-left corner. Only a `path` outline of an attached panel uses the hinge frame |
+| Coordinates inside an attached panel needed the hinge frame | `draw ... in <panel>` uses x right, y up, from the lower-left corner of an attached panel. Only a `path` outline of an attached panel uses the hinge frame |
 | Pairs in `extend` depended on the edge | A pair is (left, right) or (bottom, top) on every edge |
 | One namespace caused clashes | Entities, hinges and words (roles, kinds, join types, enum values) are separate |
 | Cuts were applied after the body was evaluated | A cut takes effect where its statement stands |

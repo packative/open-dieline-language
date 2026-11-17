@@ -31,8 +31,8 @@ folding erect "Erect and close" {
 }
 ```
 
-The name `default` is taken by the implicit folding (9.2). `if` inside a folding or a
-step chooses statements by a condition, as in 7.4.
+The name `default` is taken by the implicit folding (9.2). `if`, with `else` and
+`else if`, inside a folding or a step chooses statements by a condition, as in 7.4.
 
 ## 9.1 Attributes of a folding
 
@@ -125,7 +125,7 @@ join lock catch: tab through slot_line { clearance: 0.5mm }
 |---|---|---|
 | Face join | `panel.inside` or `panel.outside`, `to`, a face of another panel | The two faces lie against each other. The faces also state the layering: which panel lies on which side of the other. |
 | Edge join | an edge, `to`, an edge of another panel | The two edges lie along each other. This is how a design states that a tube or a corner closes. |
-| Slot join | a panel (the tab), `through`, a `cut` line or closed `cut` shape (the slot) | The tab passes through the slot. |
+| Slot join | a panel (the tab), `through`, a `cut` line or closed `cut` shape drawn `in` a panel (the slot) | The tab passes through the slot. |
 
 | Type | Meaning |
 |---|---|
@@ -135,6 +135,7 @@ join lock catch: tab through slot_line { clearance: 0.5mm }
 | `contact` | Touching without holding each other. |
 
 A type is a word, not a declared name (2.6). Any type may be used with any form.
+Operands that fit none of the three forms are an error (E422).
 
 - A join takes effect at the end of the step written before it, or at the start when no
   step comes before it. From then on it holds at the end of every later step.
@@ -169,12 +170,18 @@ positions of the reference model and the tolerance `τ` of the join.
 2. every point of the shorter edge is within `τ` of the line of the longer one;
 3. they overlap, along their direction, over more than half the length of the shorter.
 
-**Slot join**
+Lengths here are those of the edges as declared (5.8).
 
-1. the plane of the tab crosses the panel that holds the slot, at an angle of more
-   than 30°;
-2. the line where they cross lies within `τ` of the slot;
-3. the slot is at least as long as the tab is wide along that line, plus `clearance`.
+**Slot join.** Let S be the panel the slot is drawn in, and the slot's length the length
+of an open slot line, or the longest extent of a closed slot shape.
+
+1. the tab panel, in its position, crosses the plane of S: it has points on both sides
+   of it, and meets it at an angle of more than 30°;
+2. the segment in which the tab panel cuts the plane of S lies within `τ` of the slot,
+   over its whole length;
+3. the slot is at least as long as that segment, plus `clearance`.
+
+A tab that does not reach S fails rule 1.
 
 A join that fails is reported (E421) with the step and the measured values. A join that
 involves a panel without a position in the reference model (9.4, curved hinges) is not

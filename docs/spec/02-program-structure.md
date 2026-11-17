@@ -96,7 +96,7 @@ Geometry statements written directly in the design body belong to an implicit pi
 `blank`. A design MUST NOT mix an implicit piece with explicit `piece` blocks.
 
 Each piece has its own coordinate frame (5.1). Pieces do not share geometry; they meet
-only in a folding (9.5).
+only in a folding (9.7).
 
 ## 2.6 Names and scopes
 
@@ -108,16 +108,19 @@ There are three kinds of name.
 2. **Hinges.** Hinges have their own namespace. A hinge made by attaching a panel has
    the name of that panel, and the two do not clash: `right` is a panel wherever a panel
    or an expression is expected, and a hinge where a hinge is expected (a `fold`, the
-   operand of `.kind`, `.curved`, `.chord` on a hinge).
+   operand of a hinge property such as `.kind`, `.curved`, `.chord` or `.length`, 5.6).
 3. **Words.** Roles, line kinds, join types, fit relations and enumerated values have a
    fixed meaning in their position and are not declared. They never clash with an entity:
    a panel may be named `tuck` and have the role `tuck`.
 
-**Enumerated values.** A bare name is read as an enumerated value, not as an entity,
-exactly where a value of an enumeration is expected: as the default or override of an
-`enum` parameter, as the other operand of `==` or `!=` with a value of an `enum` type,
-as an argument or attribute whose type is an enumeration (`grain: x`, `side: outside`).
-Everywhere else a bare name is an entity.
+**Bare names.** A bare name that is declared is an entity. A bare name that is not
+declared is read as a word where a value of an enumeration is expected: as the default
+or override of an `enum` parameter, as an operand of `==` or `!=` with a value of an
+`enum` type, as an argument or attribute whose type is an enumeration (`grain: x`,
+`side: outside`), and as the value of an extension attribute or of an unknown metadata
+key. Anywhere else an undeclared name is an error (E200). So a declared name always
+wins: a program SHOULD NOT declare an entity with the name of an enumerated value it
+uses.
 
 Scopes:
 
@@ -145,5 +148,6 @@ The bare name (`vent`, `top`) is the list of all of them, in the order they were
 declared. It is an empty list when the loop made no pass. An indexed name may also be
 declared outside a loop.
 
-Qualified names in a declaration (`panel top.lid = ...`) are allowed in the solved
-profile only (11.5).
+A declaration may carry a qualified name (`panel top.lid = ...`). The solved profile
+uses this to keep the names of component instances (11.5). The prefix MUST NOT be the
+name of a declared entity (E200).

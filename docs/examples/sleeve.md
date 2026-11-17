@@ -17,7 +17,7 @@ The smallest complete design. Four walls in a row and a glue flap, a window in t
 - `param` with units and ranges
 - `extend` panels attached with `on`
 - `draw cut` for a window, `draw perf` for a tear line
-- Selectors with `@` instead of coordinates
+- Coordinates inside a panel: x right, y up from its corner
 - One `folding` with a glue `join`
 
 ## Program

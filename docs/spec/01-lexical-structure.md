@@ -73,7 +73,9 @@ rotate split step text then through to true use via
 
 A reserved word MUST NOT be declared as a name (E100). It may be used where no
 declaration happens: after a `.` (`h.kind`, `p.piece`), as an attribute key
-(`along: x`) and as the name of a named argument (`radius: 3mm`).
+(`along: x`) and as the name of a named argument (`radius: 3mm`). The eight words that
+start or continue an expression are excluded from this: `and`, `or`, `not`, `if`,
+`then`, `else`, `true`, `false`.
 
 Type names (`length`, `angle`, ...), shape functions (`rect`, `extend`, ...) and words
 (roles, line kinds, join types, fit relations) are not reserved. A program SHOULD NOT

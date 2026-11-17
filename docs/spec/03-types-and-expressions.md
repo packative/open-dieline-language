@@ -90,8 +90,12 @@ From lowest to highest precedence:
 | `+ -` | sum, difference |
 | `* /` | product, quotient |
 | `-x` | negation |
+| `a ~ b` | the hinge between panels `a` and `b` (5.8) |
 | `e @ t` | the point on edge `e` at `t` (5.8) |
 | `x.name`, `x[i]`, `f(...)` | member, index, call |
+
+`@` and `~` bind tighter than arithmetic: write `e @ (L / 2)`, since `e @ L / 2` divides
+the point. The position after `@` is never negative.
 
 **Comparing lengths.** Lengths are compared with the drawing `tolerance` `τ` (2.4):
 `a == b` when `|a - b| <= τ`; `a <= b` when `a <= b + τ`; `a < b` when `a < b - τ`.
@@ -112,7 +116,7 @@ exactly. Division by zero is an error (E210).
 | `len(list)` | number of items |
 | `distance(p, q)` | length between two points |
 | `bounds()`, `bounds(piece)` | bounding box of the current or named piece: `.width`, `.height`, `.min`, `.max` |
-| `min_gap(kind_a, kind_b)`, `min_gap(kind_a, kind_b, piece)` | smallest distance between a line of the first kind and a line of the second that do not touch each other, in the current or named piece (8.3) |
+| `min_gap(kind_a, kind_b)`, `min_gap(kind_a, kind_b, piece)` | smallest distance between a chain of the first kind and a chain of the second that do not touch each other, in the current or named piece (8.3) |
 
 Shape functions are listed in 5.4. Arguments are positional first, then named
 (`extend(15mm, round: 3mm)`). A named argument MUST NOT repeat a positional one.

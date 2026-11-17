@@ -35,8 +35,8 @@ separate regions is an error (E306).
 
 The cut is applied where the statement stands. Statements after it see the panel with
 the hole or notch; statements before it saw the panel without. An edge that a notch
-interrupts keeps its name (5.8). A panel MUST be attached to an edge before a notch
-removes the part of the edge it hangs from (E304).
+interrupts keeps its name and its extent (5.8). A cut MUST NOT remove any part of a
+hinge (E304): cut the notch beside the hinge, or shorten the hinge with `from ... to`.
 
 **Open cut paths are slits.** They do not remove material and MUST stay inside the panel
 (E311).
@@ -98,7 +98,7 @@ may also hold numbers, lengths, points or tuples of values for the body to use.
 
 A processor MAY refuse loops of more than 10 000 passes (E240). Entities declared in a
 loop body MUST carry an index (2.7) that is different in each pass (E242): the loop
-variable, or an expression of it.
+variable, or an expression of it. A `let` is local to the body and needs none.
 
 ## 7.4 Conditions
 
@@ -124,7 +124,7 @@ A component is a reusable group of panels and linework with its own parameters.
 ```
 component = "component" NAME "(" [ parameters ] ")" [ "on" NAME ] "{" { geometry-statement | export } "}"
 export    = "export" NAME { "," NAME }
-use       = "use" name ":" call [ "on" edge [ "from" a "to" b ] | "at" point [ "rotate" angle ] ]
+use       = "use" name ":" call [ "on" edge [ "from" a "to" b ] | "at" point [ "rotate" angle ] ] [ attributes ]
 ```
 
 ```odl

@@ -190,7 +190,7 @@ use hang: euro_hole(header)
 A kind whose name starts with `x_` is passed through unchanged.
 
 ```odl
-draw x_wave_rule(class: cutting, tool: "W12") wave in lid = path {
+draw x_wave_rule(action: cutting, tool: "W12") wave in lid = path {
   move (0mm, 20mm)
   line to (80mm, 20mm)
 }

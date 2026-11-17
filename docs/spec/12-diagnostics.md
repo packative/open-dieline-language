@@ -20,7 +20,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E202 | A `require` condition is false. |
 | E203 | An operation mixes dimensions or types (3.2); a condition is not a `bool`. |
 | E204 | A required value is missing: a component argument, the `caliper` of a material, `of` on a piece when the design has several materials, the width of a nick. |
-| E205 | A statement is not allowed where it stands: a `nick` when the process says `nicks: none`, a `piece` block beside geometry of the implicit piece, a qualified name outside the solved profile. |
+| E205 | A statement is not allowed where it stands: a `nick` when the process says `nicks: none`, a `piece` block beside geometry of the implicit piece. |
 | E210 | Division by zero, or a function argument outside its domain. |
 | E220 | A selector matches nothing. |
 | E221 | A selector matches more than one thing. |
@@ -40,7 +40,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E308 | A `split` path crosses a hinge or a line of the panel. |
 | E310 | The outline path of an attached panel does not run from `(b, 0)` to `(0, 0)`. |
 | E311 | A slit leaves its panel. |
-| E312 | Two panels are attached to overlapping parts of one edge. |
+| E312 | A part of an edge given with `from ... to` is out of range, or overlaps the part another panel is attached to. |
 | E330 | A nick is not on a `cut` line. |
 | E401 | A hinge is folded twice in one step. |
 | E402 | A fold angle is outside `-180deg..180deg`. |
@@ -60,8 +60,8 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | W401 | Unknown material class. |
 | W410 | A folding names a panel or hinge that does not exist for the current parameter values. |
 | W420 | A hinge folds against the direction its kind is made for. |
-| W423 | A join is not verified because one of its panels hangs behind a curved hinge. |
 | W422 | Two panels pass through each other in the final state (Level 2). |
+| W423 | A join is not verified because one of its panels hangs behind a curved hinge. |
 
 ## 12.3 Reporting
 

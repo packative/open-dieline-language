@@ -1,5 +1,5 @@
 // ODL - Open Dieline Language
-// Normative grammar for ODL 0.2 (draft). Lark syntax, LALR(1).
+// Normative grammar for ODL 0.2 (draft). Lark syntax, LALR.
 // White space and line breaks are insignificant; '#' starts a comment to end of line.
 // The grammar uses no lookahead and no terminal priorities, so it can drive
 // token-level constrained decoding. Load it with a lexer that reserves keywords
@@ -61,11 +61,12 @@ attach: "on" expr ["from" expr "to" expr] ["as" kind_spec]
 placement: "at" expr ["rotate" expr]
 
 hinge: "hinge" target ":" expr ["along" expr] ["as" kind_spec] attr_block?
-split: "split" target ":" expr "along" expr ["as" kind_spec] "into" target "," target
+split: "split" target ":" expr "along" expr ["as" kind_spec] "into" target "," target attr_block?
 draw: "draw" kind_spec target ["in" expr] "=" expr [placement] attr_block?
 text: "text" target ["in" expr] "=" expr [placement] attr_block?
 nick: "nick" expr attr_block?
-use: "use" target ":" expr [attach | placement]
+use: "use" target ":" expr [use_attach | placement] attr_block?
+use_attach: "on" expr ["from" expr "to" expr]
 
 for_stmt: "for" NAME "in" expr [".." expr] "{" geom_stmt* "}"   // integer range, or a list
 if_stmt: "if" expr "{" geom_stmt* "}" ["else" (if_stmt | "{" geom_stmt* "}")]
@@ -83,8 +84,8 @@ step: "step" STRING? "{" step_item* "}"
 fold: "fold" expr ("," expr)* "to" expr
 !join: "join" NAME NAME ":" expr ("to" | "through") expr attr_block?
 fit: "fit" NAME NAME NAME attr_block?
-folding_if: "if" expr "{" folding_item* "}" ["else" "{" folding_item* "}"]
-step_if: "if" expr "{" step_item* "}" ["else" "{" step_item* "}"]
+folding_if: "if" expr "{" folding_item* "}" ["else" (folding_if | "{" folding_item* "}")]
+step_if: "if" expr "{" step_item* "}" ["else" (step_if | "{" step_item* "}")]
 
 // ---- attributes ------------------------------------------------------------
 
@@ -121,15 +122,16 @@ if_expr: "if" expr "then" expr "else" expr
      | path
 arg: [any_name ":"] expr
 
-// A member, an attribute key or an argument name may be any word, reserved or not.
+// A member, an attribute key or an argument name may be a reserved word, except the
+// words that continue or start an expression: and, or, not, if, then, else, true, false.
 !any_name: NAME
-         | "along" | "and" | "arc" | "as" | "at" | "bulge" | "ccw" | "check" | "close"
-         | "component" | "curve" | "cw" | "design" | "draw" | "drawing" | "else" | "export"
-         | "false" | "fit" | "fold" | "folding" | "for" | "from" | "hinge" | "if" | "import"
+         | "along" | "arc" | "as" | "at" | "bulge" | "ccw" | "check" | "close"
+         | "component" | "curve" | "cw" | "design" | "draw" | "drawing" | "export"
+         | "fit" | "fold" | "folding" | "for" | "from" | "hinge" | "import"
          | "in" | "into" | "join" | "kind" | "large" | "let" | "line" | "material" | "meta"
-         | "move" | "nick" | "not" | "odl" | "of" | "on" | "or" | "panel" | "param" | "path"
+         | "move" | "nick" | "odl" | "of" | "on" | "panel" | "param" | "path"
          | "piece" | "process" | "radius" | "require" | "rotate" | "split" | "step" | "text"
-         | "then" | "through" | "to" | "true" | "use" | "via"
+         | "through" | "to" | "use" | "via"
 
 // ---- paths -----------------------------------------------------------------
 

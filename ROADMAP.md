@@ -15,7 +15,8 @@ Done in 0.2 (draft):
 - A check that parses every example and every code block of the documentation, in CI.
 
 Not done: no processor exists. Nothing has been evaluated, so the semantics are untested
-beyond the grammar. Draft 0.2 has not been reviewed again.
+beyond the grammar. Draft 0.2 was audited once; the fixes from that audit have not been
+audited again.
 
 ## Milestones
 
@@ -40,7 +41,7 @@ choice by option, folding defaults, lookup tables, dimension lines, piece count.
 
 | Item | Target | Note |
 |---|---|---|
-| Second review of 0.2 | 0.2 | The fixes have not been reviewed independently. |
+| Second audit of 0.2 | 0.2 | The first audit's fixes have not been audited again. |
 | Confirm chapter 13 against ISO 19593-1 and the CFF2 and DDES specifications | 0.3 | Then make it normative. |
 | Pieces at an angle to each other (dividers, partitions) | 0.3 | A fit relation for cross-halved pieces; piece count; pieces in loops. |
 | Thickness-aware verification | 0.3 | Optional level above the reference model. |
