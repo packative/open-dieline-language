@@ -1,7 +1,7 @@
 name: docs
+# Manual only for now: a Pages site of a private repository is public on most plans.
+# To publish on every push, add:  push: { branches: [main] }
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

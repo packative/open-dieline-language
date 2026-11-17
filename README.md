@@ -75,7 +75,8 @@ python tools/check.py        # grammar against examples and documentation
 mkdocs serve                 # documentation at http://localhost:8000
 ```
 
-The site is published with GitHub Pages by `.github/workflows/docs.yml`.
+The site is published with GitHub Pages by `.github/workflows/docs.yml`, started by hand
+(Actions, "docs", Run workflow) once Pages is enabled with source "GitHub Actions".
 
 ## License
 
