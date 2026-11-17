@@ -6,7 +6,7 @@ hide:
 
 <div class="odl-hero" markdown>
 
-<p class="odl-eyebrow">Open Dieline Language · Draft 0.2</p>
+<p class="odl-eyebrow">Open Dieline Language · Draft 0.3</p>
 
 # Dielines as Programs
 

@@ -53,6 +53,7 @@ rule points, which differ from `pt`.
 
 A string is enclosed in double quotes and stays on one line. `\"` and `\\` are the only
 escapes. Strings are used for titles, descriptions and messages; they are never computed.
+A string may carry translations (2.8).
 
 ## 1.5 Punctuation and operators
 
@@ -65,10 +66,11 @@ escapes. Strings are used for titles, descriptions and messages; they are never 
 ## 1.6 Reserved words
 
 ```
-along and arc as at bulge ccw check close component curve cw design draw drawing else
-export false fit fold folding for from hinge if import in into join kind large let line
-material meta move nick not odl of on or panel param path piece process radius require
-rotate split step text then through to true use via
+about along and arc as at bulge ccw chamfer check close component curve cw design
+dimension draw drawing else export false fillet fit fold folding follow for from group
+hinge if import in into join kind large let line material meta mirror mirrored move nick
+not odl of on or output panel param path piece process radius require reversed rotate
+split step table text then through to true use via
 ```
 
 A reserved word MUST NOT be declared as a name (E100). It may be used where no
@@ -80,15 +82,15 @@ start or continue an expression are excluded from this: `and`, `or`, `not`, `if`
 Type names (`length`, `angle`, ...), shape functions (`rect`, `extend`, ...) and words
 (roles, line kinds, join types, fit relations) are not reserved. A program SHOULD NOT
 declare an entity with the name of a built-in function. The words `free`, `relate`,
-`mate`, `align`, `symmetric`, `clearance` and `mirror` are set aside for later versions
-(8.4) and SHOULD NOT be declared either.
+`mate`, `align`, `symmetric` and `clearance` are set aside for later versions (8.4), and
+`all` and `defaults` have a meaning in a folding (9.2); none of them SHOULD be declared.
 
 ## 1.7 Version line
 
 Every file starts with the version of the language it is written in:
 
 ```odl
-odl 0.2
+odl 0.3
 ```
 
 A processor MUST reject a file without a version line, or whose major version it does

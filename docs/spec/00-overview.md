@@ -4,7 +4,7 @@ description: "What ODL is, its goals and scope, conformance levels 0 to 3, and t
 
 # 0. Overview
 
-Status: **draft 0.2**. Nothing in this document is stable yet.
+Status: **draft 0.3**. Nothing in this document is stable yet.
 
 ## 0.1 What ODL is
 
@@ -62,8 +62,8 @@ uses. A processor states the highest level it supports.
 
 | Level | Name | Constructs |
 |---|---|---|
-| 0 | Solved | `design`, `meta`, `drawing`, `material`, `process`, `piece`, `panel` with literal `path` outlines, `hinge`, `draw` and `text` with literal geometry, `nick`, `folding`. Numeric literals only. |
-| 1 | Parametric | Level 0 plus `param`, `let`, expressions, attached panels (`on`), shape functions, `split`, `for`, `if`, `component` / `use`, `require`, `check`. |
+| 0 | Solved | `design`, `meta`, `drawing`, `material`, `process`, `piece`, `panel` with literal `path` outlines, `hinge`, `draw`, `text` and `dimension` with literal geometry, `nick`, `folding`. Numeric literals only. |
+| 1 | Parametric | Level 0 plus `param`, `output`, `let`, `table`, expressions, attached panels (`on`), shape functions, fillets and `follow` in paths, `split`, `group` / `mirror`, `for`, `if`, `component` / `use`, `require`, `check`. |
 | 2 | Folding-verified | Level 1 plus verification of `join` and `fit` statements against the folded shape (chapter 9.6). |
 | 3 | Solver-aided | Reserved for a later version: free variables and geometric relations solved by the processor (chapter 8.4). |
 

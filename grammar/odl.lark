@@ -1,5 +1,5 @@
 // ODL - Open Dieline Language
-// Normative grammar for ODL 0.2 (draft). Lark syntax, LALR.
+// Normative grammar for ODL 0.3 (draft). Lark syntax, LALR.
 // White space and line breaks are insignificant; '#' starts a comment to end of line.
 // The grammar uses no lookahead and no terminal priorities, so it can drive
 // token-level constrained decoding. Load it with a lexer that reserves keywords
@@ -12,11 +12,13 @@ import_stmt: "import" STRING "as" NAME
 
 // ---- top level -------------------------------------------------------------
 
-design: "design" NAME STRING? "{" design_item* "}"
+design: "design" NAME lstring? "{" design_item* "}"
 
 ?design_item: meta
             | drawing
             | param
+            | output
+            | table
             | material
             | process
             | piece
@@ -32,10 +34,14 @@ drawing: "drawing" attr_block
 process: "process" attr_block
 material: "material" NAME "=" NAME attr_block?
 
-param: "param" NAME ":" type "=" expr ["in" expr ".." expr] STRING?
-type: any_name ["(" NAME ("," NAME)* ")"]     // "panel" and "material" are also type names
+param: "param" NAME ":" type "=" expr ["in" expr ".." expr] lstring? attr_block?
+output: "output" NAME "=" expr lstring? attr_block?
+table: "table" NAME attr_block
+type: any_name ["(" enum_item ("," enum_item)* ")"]     // "panel" and "material" are also type names
+enum_item: NAME lstring?
 
-piece: "piece" NAME STRING? ["of" NAME] "{" geom_stmt* "}"
+piece: "piece" NAME lstring? ["of" NAME] "{" (geom_stmt | piece_attr)* "}"
+piece_attr: NAME ":" expr
 
 // ---- geometry statements ---------------------------------------------------
 
@@ -47,26 +53,33 @@ piece: "piece" NAME STRING? ["of" NAME] "{" geom_stmt* "}"
           | split
           | draw
           | text
+          | dimension
           | nick
+          | group
+          | mirror
           | use
           | for_stmt
           | if_stmt
 
 let: "let" NAME "=" expr
-require: "require" expr STRING?
-check: "check" expr STRING?
+require: "require" expr lstring?
+check: "check" expr lstring?
 
 panel: "panel" target [":" NAME] "=" expr [attach | placement] attr_block?
 attach: "on" expr ["from" expr "to" expr] ["as" kind_spec]
-placement: "at" expr ["rotate" expr]
+placement: "at" expr ["rotate" expr] mirrored?
+!mirrored: "mirrored"
 
 hinge: "hinge" target ":" expr ["along" expr] ["as" kind_spec] attr_block?
 split: "split" target ":" expr "along" expr ["as" kind_spec] "into" target "," target attr_block?
 draw: "draw" kind_spec target ["in" expr] "=" expr [placement] attr_block?
 text: "text" target ["in" expr] "=" expr [placement] attr_block?
+dimension: "dimension" target "=" expr "to" expr attr_block?
+group: "group" NAME "{" geom_stmt* "}"
+mirror: "mirror" NAME ":" NAME "about" expr
 nick: "nick" expr attr_block?
 use: "use" target ":" expr [use_attach | placement] attr_block?
-use_attach: "on" expr ["from" expr "to" expr]
+use_attach: "on" expr ["from" expr "to" expr] mirrored?
 
 for_stmt: "for" NAME "in" expr [".." expr] "{" geom_stmt* "}"   // integer range, or a list
 if_stmt: "if" expr "{" geom_stmt* "}" ["else" (if_stmt | "{" geom_stmt* "}")]
@@ -77,13 +90,13 @@ kind_spec: NAME ["(" [arg ("," arg)*] ")"]
 
 // ---- folding ---------------------------------------------------------------
 
-folding: "folding" NAME STRING? "{" folding_item* "}"
+folding: "folding" NAME lstring? "{" folding_item* "}"
 ?folding_item: attr | step | join | fit | folding_if
-step: "step" STRING? "{" step_item* "}"
+step: "step" lstring? "{" step_item* "}"
 ?step_item: fold | attr | step_if
 fold: "fold" expr ("," expr)* "to" expr
 !join: "join" NAME NAME ":" expr ("to" | "through") expr attr_block?
-fit: "fit" NAME NAME NAME attr_block?
+fit: "fit" target NAME target attr_block?
 folding_if: "if" expr "{" folding_item* "}" ["else" (folding_if | "{" folding_item* "}")]
 step_if: "if" expr "{" step_item* "}" ["else" (step_if | "{" step_item* "}")]
 
@@ -112,7 +125,7 @@ if_expr: "if" expr "then" expr "else" expr
         | postfix "[" expr "]" -> index
         | postfix "(" [arg ("," arg)*] ")" -> call
 ?atom: NUMBER
-     | STRING
+     | lstring
      | "true" -> true
      | "false" -> false
      | NAME
@@ -122,16 +135,21 @@ if_expr: "if" expr "then" expr "else" expr
      | path
 arg: [any_name ":"] expr
 
+// A string, optionally with translations: "Length" [ko: "길이", ja: "長さ"]
+lstring: STRING ["[" lang ("," lang)* "]"]
+lang: NAME ":" STRING
+
 // A member, an attribute key or an argument name may be a reserved word, except the
 // words that continue or start an expression: and, or, not, if, then, else, true, false.
 !any_name: NAME
-         | "along" | "arc" | "as" | "at" | "bulge" | "ccw" | "check" | "close"
-         | "component" | "curve" | "cw" | "design" | "draw" | "drawing" | "export"
-         | "fit" | "fold" | "folding" | "for" | "from" | "hinge" | "import"
-         | "in" | "into" | "join" | "kind" | "large" | "let" | "line" | "material" | "meta"
-         | "move" | "nick" | "odl" | "of" | "on" | "panel" | "param" | "path"
-         | "piece" | "process" | "radius" | "require" | "rotate" | "split" | "step" | "text"
-         | "through" | "to" | "use" | "via"
+         | "about" | "along" | "arc" | "as" | "at" | "bulge" | "ccw" | "chamfer" | "check"
+         | "close" | "component" | "curve" | "cw" | "design" | "dimension" | "draw" | "drawing"
+         | "export" | "fillet" | "fit" | "fold" | "folding" | "follow" | "for" | "from" | "group"
+         | "hinge" | "import" | "in" | "into" | "join" | "kind" | "large" | "let" | "line"
+         | "material" | "meta" | "mirror" | "mirrored" | "move" | "nick" | "odl" | "of" | "on"
+         | "output" | "panel" | "param" | "path" | "piece" | "process" | "radius" | "require"
+         | "reversed" | "rotate" | "split" | "step" | "table" | "text" | "through" | "to"
+         | "use" | "via"
 
 // ---- paths -----------------------------------------------------------------
 
@@ -140,11 +158,14 @@ move_to: "move" expr
 ?path_seg: "line" "to" expr seg_opts -> line_to
          | "arc" "to" expr arc_shape arc_dir? large? seg_opts -> arc_to
          | "curve" "to" expr "via" expr "," expr seg_opts -> curve_to
+         | "follow" expr follow_opt* -> follow
 close: "close" seg_opts
 arc_shape: "radius" expr | "bulge" expr
 !arc_dir: "cw" | "ccw"
 !large: "large"
-seg_opts: ["as" NAME] ["kind" kind_spec]
+!follow_opt: "reversed" | "mirrored" | "rotate" expr
+seg_opts: ["as" NAME] ["kind" kind_spec] [corner]
+corner: "fillet" expr | "chamfer" expr
 
 // ---- terminals -------------------------------------------------------------
 

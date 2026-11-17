@@ -19,7 +19,7 @@ site root.
 | `<page>/index.md` | Any page as Markdown, code included, links absolute | You need one topic in full |
 | `grammar/odl.lark` | The normative grammar | You parse or constrain output |
 | `schema/odl-resolved.schema.json` | JSON Schema of the resolved dieline | You read or write evaluation results |
-| `examples/*.odl` | Six complete programs | You need a pattern to follow |
+| `examples/*.odl` | Seven complete programs | You need a pattern to follow |
 
 Every HTML page links to its Markdown copy with
 `<link rel="alternate" type="text/markdown">`, and every page states what it answers in
@@ -69,7 +69,7 @@ for others.
 
 ## What You Can Rely On
 
-- **The grammar.** A program that parses is syntactically valid ODL 0.2.
+- **The grammar.** A program that parses is syntactically valid ODL 0.3.
 - **Determinism.** A program has one meaning. There is no hidden state and no I/O.
 - **Termination.** No recursion, bounded loops. Every program evaluates in finite time.
 - **Stable names.** Entities are addressed by declared names, never by position.
@@ -80,11 +80,10 @@ for others.
   only: names, units, selectors and geometry are not checked. Say so when you return ODL.
 - **The grammar accepts more than the language allows.** It cannot enforce
   declare-before-use, types or dimensions. Follow the Spec Card, not only the grammar.
-- **Draft 0.2 is unproven.** Its rules were reviewed and revised, but not yet exercised
+- **Draft 0.3 is unproven.** Its rules were reviewed and revised, but not yet exercised
   by an implementation. Read [Known Issues](../project/known-issues.md).
-- **Some structures cannot be written.** Interlocking dividers and other pieces that
-  stand at an angle to each other, and mirrored halves of an asymmetric blank, have no
-  construct yet.
+- **The newest constructs are the least checked.** What draft 0.3 added (mirror,
+  fillets, `follow`, tables, translations) has been through the grammar only.
 
 ## Constrained Decoding
 
@@ -96,12 +95,12 @@ well-named or well-typed.
 ## A Prompt to Start From
 
 ```text
-You write packaging dielines in ODL 0.2 (Open Dieline Language).
+You write packaging dielines in ODL 0.3 (Open Dieline Language).
 Follow the Spec Card exactly. Use only statements, kinds and functions listed there.
 State parameters with units, ranges and defaults. Attach panels by edge; do not compute
 coordinates that an expression or a selector can state. Name panels front, right, back,
 left, glue_flap unless the design needs others. Add require and check statements.
-Return one complete program starting with "odl 0.2". No processor exists yet: say that
+Return one complete program starting with "odl 0.3". No processor exists yet: say that
 the program was parsed, not evaluated.
 
 <spec card>

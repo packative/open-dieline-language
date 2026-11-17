@@ -1,4 +1,4 @@
-odl 0.2
+odl 0.3
 
 # A regular slotted container (the FEFCO 0201 style): four walls in a row,
 # a glue flap, and four flaps at the top and at the bottom.
@@ -11,10 +11,10 @@ design rsc "Regular slotted container" {
     description: "One-piece shipping case with a glued manufacturer's joint"
   }
 
-  param L: length = 300mm in 80mm..1200mm "Inner length"
-  param W: length = 200mm in 60mm..800mm "Inner width"
-  param H: length = 150mm in 40mm..800mm "Inner height"
-  param glue_width: length = 35mm in 20mm..50mm "Glue flap width"
+  param L: length = 300mm in 80mm..1200mm "Inner length" [ko: "내측 길이", ja: "内寸長さ"] { role: length }
+  param W: length = 200mm in 60mm..800mm "Inner width" [ko: "내측 폭", ja: "内寸幅"] { role: width }
+  param H: length = 150mm in 40mm..800mm "Inner height" [ko: "내측 높이", ja: "内寸高さ"] { role: height }
+  param glue_width: length = 35mm in 20mm..50mm "Glue flap width" { group: "Details" }
 
   material board = corrugated {
     flute: "B"
@@ -46,6 +46,8 @@ design rsc "Regular slotted container" {
 
   check front.width == back.width "Opposite walls are equal"
   check bounds().width <= 2400mm "Blank fits the corrugator width"
+  output blank_length = bounds().width "Blank length"
+  output blank_width = bounds().height "Blank width"
 
   process {
     method: flatbed_diecut

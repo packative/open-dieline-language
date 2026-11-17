@@ -1,7 +1,9 @@
 # Proposal 0001: Cover an existing template library (target: 0.3)
 
-Status: draft. Target version: 0.3. Syntax in this proposal is a sketch, not yet in the
-grammar.
+Status: accepted into draft 0.3. The syntax below is the sketch that was proposed; where
+it differs from the specification, the specification holds. Differences: translations
+are written in square brackets after a string; `defaults` in a folding takes a colon;
+a fillet is written `fillet`, not `round`; a mirrored instance needs no axis.
 
 ## Motivation
 

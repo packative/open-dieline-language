@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.3 (draft, unreleased)
+
+Makes ODL able to carry an existing library of parametric templates (proposal 0001).
+Programs written for 0.2 stay valid after changing the version line, unless they declare
+one of the new reserved words as a name.
+
+Added:
+
+- `fillet` and `chamfer` on a path segment: the corner at its end; `0mm` is sharp.
+- `follow` in a path: append an open path, optionally `reversed`, `mirrored`, rotated.
+  Components may export a path, so a component can supply a run of outline.
+- `group` and `mirror ... about <line>`; `mirrored` on `use` and on a placement;
+  `axis(point, angle)`.
+- Strings with translations: `"Inner length" [ko: "...", ja: "..."]`, for every title,
+  label and message; labels on enumerated values.
+- Parameter attributes `role`, `group`, `show_when`, `step`; `output` values.
+- `table`: constants indexed by an enumerated value.
+- A conditional call in `use`; `<component>.defaults.<parameter>`.
+- Process defaults `perf_cut`, `perf_tie`, `perf_crease_cut`, `perf_crease_crease`.
+- Folding `defaults` by line kind with `fold all to defaults`; `panel_at`, `hinge_at`.
+- `dimension` statement; kind `grain_mark`; piece attributes `count` and `grain_axis`.
+- Fit relation `crosses` for pieces that interlock at an angle; indexed pieces in `fit`.
+- Built-in warning W321: a drawn fold line crosses a cut. Codes E243, E313.
+- Example 06, a counter tray.
+- Reserved words: `about`, `chamfer`, `dimension`, `fillet`, `follow`, `group`,
+  `mirror`, `mirrored`, `output`, `reversed`, `table`.
+
+Changed:
+
+- Version line is `odl 0.3`.
+- `perf` and `perf_crease` take their lengths from the process when they state none.
+- A design-level `let`, `require`, `check`, `output` or `table` may stand beside `piece`
+  blocks.
+
 ## 0.2 (draft, unreleased)
 
 Response to the review of draft 0.1. Programs written for 0.1 need changes.

@@ -52,7 +52,7 @@ close to a crease.
 
 ## 8.4 Reserved: solver-aided relations (Level 3)
 
-ODL 0.2 is constructive: every size is computed from parameters by expressions, in
+ODL 0.3 is constructive: every size is computed from parameters by expressions, in
 declaration order. A later version adds values the processor solves for, and relations
 it must satisfy:
 

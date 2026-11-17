@@ -1,16 +1,16 @@
 ---
-description: "The whole ODL 0.2 language on one page, sized to fit in a prompt: file skeleton, every statement, units, shapes, selectors, line kinds, folding and joins, and the mistakes to avoid."
+description: "The whole ODL 0.3 language on one page, sized to fit in a prompt: file skeleton, every statement, units, shapes, selectors, line kinds, folding and joins, and the mistakes to avoid."
 ---
 
 # Spec Card
 
-ODL 0.2 on one page. Sized to be pasted into a prompt. Normative detail is in the
+ODL 0.3 on one page. Sized to be pasted into a prompt. Normative detail is in the
 [Reference](../reference/index.md).
 
 ## Skeleton
 
 ```odl
-odl 0.2
+odl 0.3
 
 design NAME "Title" {
   param L: length = 100mm in 20mm..500mm "Label"
@@ -32,14 +32,15 @@ design NAME "Title" {
 
 ## Rules of Form
 
-- First line `odl 0.2`. Line breaks do not matter. `#` starts a comment.
+- First line `odl 0.3`. Line breaks do not matter. `#` starts a comment.
 - Units attach to the number: `3mm`, `90deg`, `50%`, `1.5s`. Also `cm`, `m`, `in`, `pt`, `rad`.
 - Declare a name before using it. Every entity name is declared once per design.
 - Do not declare a reserved word as a name:
-  `along and arc as at bulge ccw check close component curve cw design draw drawing else
-  export false fit fold folding for from hinge if import in into join kind large let line
-  material meta move nick not odl of on or panel param path piece process radius require
-  rotate split step text then through to true use via`.
+  `about along and arc as at bulge ccw chamfer check close component curve cw design
+  dimension draw drawing else export false fillet fit fold folding follow for from group
+  hinge if import in into join kind large let line material meta mirror mirrored move
+  nick not odl of on or output panel param path piece process radius require reversed
+  rotate split step table text then through to true use via`.
 - Roles, line kinds, join types and enum values are words, not names: a panel may be
   named `tuck` and have the role `tuck`.
 - Do not add a plain number to a length: `L + 5mm`, not `L + 5`. The literal `0` is fine.
@@ -48,22 +49,26 @@ design NAME "Title" {
 
 | Statement | Form |
 |---|---|
-| Parameter | `param NAME: TYPE = DEFAULT [in LO..HI] ["Label"]` |
-| Types | `length angle time number int bool string enum(a, b)` |
+| Parameter | `param NAME: TYPE = DEFAULT [in LO..HI] ["Label"] [{ role: length, group: "Size", show_when: COND }]` |
+| Output | `output NAME = EXPR "Label"` (a value shown read-only) |
+| Table | `table NAME { key_a: { x: 1mm }  key_b: { x: 2mm } }`, read as `NAME[enum_value].x` |
+| Types | `length angle time number int bool string enum(a "Label A", b)` |
 | Value | `let NAME = EXPR` |
 | Material | `material NAME = CLASS { caliper: 3mm  grain: x }` |
 | Classes | `folding_boxboard solid_board corrugated paper plastic other` |
-| Piece | `piece NAME ["Title"] [of MATERIAL] { ... }` (optional when there is one blank) |
-| Free panel | `panel NAME[: ROLE] = SHAPE [at (x, y)] [rotate ANGLE]` |
+| Piece | `piece NAME ["Title"] [of MATERIAL] { count: 1  grain_axis: y  ... }` (optional when there is one blank) |
+| Free panel | `panel NAME[: ROLE] = SHAPE [at (x, y)] [rotate ANGLE] [mirrored]` |
 | Attached panel | `panel NAME[: ROLE] = SHAPE on EDGE [from A to B] [as KIND]` |
 | Hinge between existing panels | `hinge NAME: A ~ B [as KIND]` |
 | Split a panel | `split NAME: PANEL along PATH [as KIND] into A, B` |
 | Linework | `draw KIND NAME [in PANEL] = SHAPE [at POINT] [rotate ANGLE]` |
 | Text | `text NAME [in PANEL] = "string" at POINT { height: 3mm }` |
+| Dimension | `dimension NAME = POINT to POINT { offset: -10mm, label: "L" }` |
+| Group, mirror | `group G { ... }` then `mirror H: G about axis(POINT, 90deg)`; entities are `G.name`, `H.name` |
 | Nick | `nick EDGE @ 50% { width: 0.4mm }` |
 | Loop | `for i in 0..3 { ... }` or `for w in [front, back] { ... }`; names in the body take an index: `flap[w]` |
 | Condition | `if COND { ... } else { ... }` |
-| Component | `component NAME(p: length = 5mm) on edge { ... export a, b }` then `use INST: NAME(args) on EDGE`. Without `on`: `use INST: NAME(args) [at POINT]`. Parts are `INST.a` |
+| Component | `component NAME(p: length = 5mm) on edge { ... export a, b }` then `use INST: NAME(args) on EDGE`. Without `on`: `use INST: NAME(args) [at POINT]`. Add `mirrored` to reflect the instance. Parts are `INST.a` |
 | Checks | `require COND "msg"` (inputs), `check COND "msg"` (result) |
 | Process | `process { method: flatbed_diecut  nicks: auto }` |
 
@@ -76,7 +81,7 @@ Roles: `wall base flap closure tuck dust glue lock gusset partition`.
 | `rect(w, h, round: r, origin: center)` | Origin lower-left unless `origin: center` |
 | `circle(d)`, `ellipse(w, h)`, `slot(w, h)`, `polygon(n, d)` | Centred on their origin |
 | `extend(depth, inset: i, taper: a, round: r, chamfer: c)` | Only with `on`: a flap over the edge, or over the part given by `from ... to` |
-| `path { move P  line to P  arc to P radius R cw\|ccw  arc to P bulge B  curve to P via C1, C2  close }` | Exactly one `move`, first. A segment may end with `as NAME` and `kind KIND` |
+| `path { move P  line to P  arc to P radius R cw\|ccw  arc to P bulge B  curve to P via C1, C2  follow PATH  close }` | Exactly one `move`, first. A segment may end with `as NAME`, `kind KIND`, then `fillet R` or `chamfer C` for the corner at its end (`0mm` = sharp) |
 
 A pair of values in `extend` is `(left, right)` on a horizontal hinge and
 `(bottom, top)` on a vertical one. `from A to B` is measured the same way.
@@ -111,13 +116,13 @@ Prefer selectors to numbers: `at front.center`, `at lid.outer @ 50%`.
 |---|---|
 | `cut` | `bridges: n`, `bridge_width` |
 | `crease`, `score` | `side: inside\|outside`; `crease` also `width` |
-| `perf` | `cut`, `tie` (both required), `pattern: straight\|zipper` |
-| `perf_crease` | `cut`, `crease` (both required) |
+| `perf` | `cut`, `tie` (or `perf_cut`, `perf_tie` in `process`), `pattern: straight\|zipper` |
+| `perf_crease` | `cut`, `crease` (or the process values) |
 | `half_cut` | `side: inside\|outside`, `depth: 50%` |
 | `kiss_cut` | `side` |
 | `emboss` | closed shapes only; `side`, `height` |
 | any tooling kind | `rule: 0.71mm`, `tool: "id"` |
-| print | `bleed safety glue_area varnish_free registration` |
+| print | `bleed safety glue_area varnish_free registration grain_mark` |
 | annotation | `annotation construction` |
 | custom | `x_NAME(action: cutting\|partial\|pressing\|none, fold: false)` |
 
@@ -151,13 +156,19 @@ folding NAME "Title" {
 - Joins: face `to` face (they lie together), edge `to` edge (a tube or corner closes),
   panel `through` slot (a tab passes a cut). Types: `glue tuck lock contact`. Write the
   join after the step that closes it.
-- Fit relations: `sits_on slides_into inside laminated_onto next_to`.
+- Fit relations: `sits_on slides_into inside laminated_onto next_to crosses`.
+- `defaults: { crease: 90deg, perf: 0deg }` then `fold all to defaults` folds every hinge
+  not named elsewhere by its kind.
 - `if COND { ... }` works inside a folding and inside a step.
 
 ## Functions
 
 `min max clamp abs sqrt hypot floor ceil round mod sin cos tan asin acos atan atan2 len
-distance bounds min_gap`, and `if C then A else B`.
+distance bounds min_gap panel_at hinge_at axis`, and `if C then A else B`.
+
+## Strings
+
+Any title, label or message may carry translations: `"Inner length" [ko: "내측 길이", ja: "内寸長さ"]`.
 
 ## Mistakes to Avoid
 
@@ -167,7 +178,8 @@ distance bounds min_gap`, and `if C then A else B`.
    the hinge frame.
 3. Reusing an entity name: a parameter and a drawn line cannot both be `window`.
 4. `L + 5` where `L` is a length.
-5. Leaving out `cut` and `tie` on `perf`: they have no default.
+5. Leaving out `cut` and `tie` on `perf` when the process gives no `perf_cut` and
+   `perf_tie`: the language has no default.
 6. For a tube, stating the glue join only. Add the edge join that says it closes.
-7. Inventing statements or kinds. Only what is on this card exists in 0.2; for a special
+7. Inventing statements or kinds. Only what is on this card exists in 0.3; for a special
    rule use an `x_` kind.

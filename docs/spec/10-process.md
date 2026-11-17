@@ -23,6 +23,8 @@ process {
 | `kerf` | length | 0 | Width of material removed by the cut (laser, milling). |
 | `tolerance` | length | none | Dimensional tolerance of the finished blank. |
 | `nicks` | `auto`, `manual`, `none` | `manual` | `auto`: the processor or the die maker places nicks; `manual`: only `nick` statements; `none`: no nicks, `nick` statements are an error (E205). |
+| `perf_cut`, `perf_tie` | length | none | Lengths a `perf` line takes when it states none (6.1). |
+| `perf_crease_cut`, `perf_crease_crease` | length | none | Lengths a `perf_crease` line takes when it states none. |
 | `nick_width` | length | none | Width of a nick or bridge that does not state its own (6.4). |
 | `min_cut_crease_gap` | length | none | If set, an implicit check `min_gap(cut, crease) >= value` on every piece. |
 | `bleed` | length | none | Print bleed beyond the cut outline. |

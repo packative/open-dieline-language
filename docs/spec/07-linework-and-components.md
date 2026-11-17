@@ -45,7 +45,7 @@ Other kinds are drawn as given and do not change any outline.
 
 A drawn line has `.length`, `.start`, `.end` and `.kind`, and a closed one `.area`.
 
-## 7.2 Text
+## 7.2 Text and dimensions
 
 ```
 text = "text" name [ "in" panel ] "=" string [ "at" point [ "rotate" angle ] ] [ attributes ]
@@ -64,8 +64,23 @@ is of class `annotation` (6.3) and is never tooled.
 | `anchor` | `center`, `start`, `end` | `center` | Which point of the text sits at `at`. |
 | `face` | `inside`, `outside` | the drawn side | The face the note belongs to. |
 
-ODL has no statement for dimension lines. A tool draws dimensions itself, from the
-parameters and the geometry.
+```
+dimension = "dimension" name "=" point "to" point [ attributes ]
+```
+
+```odl
+dimension d_length = front.bottom.start to front.bottom.end { offset: -12mm, label: "L" }
+```
+
+`dimension` records a dimension the designer wants on the drawing: the distance between
+two points. It is of class `annotation`. How the dimension line is drawn is left to the
+tool, and so is automatic dimensioning of a whole drawing.
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `offset` | length | by tool | Distance of the dimension line from the measured line, positive to its left. |
+| `label` | string | the measured value | Text shown with the dimension, for example the name of a parameter. |
+| `along` | `x`, `y`, `direct` | `direct` | Measure along one axis of the piece frame, or point to point. |
 
 ## 7.3 Loops
 
@@ -124,7 +139,7 @@ A component is a reusable group of panels and linework with its own parameters.
 ```
 component = "component" NAME "(" [ parameters ] ")" [ "on" NAME ] "{" { geometry-statement | export } "}"
 export    = "export" NAME { "," NAME }
-use       = "use" name ":" call [ "on" edge [ "from" a "to" b ] | "at" point [ "rotate" angle ] ] [ attributes ]
+use       = "use" name ":" call [ "on" edge [ "from" a "to" b ] [ "mirrored" ] | "at" point [ "rotate" angle ] [ "mirrored" ] ] [ attributes ]
 ```
 
 ```odl
@@ -145,7 +160,8 @@ use top: tuck_closure(W, tuck_depth: 14mm) on back.top
   hand a component what it is to work on.
 - **Edge components.** A component with `on <name>` in its header attaches to an edge.
   The name stands for that edge inside the body. It is used with `use ... on <edge>`,
-  and `from ... to` narrows it to a part of the edge (5.3).
+  and `from ... to` narrows it to a part of the edge (5.3); inside the body the name
+  then stands for that part, so `edge.length` is the length of the part.
 - **Free components.** A component without `on` in its header is placed with
   `use ... at <point>`, or with neither when it only works on what it is passed. Inside
   its body the piece frame is moved to `at` and turned by `rotate`.
@@ -160,6 +176,34 @@ use top: tuck_closure(W, tuck_depth: 14mm) on back.top
 
     ```odl
     use hang: euro_hole(header)
+    ```
+
+- **Mirrored instances.** `use ... on <edge> mirrored` reflects the instance about the
+  line perpendicular to the edge through its middle, so a component drawn for one end of
+  an edge serves the other end. `use ... at <point> mirrored` reflects it about its own
+  y axis before `rotate`. The rules for pairs and faces are those of 5.11.
+- **Choosing a component.** The call may be a conditional expression:
+
+    ```odl
+    use top: (if closure == tuck then tuck_closure(W) else flap_pair(W / 2)) on back.top
+    ```
+
+    All alternatives MUST be placed the same way (E243). An exported name that only some
+    alternatives have exists only when one of those is chosen (2.6).
+- **Outline fragments.** A component may export a path it holds in a `let`. A design
+  closes one of its outlines with it by `follow` (5.5). Such a component need not
+  declare any panel:
+
+    ```odl
+    component glue_run(width: length, lean: angle = 15deg) {
+      let run = path {
+        move (0mm, 0mm)
+        line to (-width, -width * tan(lean)) as upper
+        line to (-width, -60mm + width * tan(lean)) as edge
+        line to (0mm, -60mm) as lower
+      }
+      export run
+    }
     ```
 
 - The body sees only its parameters and its own declarations. It cannot read

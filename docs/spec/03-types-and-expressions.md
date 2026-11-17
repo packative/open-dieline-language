@@ -49,13 +49,13 @@ also be of type `point`, `panel`, `edge` or `material`.
 ## 3.3 Parameters
 
 ```
-param = "param" NAME ":" type "=" expr [ "in" expr ".." expr ] [ STRING ]
+param = "param" NAME ":" type "=" expr [ "in" expr ".." expr ] [ string ] [ attributes ]
 ```
 
 ```odl
-param L: length = 300mm in 80mm..1200mm "Inner length"
+param L: length = 300mm in 80mm..1200mm "Inner length" { role: length, group: "Main" }
 param window: bool = true "Die-cut window in the front panel"
-param opening: enum(tuck, tear) = tuck
+param opening: enum(tuck "Tuck end", tear "Tear open") = tuck
 ```
 
 - A parameter is an input of the design. A caller may override it; otherwise it takes its
@@ -63,8 +63,29 @@ param opening: enum(tuck, tear) = tuck
 - The range is inclusive at both ends. A value outside the range is an error (E201).
 - The default and the range may use literals and parameters declared earlier, nothing
   else. All parameters are bound before the rest of the body is evaluated (11.1).
-- The string is a label for user interfaces.
+- The string is a label for user interfaces. Each value of an `enum` may have a label of
+  its own, after its name.
 - Parameters are declared in the design body only, not inside pieces, loops or branches.
+
+Attributes of a parameter. They are hints for tools and never change evaluation: a
+parameter that is not shown still has its value.
+
+| Key | Type | Meaning |
+|---|---|---|
+| `role` | `length`, `width`, `height`, `caliper` | Marks a main dimension of the package. At most one parameter per role. A tool offers these first and can link them across designs. |
+| `group` | string | The heading under which a tool lists the parameter. |
+| `show_when` | bool expression | A tool shows the parameter only while this holds. It may use parameters declared earlier. |
+| `step` | same type as the parameter | The increment a tool offers when the user changes the value. |
+
+### Outputs
+
+```odl
+output blank_width = bounds().width "Blank width"
+```
+
+`output` declares a value a tool shows read-only: a blank size, a computed count, an
+allowance. It is evaluated after the geometry is complete, like a `check` (8.3), and may
+name only what is declared before it. Outputs are part of the resolved dieline (11.2).
 
 ## 3.4 Derived values
 
@@ -115,6 +136,8 @@ exactly. Division by zero is an error (E210).
 | `asin(x)`, `acos(x)`, `atan(x)`, `atan2(y, x)` | angle from numbers or lengths |
 | `len(list)` | number of items |
 | `distance(p, q)` | length between two points |
+| `panel_at(point)`, `hinge_at(point)` | the panel that contains the point of the piece frame, the hinge within the drawing `tolerance` of it (E220 when there is none, E221 when several) |
+| `axis(point, angle)` | the line through the point at the angle, for `mirror` (5.11) |
 | `bounds()`, `bounds(piece)` | bounding box of the current or named piece: `.width`, `.height`, `.min`, `.max` |
 | `min_gap(kind_a, kind_b)`, `min_gap(kind_a, kind_b, piece)` | smallest distance between a chain of the first kind and a chain of the second that do not touch each other, in the current or named piece (8.3) |
 
@@ -126,3 +149,25 @@ Shape functions are listed in 5.4. Arguments are positional first, then named
 Expressions have no side effects. The value of a design is fully determined by its
 source text, its imports and the parameter values supplied. A processor MUST compute
 with at least IEEE 754 double precision.
+
+## 3.8 Tables
+
+```odl
+table allowance {
+  e_flute: { length: 2mm, width: 2mm, height: 4mm }
+  b_flute: { length: 3mm, width: 3mm, height: 6mm }
+}
+```
+
+A table is a constant indexed by a name. `allowance[grade].length` takes the row whose
+key equals the value of the `enum` parameter `grade`, then the entry `length`; a key
+written directly works too: `allowance[b_flute].height`. A row is a block of named
+values, each a literal or an expression over parameters declared earlier. A missing row
+or entry is an error (E220). Tables hold what would otherwise be chains of conditions:
+allowances by board grade, sizes by standard.
+
+## 3.9 Component defaults
+
+`<component>.defaults.<parameter>` is the default value of a parameter of a component
+(7.5), when it has a default that uses no other parameter (E220 otherwise). A design
+uses it to lay out its own panels around an instance without repeating a number.

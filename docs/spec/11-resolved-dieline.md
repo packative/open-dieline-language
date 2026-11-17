@@ -18,7 +18,7 @@ A processor evaluates a design for a set of parameter values in this order:
    depends on where it is computed: a `let` that reads `p.area` before a window is cut
    gets the area without the window.
 4. **Verify the built-in rules** (5.9) on the finished geometry.
-5. **Evaluate checks** (8.3) on the finished geometry.
+5. **Evaluate checks and outputs** (8.3, 3.3) on the finished geometry.
 6. **Evaluate foldings** (chapter 9); at Level 2, verify them.
 
 Steps 1 to 4 stop at the first error. Steps 5 and 6 report every failure.
@@ -39,7 +39,7 @@ no components, only named geometry.
 
 | Part | Content |
 |---|---|
-| Design | name, title, ODL version, metadata, drawing settings, parameter values used |
+| Design | name, title, ODL version, metadata, drawing settings, parameters (value used, label, range, attributes), outputs |
 | Materials | every attribute, defaults filled in |
 | Pieces | name, material, bounding box |
 | Panels | name, role, piece, outline as segments with kinds, holes |
@@ -48,6 +48,7 @@ no components, only named geometry.
 | Nicks | position, width, the line they sit on |
 | Foldings | base panels, steps with the hinges that move in each and the angle each reaches, joins, fits |
 | Texts | name, string, position, height, owner |
+| Dimensions | name, the two points, offset, label |
 | Process | every attribute |
 | Diagnostics | errors and warnings, each with code, message and source position |
 
@@ -120,11 +121,13 @@ Canonical form, so that two processors write the same text for the same dieline:
    the whole shared boundary (a `relief`, an inset flap, a part of an edge) it is
    written with `along <path>` and without a `relief` attribute. A hinge keeps its
    name; because hinges have their own namespace (2.6) it may equal the name of a panel.
-7. Metadata, drawing settings, materials and process are written with every attribute.
+7. Groups, mirrors and `follow` are written out: every entity appears under its
+   qualified name, every outline with its own segments. Strings keep their translations.
+8. Metadata, drawing settings, materials and process are written with every attribute.
    The attribute block of every statement is written, extension attributes included.
-   Parameters, `let`, `require` and `check` are not written.
-8. Foldings are written with one `fold` per hinge and step, joins after the step they
-   follow, without `if`.
+   Parameters, outputs, tables, `let`, `require` and `check` are not written.
+9. Foldings are written with one `fold` per hinge and step, joins after the step they
+   follow, without `if`, `all` or `defaults`.
 
 The solved profile is also the target of importers: a drawing with typed lines but no
 parameters becomes a Level 0 program, which can later be raised to Level 1 by hand or by

@@ -29,6 +29,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E240 | A design exceeds a limit of the processor (11.1). |
 | E241 | A component uses itself, directly or through others. |
 | E242 | Two passes of a loop declare the same name. |
+| E243 | The alternatives of a conditional `use` are not placed the same way. |
 | E250 | A `check` condition is false. |
 | E301 | A panel outline is not closed or crosses itself. |
 | E302 | Two panels of a piece overlap in the flat. |
@@ -41,6 +42,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E310 | The outline path of an attached panel does not run from `(b, 0)` to `(0, 0)`. |
 | E311 | A slit leaves its panel. |
 | E312 | A part of an edge given with `from ... to` is out of range, or overlaps the part another panel is attached to. |
+| E313 | A mirrored panel has no edge to attach to: the reflection of its edge part does not lie on an edge of the same panel. |
 | E330 | A nick is not on a `cut` line. |
 | E401 | A hinge is folded twice in one step. |
 | E402 | A fold angle is outside `-180deg..180deg`. |
@@ -57,6 +59,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 |---|---|
 | W310 | Linework drawn in a panel leaves the piece. |
 | W320 | A free outline segment has a kind other than `cut`. |
+| W321 | A drawn line of a folding kind crosses a `cut` line. |
 | W401 | Unknown material class. |
 | W410 | A folding names a panel or hinge that does not exist for the current parameter values. |
 | W420 | A hinge folds against the direction its kind is made for. |

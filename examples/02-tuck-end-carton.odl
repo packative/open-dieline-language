@@ -1,4 +1,4 @@
-odl 0.2
+odl 0.3
 
 # A straight tuck end folding carton with a reusable closure component,
 # a window, vent holes and an optional tear-open perforation.
@@ -55,7 +55,7 @@ design tuck_end "Straight tuck end carton" {
   if opening == tear {
     # a perforated line round the front and both sides: the consumer tears the top away
     for w in [front, right, left] {
-      draw perf(cut: 3mm, tie: 1mm) tear[w] in w = path {
+      draw perf tear[w] in w = path {
         move (0mm, tear_height)
         line to (w.width, tear_height)
       }
@@ -67,7 +67,8 @@ design tuck_end "Straight tuck end carton" {
     }
   }
 
-  nick front.bottom @ 50% { width: 0.4mm }
+  process { perf_cut: 3mm  perf_tie: 1mm  nick_width: 0.4mm }
+  nick front.bottom @ 50%
 
   check dust_depth < L / 2 "Opposite dust flaps do not meet"
   check min_gap(cut, crease) >= 1.5mm "No cut closer than 1.5 mm to a crease it does not meet"

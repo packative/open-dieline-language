@@ -1,4 +1,4 @@
-odl 0.2
+odl 0.3
 
 # The solved profile: explicit coordinates only. This is what `resolve` writes
 # for any ODL program and what an importer writes for a drawing that has no

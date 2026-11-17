@@ -5,11 +5,11 @@ the fold lines between them, the cuts, creases, perforations and half cuts in th
 the material, and how the flat blank folds into its shape. A processor computes the exact
 die drawing and the folded model from it.
 
-Status: **draft 0.2**. The language is being specified; there is no reference
+Status: **draft 0.3**. The language is being specified; there is no reference
 implementation yet. See [`ROADMAP.md`](ROADMAP.md).
 
 ```odl
-odl 0.2
+odl 0.3
 
 design sleeve "Open-ended sleeve" {
   param L: length = 90mm in 30mm..300mm "Inner length"
@@ -46,8 +46,8 @@ design sleeve "Open-ended sleeve" {
 
 | Area | In ODL |
 |---|---|
-| Parameters | Typed, with units, ranges and defaults; derived values as expressions |
-| Structure | Named panels attached edge to edge, straight or curved hinges; loops over panels; reusable components with exported parts |
+| Parameters | Typed, with units, ranges, defaults and labels in several languages; roles and groups; tables; outputs |
+| Structure | Named panels attached edge to edge or to part of an edge; fillets; groups and mirror; loops; reusable components that supply panels or runs of outline |
 | Line kinds | `cut`, `crease`, `score`, `perf`, `perf_crease`, `half_cut`, `kiss_cut`, `emboss`, each with its arguments; bridges and nicks; print and annotation kinds; custom kinds |
 | Material | Class, caliper, grain or flute direction, bend radius; usable in expressions |
 | Folding | Named foldings with steps, signed fold angles, curved creases; joins between faces, between edges, and of a tab through a slot; multi-piece fits with defined placement |

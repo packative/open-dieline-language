@@ -65,6 +65,7 @@ nav:
       - Tuck-End Carton: examples/tuck-end-carton.md
       - Tray and Lid: examples/tray-and-lid.md
       - Pillow Pack: examples/pillow-pack.md
+      - Counter Tray: examples/counter-tray.md
       - Solved Profile: examples/solved-profile.md
   - Reference:
       - reference/index.md

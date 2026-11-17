@@ -1,0 +1,71 @@
+odl 0.3
+
+# A counter display tray. One side is written once and mirrored; the locking tab is a
+# component with filleted corners on part of an edge; allowances come from a table.
+
+component lock_tab(depth: length, corner: length = 3mm) on edge {
+  # hinge frame: x runs along the attached part, y away from the wall
+  panel tab: lock = path {
+    move (edge.length, 0mm)
+    line to (edge.length, depth) fillet corner
+    line to (0mm, depth) fillet corner
+    line to (0mm, 0mm)
+  } on edge
+  export tab
+}
+
+design counter_tray "Counter display tray" [ko: "카운터 진열 트레이", ja: "カウンタートレー"] {
+  meta { description: "One-piece tray with glued corners and optional locking tabs"  dimensions: inner }
+
+  param L: length = 240mm in 120mm..600mm "Inner length" [ko: "내측 길이", ja: "内寸長さ"] { role: length, group: "Size" }
+  param W: length = 160mm in 80mm..400mm "Inner width" [ko: "내측 폭", ja: "内寸幅"] { role: width, group: "Size" }
+  param H: length = 60mm in 30mm..150mm "Wall height" [ko: "벽 높이", ja: "壁の高さ"] { role: height, group: "Size" }
+  param grade: enum(e_flute "E flute", b_flute "B flute") = e_flute "Board grade" { group: "Board" }
+  param tabs: bool = true "Locking tabs on the side walls" { group: "Options" }
+  param tab_width: length = 30mm in 15mm..60mm "Tab width" { group: "Options", show_when: tabs }
+
+  table board_data {
+    e_flute: { caliper: 1.5mm, allowance: 1.5mm }
+    b_flute: { caliper: 3mm, allowance: 3mm }
+  }
+
+  material board = corrugated { caliper: board_data[grade].caliper  grain: x }
+  let a = board_data[grade].allowance
+
+  panel base: base = rect(L + a, W + a)
+  panel front: wall = extend(H) on base.bottom as score
+  panel back: wall = extend(H) on base.top as score
+
+  # the right side, with its two glue ears and its tab
+  group right_side {
+    panel side: wall = extend(H) on base.right as score
+    # a pair of tapers on a horizontal edge is (left, right); the relief goes next to the base
+    panel ear_front: glue = extend(H - 5mm, taper: (10deg, 0deg)) on side.bottom as score
+    panel ear_back: glue = extend(H - 5mm, taper: (10deg, 0deg)) on side.top as score
+    if tabs {
+      use lock: lock_tab(8mm) on side.right from (W + a - tab_width) / 2 to (W + a + tab_width) / 2
+    }
+  }
+  # the left side is its reflection; `side` then hangs from base.left
+  mirror left_side: right_side about axis(base.center, 90deg)
+
+  dimension d_length = base.bottom.start to base.bottom.end { offset: -(H + 15mm), label: "L" }
+  output blank_length = bounds().width "Blank length" [ko: "전개 길이"]
+  output blank_width = bounds().height "Blank width" [ko: "전개 폭"]
+  check bounds().width <= 1200mm "Blank fits the sheet"
+
+  process { method: flatbed_diecut  nicks: auto }
+
+  folding erect "Erect" [ko: "조립", ja: "組み立て"] {
+    base: base
+    defaults: { score: 90deg, crease: -90deg }
+
+    step "Walls and ears" {
+      fold all to defaults
+    }
+    join glue corner_rf: right_side.ear_front.outside to front.inside
+    join glue corner_rb: right_side.ear_back.outside to back.inside
+    join glue corner_lf: left_side.ear_front.outside to front.inside
+    join glue corner_lb: left_side.ear_back.outside to back.inside
+  }
+}

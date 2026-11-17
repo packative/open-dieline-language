@@ -85,15 +85,24 @@ outside) and fixes the direction of positive fold angles (9.3).
 ## 2.5 Pieces
 
 ```
-piece = "piece" NAME [ STRING ] [ "of" NAME ] "{" { geometry-statement } "}"
+piece = "piece" NAME [ string ] [ "of" NAME ] "{" { geometry-statement | NAME ":" value } "}"
 ```
 
 A piece is one blank. `of` names its material; without it the piece uses the only
 material of the design, or none if the design declares none. With two or more materials
-`of` is required.
+`of` is required (E204).
 
 Geometry statements written directly in the design body belong to an implicit piece named
-`blank`. A design MUST NOT mix an implicit piece with explicit `piece` blocks.
+`blank`. A design MUST NOT mix an implicit piece with explicit `piece` blocks (E205);
+`let`, `require`, `check`, `output` and `table` at design level belong to no piece and
+may stand beside `piece` blocks.
+
+Attributes of a piece, written in its body:
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `count` | int | 1 | The design holds this many identical blanks of the piece. In a folding they are `name[0]`, `name[1]`, ... (9.7). |
+| `grain_axis` | `x`, `y`, `any` | `any` | The axis of the piece that must lie along the grain of the board. A layout tool needs this to know which turns of the blank are allowed. |
 
 Each piece has its own coordinate frame (5.1). Pieces do not share geometry; they meet
 only in a folding (9.7).
@@ -103,8 +112,8 @@ only in a folding (9.7).
 There are three kinds of name.
 
 1. **Entities.** A design has one namespace for parameters, `let` values, materials,
-   pieces, panels, drawn lines, texts, component instances and foldings. Every name is
-   declared once (E200).
+   pieces, panels, drawn lines, texts, dimensions, tables, outputs, groups, component
+   instances and foldings. Every name is declared once (E200).
 2. **Hinges.** Hinges have their own namespace. A hinge made by attaching a panel has
    the name of that panel, and the two do not clash: `right` is a panel wherever a panel
    or an expression is expected, and a hinge where a hinge is expected (a `fold`, the
@@ -151,3 +160,21 @@ declared outside a loop.
 A declaration may carry a qualified name (`panel top.lid = ...`). The solved profile
 uses this to keep the names of component instances (11.5). The prefix MUST NOT be the
 name of a declared entity (E200).
+
+## 2.8 Text in several languages
+
+Wherever a string is a title, a label, a description or a message, it may carry
+translations:
+
+```odl
+param L: length = 300mm in 80mm..1200mm "Inner length" [ko: "내측 길이", ja: "内寸長さ"]
+```
+
+The string itself is the base text. The bracket maps language tags to texts. A tag is a
+name: a language code such as `ko`, `ja`, `de`, or a code with a region or script joined
+by an underscore (`pt_BR`, `zh_Hant`). A tool shows the text of the user's language and
+falls back to the base text. Translations never change evaluation.
+
+This applies to the titles of designs, pieces and foldings, the labels of parameters,
+outputs, enumerated values and steps, the messages of `require` and `check`, the string
+of a `text`, the `label` of a `dimension`, and string values in `meta`.

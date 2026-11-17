@@ -30,7 +30,7 @@ description: "Frames, panels, attaching a panel to an edge or to part of one, sh
 ```
 panel = "panel" name [ ":" role ] "=" shape [ attach | placement ] [ attributes ]
 attach    = "on" edge [ "from" a "to" b ] [ "as" kind ]
-placement = "at" point [ "rotate" angle ]
+placement = "at" point [ "rotate" angle ] [ "mirrored" ]
 ```
 
 A panel is a rigid region of the blank. Its outline is a simple closed curve. The
@@ -59,7 +59,8 @@ Other role names are allowed.
 ## 5.3 Placing a panel
 
 **Free panel.** Without `on`, the panel is placed at `at` (default `(0, 0)`) and turned
-by `rotate` (default `0deg`).
+by `rotate` (default `0deg`). With `mirrored`, its shape is first reflected about its
+own y axis (x becomes −x).
 
 ```odl
 panel front: wall = rect(L, H)
@@ -160,7 +161,8 @@ path     = "path" "{" "move" point { segment } [ "close" options ] "}"
 segment  = "line" "to" point options
          | "arc" "to" point ( "radius" length | "bulge" number ) [ "cw" | "ccw" ] [ "large" ] options
          | "curve" "to" point "via" point "," point options
-options  = [ "as" NAME ] [ "kind" kind ]
+         | "follow" path { "reversed" | "mirrored" | "rotate" angle }
+options  = [ "as" NAME ] [ "kind" kind ] [ "fillet" length | "chamfer" length ]
 ```
 
 - `move` sets the start. A path has exactly one `move`, first.
@@ -176,6 +178,19 @@ options  = [ "as" NAME ] [ "kind" kind ]
 - `curve to` draws a cubic Bézier segment with two control points.
 - `close` draws a straight segment back to the start and makes the path closed; when the
   path is already at its start, `close` adds no segment. A path without `close` is open.
+- `fillet r` rounds, and `chamfer c` cuts, the corner at the **end** of the segment,
+  where it meets the next one (after `close`: the corner at the start point). The
+  fillet is the arc of radius `r` tangent to both segments; the chamfer cuts each by
+  `c`. `0mm` leaves the corner sharp, so one expression can switch a corner between
+  round and sharp. Defined where a line meets a line or an arc; `r` or `c` MUST fit on
+  both segments (E303). The arc or bevel belongs to neither segment and has no name; it
+  takes the kind of the segment it follows.
+- `follow` appends another open path: it is moved so that its start lies at the current
+  point, after being turned by `rotate`, reflected about its own x axis by `mirrored`,
+  and run backwards by `reversed`, in that order. Named segments of the followed path
+  become edges of the panel; when the path comes from a component instance, as
+  `<instance>.<label>`. Its segments keep their kinds. This is how a design closes an
+  outline with a run of boundary that a component supplies (7.5).
 - `as` names the segment; the name is then an edge of the panel (5.8).
 - `kind` sets the line kind of that segment (chapter 6). Without it, a segment of a panel
   outline is `cut`, or takes the kind of the hinge that lies on it.
@@ -312,10 +327,45 @@ A processor MUST verify, for every piece:
 2. panels do not overlap in the flat (E302);
 3. every hinge lies on the boundary of both its panels (E304);
 4. the fold graph is connected (E305);
-5. linework drawn `in` a panel stays inside the piece (W310 when it does not).
+5. linework drawn `in` a panel stays inside the piece (W310 when it does not);
+6. a drawn line of a kind that can fold does not cross a `cut` line; ending on one is
+   not crossing (W321).
 
 ## 5.10 Tolerance
 
 Two points closer than the drawing `tolerance` are the same point. A processor uses it
 when it matches shared boundaries, closes paths and compares lengths (3.5). Resolved
 coordinates are rounded to the drawing `precision`.
+
+## 5.11 Groups and mirror
+
+```
+group  = "group" NAME "{" { geometry-statement } "}"
+mirror = "mirror" NAME ":" NAME "about" line
+```
+
+```odl
+group right_side {
+  panel ear: glue = extend(20mm, taper: (0deg, 10deg)) on body.right from 0mm to 30mm
+  draw cut slot_line in ear = path { move (5mm, 10mm) line to (5mm, 22mm) }
+}
+mirror left_side: right_side about axis(body.center, 90deg)
+```
+
+A `group` names a set of statements. Its entities are visible outside as
+`<group>.<name>`, here `right_side.ear`.
+
+`mirror` declares the reflection of a group about a line, as a new group: here
+`left_side.ear` and `left_side.slot_line`. The line is an edge, or `axis(point, angle)`.
+
+- Every panel, drawn line, text and dimension of the group is reflected. Texts keep
+  their reading direction.
+- A panel of the group attached to a panel **outside** the group is attached to the
+  reflection of its edge part, which MUST lie on an edge of that same outside panel
+  (E313). So a body that is symmetric about the line gets the mirrored flap on its
+  opposite edge.
+- Pairs of values are stored for the reflected geometry: what was the right side is now
+  the left. `inside` and `outside` do not swap: the mirror image is on the same face of
+  the board.
+- A hinge in the reflected group is named like its panel, as always (5.6).
+- A group may contain groups and may be mirrored more than once, under different names.

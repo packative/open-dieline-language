@@ -1,5 +1,5 @@
 ---
-description: "What draft 0.2 fixed from the review of draft 0.1, and the limits that remain: no processor, verification without board thickness, structures that cannot be written, informative exchange mappings."
+description: "What drafts 0.2 and 0.3 changed after review, how far each has been checked, and the limits that remain: no processor, verification without board thickness, informative exchange mappings."
 ---
 
 # Known Issues
@@ -42,22 +42,41 @@ is still open.
 | No exchange mappings | Chapter 13, informative |
 | Errors in the examples | Tear line round three walls, lid with glued corners, corrected checks |
 
+## Added in 0.3
+
+Draft 0.3 makes ODL able to carry an existing library of parametric templates. A survey
+of 523 templates showed what such a library uses that 0.2 could not say.
+
+| Need | Templates in the survey | Construct |
+|---|---|---|
+| Mirrored parts | 130 | `group`, `mirror`, `mirrored` |
+| Rounded corners where two lines meet | 145 | `fillet`, `chamfer` in a path |
+| Shared runs of outline | 123 | `follow` in a path; components that export a path |
+| Labels in several languages | 523 | `"text" [ko: "...", ja: "..."]` |
+| Main dimensions, grouped and hidden options | 466 | `role`, `group`, `show_when`, `output` |
+| A part chosen by an option | 56 | a conditional call in `use`; `component.defaults` |
+| Perforation lengths set once | 46 | `perf_cut`, `perf_tie` in `process` |
+| A fold angle per line kind | 157 | `defaults`, `fold all to defaults`, `panel_at`, `hinge_at` |
+| Values by board grade | 25 | `table` |
+| Dimension lines, grain marks | 51 | `dimension`, `grain_mark`, `grain_axis` |
+| Identical pieces, interlocking dividers | 4 | `count`, fit relation `crosses` |
+
+!!! warning "Draft 0.3 has not been audited"
+    The additions were checked with the grammar only. They have not been through an
+    independent audit, and no processor has evaluated them.
+
 ## Still Open
 
 | Limit | Effect |
 |---|---|
 | No reference processor | Programs can be parsed, not evaluated. Every rule on this site is unexercised |
+| Existing libraries need rewriting | A template that draws loose lines converts automatically only to the solved profile, which has no parameters. A parametric version is written panel-first, by hand or by a tool that does not exist yet |
 | Verification has no board thickness | An error smaller than the tolerance, about one caliper, passes. Which glued panel is inside is recorded, not measured |
 | Curved creases have no folded shape | Joins behind a curved crease are not verified |
-| Pieces at an angle to each other | Interlocking dividers and cross-halved partitions cannot be assembled: every fit keeps the moving piece parallel to the target |
-| No piece count, no pieces in loops | A set of identical dividers is written out one by one |
-| No mirror operation | Mirrored halves of an asymmetric blank are written twice |
 | Chapter 13 is informative | The mappings to PDF processing steps and CFF2 were compiled from public descriptions and are not confirmed against the standards |
 | No foil, braille or drilling kinds | Carried as custom kinds |
-| No dimension lines | Tools draw dimensions themselves |
 | No sheet layout, no 3D rendering | Out of scope by decision |
 | No canonical formatting of source programs | Only the solved profile has a canonical form |
-| Labels and titles in one language | One string each |
 
 ## Figures
 

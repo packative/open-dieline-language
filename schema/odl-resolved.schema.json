@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:odl:schema:0.2:resolved",
+  "$id": "urn:odl:schema:0.3:resolved",
   "title": "ODL resolved dieline",
   "description": "The result of evaluating an ODL design (specification chapter 11). Lengths in mm, angles in degrees, times in seconds.",
   "type": "object",
@@ -29,7 +29,7 @@
           "$ref": "#/$defs/name"
         },
         "title": {
-          "type": "string"
+          "$ref": "#/$defs/text"
         },
         "meta": {
           "type": "object"
@@ -65,13 +65,92 @@
         },
         "parameters": {
           "type": "object",
-          "description": "Parameter values used for this evaluation.",
+          "description": "Every parameter with the value used for this evaluation.",
           "additionalProperties": {
-            "type": [
-              "number",
-              "boolean",
-              "string"
-            ]
+            "type": "object",
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "boolean",
+                  "string"
+                ]
+              },
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "$ref": "#/$defs/text"
+              },
+              "range": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "values": {
+                "type": "array",
+                "description": "For an enum: its values with their labels.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "$ref": "#/$defs/text"
+                    }
+                  }
+                }
+              },
+              "role": {
+                "enum": [
+                  "length",
+                  "width",
+                  "height",
+                  "caliper"
+                ]
+              },
+              "group": {
+                "$ref": "#/$defs/text"
+              },
+              "shown": {
+                "type": "boolean",
+                "description": "Value of show_when for this evaluation."
+              },
+              "step": {
+                "type": "number"
+              },
+              "attributes": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "boolean",
+                  "string"
+                ]
+              },
+              "label": {
+                "$ref": "#/$defs/text"
+              }
+            }
           }
         }
       }
@@ -288,7 +367,7 @@
           "$ref": "#/$defs/name"
         },
         "title": {
-          "type": "string"
+          "$ref": "#/$defs/text"
         },
         "material": {
           "$ref": "#/$defs/name"
@@ -485,7 +564,7 @@
                 "$ref": "#/$defs/name"
               },
               "string": {
-                "type": "string"
+                "$ref": "#/$defs/text"
               },
               "panel": {
                 "$ref": "#/$defs/name"
@@ -518,6 +597,56 @@
               }
             }
           }
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "grain_axis": {
+          "enum": [
+            "x",
+            "y",
+            "any"
+          ]
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "from",
+              "to"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/name"
+              },
+              "from": {
+                "$ref": "#/$defs/point"
+              },
+              "to": {
+                "$ref": "#/$defs/point"
+              },
+              "offset": {
+                "type": "number"
+              },
+              "label": {
+                "$ref": "#/$defs/text"
+              },
+              "along": {
+                "enum": [
+                  "x",
+                  "y",
+                  "direct"
+                ]
+              },
+              "attributes": {
+                "type": "object"
+              }
+            }
+          }
         }
       }
     },
@@ -534,7 +663,7 @@
           "$ref": "#/$defs/name"
         },
         "title": {
-          "type": "string"
+          "$ref": "#/$defs/text"
         },
         "bases": {
           "type": "array",
@@ -557,7 +686,7 @@
             "additionalProperties": false,
             "properties": {
               "label": {
-                "type": "string"
+                "$ref": "#/$defs/text"
               },
               "duration": {
                 "type": "number",
@@ -698,7 +827,8 @@
                   "slides_into",
                   "inside",
                   "laminated_onto",
-                  "next_to"
+                  "next_to",
+                  "crosses"
                 ]
               },
               "target": {
@@ -775,6 +905,17 @@
               },
               "attributes": {
                 "type": "object"
+              },
+              "angle": {
+                "type": "number"
+              },
+              "at": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/name"
+                },
+                "minItems": 2,
+                "maxItems": 2
               }
             }
           }
@@ -804,7 +945,7 @@
           ]
         },
         "message": {
-          "type": "string"
+          "$ref": "#/$defs/text"
         },
         "file": {
           "type": "string"
@@ -827,6 +968,32 @@
           "type": "object"
         }
       }
+    },
+    "text": {
+      "description": "A string, or a string with translations.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "translations": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

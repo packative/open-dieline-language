@@ -27,11 +27,11 @@ Arguments of each kind:
 |---|---|---|---|---|
 | `crease`, `score` | `side` | `inside`, `outside` | `outside` | The face the rule enters. |
 | `crease` | `width` | length | by process | Width of the creasing rule. |
-| `perf` | `cut`, `tie` | length | required | Length of each cut and of each tie between cuts. |
+| `perf` | `cut`, `tie` | length | process value | Length of each cut and of each tie between cuts. Required when the process gives none (E204). |
 | `perf` | `pattern` | `straight`, `zipper` | `straight` | `zipper`: each cut is angled to the line, the pattern of tear strips. |
 | `perf` | `angle` | angle | `45deg` | For `zipper`: angle of each cut to the line. |
 | `perf` | `direction` | `forward`, `backward` | `forward` | For `zipper`: the way the teeth lean along the line, which is the direction it tears. |
-| `perf_crease` | `cut`, `crease` | length | required | Length of each cut and of each creased length. |
+| `perf_crease` | `cut`, `crease` | length | process value | Length of each cut and of each creased length. Required when the process gives none (E204). |
 | `perf_crease` | `side` | `inside`, `outside` | `outside` | The face the creasing rule enters. |
 | `half_cut`, `kiss_cut` | `side` | `inside`, `outside` | `outside` | The face the knife enters. |
 | `half_cut` | `depth` | number | `50%` | Cut depth as a fraction of the caliper, more than 0 and less than 1. |
@@ -100,6 +100,7 @@ which exporters use to choose a layer.
 | `glue_area` | print | Area where adhesive is applied. Argument `face`: `inside` or `outside`. |
 | `varnish_free` | print | Area kept free of coating, usually under a glue area. Argument `face`. |
 | `registration` | print | A registration mark for print-to-cut alignment. |
+| `grain_mark` | print | A drawn symbol for the grain or flute direction. The direction itself is the material's `grain` (4.2). |
 | `annotation` | annotation | Any note or outline for people. |
 | `construction` | annotation | Helper geometry; not exported to manufacturing files. |
 

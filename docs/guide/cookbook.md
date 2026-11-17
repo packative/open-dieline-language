@@ -227,6 +227,95 @@ piece lid "Lid" of greyboard {
 A folding then says how they go together: `fit lid sits_on tray`. See
 [Folding](folding.md).
 
+## Rounded Corners in an Outline
+
+`fillet` after a segment rounds the corner at its end. `0mm` keeps it sharp, so a
+parameter can switch a corner.
+
+```odl
+panel tongue: lock = path {
+  move (40mm, 0mm)
+  line to (40mm, 12mm) fillet 3mm
+  line to (0mm, 12mm) fillet 3mm
+  line to (0mm, 0mm)
+} on lid.outer
+```
+
+## Write One Side, Mirror the Other
+
+```odl
+group right_side {
+  panel side: wall = extend(60mm) on base.right
+  panel ear: glue = extend(55mm, taper: (10deg, 0deg)) on side.bottom
+}
+mirror left_side: right_side about axis(base.center, 90deg)
+```
+
+The copies are `left_side.side` and `left_side.ear`. A component instance is mirrored
+with one word: `use lock_l: side_lock(12mm) on body.left mirrored`.
+
+## Close an Outline with a Shared Run
+
+A component can supply a run of boundary instead of a whole panel.
+
+```odl
+panel body: wall = path {
+  move (0mm, 0mm)
+  line to (120mm, 0mm)
+  line to (120mm, 60mm)
+  line to (0mm, 60mm)
+  follow seam.run
+}
+```
+
+## Labels in Several Languages
+
+```odl
+param L: length = 300mm in 80mm..1200mm "Inner length" [ko: "내측 길이", ja: "内寸長さ"]
+```
+
+## Main Dimensions, Groups and Hidden Options
+
+```odl
+param H: length = 60mm in 30mm..150mm "Wall height" { role: height, group: "Size" }
+param tabs: bool = true "Locking tabs" { group: "Options" }
+param tab_width: length = 30mm "Tab width" { group: "Options", show_when: tabs }
+output blank_length = bounds().width "Blank length"
+```
+
+## Values by Board Grade
+
+```odl
+param grade: enum(e_flute "E flute", b_flute "B flute") = e_flute
+table board_data {
+  e_flute: { caliper: 1.5mm, allowance: 1.5mm }
+  b_flute: { caliper: 3mm, allowance: 3mm }
+}
+let a = board_data[grade].allowance
+```
+
+## Choose a Closure by an Option
+
+```odl
+use top: (if closure == tuck then tuck_closure(40mm) else flap_pair(20mm)) on back.top
+```
+
+## A Dimension on the Drawing
+
+```odl
+dimension d_length = base.bottom.start to base.bottom.end { offset: -15mm, label: "L" }
+```
+
+## Fold Everything by Its Kind
+
+```odl
+folding erect {
+  defaults: { crease: 90deg, score: 90deg, perf: 0deg }
+  step "Fold up" { fold all to defaults }
+  step "Seam" { fold glue_flap to 180deg }
+}
+```
+
 ## State What Must Hold
 
 ```odl

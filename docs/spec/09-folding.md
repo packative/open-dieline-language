@@ -14,7 +14,7 @@ folding = "folding" NAME [ STRING ] "{" { attribute | step | join | fit | if } "
 step    = "step" [ STRING ] "{" { fold | attribute | if } "}"
 fold    = "fold" hinge { "," hinge } "to" angle
 join    = "join" type NAME ":" operand ( "to" | "through" ) operand [ attributes ]
-fit     = "fit" piece relation piece [ attributes ]
+fit     = "fit" piece [ "[" index "]" ] relation piece [ "[" index "]" ] [ attributes ]
 ```
 
 ```odl
@@ -40,6 +40,7 @@ The name `default` is taken by the implicit folding (9.2). `if`, with `else` and
 |---|---|---|---|
 | `base` | panel, or list of panels | first panel of each piece | The panel that stays still. At most one per piece (E403). |
 | `tolerance` | length | largest caliper of the design + 0.2 mm | How far apart two things may be and still count as joined (9.6). |
+| `defaults` | block | none | A fold angle per line kind, for `fold all to defaults` (9.2). |
 
 ## 9.2 Steps and folds
 
@@ -49,6 +50,22 @@ The name `default` is taken by the implicit folding (9.2). `if`, with `else` and
   hinge is named by its own name or as a pair of panels: `fold right to 90deg` and
   `fold front ~ right to 90deg` fold the same hinge when `right` was attached to `front`.
   A list stands for all its items: `fold top to 90deg` folds every `top[...]` (2.7).
+- **Defaults by kind.** A folding may give an angle per line kind, and fold with it:
+
+    ```odl
+    folding erect {
+      defaults: { crease: 90deg, score: 90deg, perf_crease: -90deg, half_cut: -90deg, perf: 0deg }
+      step "Fold up" { fold all to defaults }
+      step "Seam" { fold glue_flap to 180deg }
+    }
+    ```
+
+    `all` stands for every hinge that no other `fold` of the folding names. `defaults` as
+    the target gives each hinge the angle of its kind; a kind without an entry stays
+    flat. This is how a library states its house rule once per design.
+- For designs whose names were generated, for example by an importer, a hinge or panel
+  can be named by position: `fold hinge_at((120, 45)) to 90deg`, `base: panel_at((60, 40))`
+  (3.6). A saved folding then survives a re-import that renames things.
 - Every hinge starts at `0deg`, flat. A hinge keeps its angle until a later step changes
   it. A hinge may be folded in several steps (pre-break to 180°, then back to 90°) but at
   most once per step (E401).
@@ -215,6 +232,7 @@ is a word, not a declared name (2.6).
 | `inside` | The moving piece lies in the target: an insert, a divider. |
 | `laminated_onto` | The moving piece is glued flat onto the target: a wrap, a liner. |
 | `next_to` | The pieces are shown side by side and do not touch. |
+| `crosses` | The two pieces stand at an angle and pass through each other: interlocking dividers. |
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
@@ -225,6 +243,8 @@ is a word, not a declared name (2.6).
 | `along` | `x`, `y` | by rule | Slide axis, for `slides_into`. |
 | `face` | `outside`, `inside` | `outside` | Face of the target the moving piece is laminated onto. |
 | `gap` | length | `20mm` | Distance between the pieces, for `next_to`. |
+| `at` | list of two slits | required | For `crosses`: the slit of the moving piece and the slit of the target that engage. |
+| `angle` | angle | `90deg` | For `crosses`: the angle between the two pieces. |
 
 ### Placement
 
@@ -260,5 +280,17 @@ are applied afterwards, in T's base frame.
 - The position at `open: k` is the closed placement moved by `k × travel` in the opening
   direction.
 
+**`crosses`.** Both pieces stay flat. Each has a slit, an open `cut` line that starts on
+its outline. In the closed placement the two slits lie on one line, pointing opposite
+ways, the planes of the two pieces meet along that line at `angle`, and the outline ends
+of the two slits are apart by the sum of their lengths, so that each piece fills the
+other's slit. A Level 2 processor verifies that the two slits together are at least as
+long as either piece is deep along the line (E421).
+
+**Counted pieces.** A piece with `count: n` (2.5) is n blanks, named `name[0]` to
+`name[n-1]` in a `fit`. A `fit` that names the piece without an index applies to all of
+them, each with the same attributes; write the fits in a list of statements or use
+indices to place them differently.
+
 A Level 2 processor SHOULD report pieces whose panels cross each other in the closed
-placement (W422), apart from `laminated_onto`.
+placement (W422), apart from `laminated_onto` and `crosses`.
