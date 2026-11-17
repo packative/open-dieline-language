@@ -9,7 +9,7 @@ A folding carton with tuck closures at both ends. The figure shows the default o
 <figure class="odl-figure" markdown>
 ![Flat layout of the tuck-end carton](../assets/figures/example-02-flat.svg)
 <figcaption>Flat layout at the default parameter values. <span class="odl-legend-cut">Red</span>: cut.
-<span class="odl-legend-crease">Blue, dashed</span>: crease. Drawn by the reference processor from the program below.</figcaption>
+<span class="odl-legend-crease">Blue, dashed</span>: crease. Drawn by an ODL processor from the program below.</figcaption>
 </figure>
 
 ## What It Shows

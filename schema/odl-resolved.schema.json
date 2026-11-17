@@ -809,7 +809,7 @@
               },
               "verified": {
                 "type": "boolean",
-                "description": "Present when a Level 2 processor verified the join; absent when it could not (W423)."
+                "description": "Present when a processor verified the join. Absent when it could not: a curved hinge (W423), `verify: false`, or two blanks that no fit places."
               },
               "measured": {
                 "type": "object",
@@ -930,6 +930,10 @@
               },
               "flush": {
                 "type": "boolean"
+              },
+              "verified": {
+                "type": "boolean",
+                "description": "For `crosses`: the result of its verification."
               }
             }
           }

@@ -58,7 +58,8 @@ kinds (6.5) are carried unchanged.
 
 Every physical line appears once as tooling: where the outlines of two panels run along
 each other, the two coinciding segments are one line, with the kind they both state
-(E304 when they state different kinds); a hinge is listed under hinges and is not
+(E304 when they state different kinds; a segment that states none states `cut`). The
+line is listed with the panel declared first; a hinge is listed under hinges and is not
 repeated as a tooled segment of the two outlines it lies on. An exporter writes the
 free outline segments, the hinges and the drawn lines, and nothing twice.
 
@@ -118,7 +119,8 @@ Canonical form, so that two processors write the same text for the same dieline:
    `outer`, `side_a` or a path label still resolve; an edge that a cut interrupted is
    written as its first remaining segment with the name.
 3. Holes and notches are already applied to outlines; a hole is written as a closed
-   `draw cut` line in its panel. A drawn line keeps the start point it was written with.
+   `draw cut` line `in` its panel, also when the source drew it at piece level, so that
+   it does not remove a panel that stands in the window. A drawn line keeps the start point it was written with.
 4. Coordinates are plain numbers in millimetres, rounded to the drawing `precision`,
    without trailing zeros. Fold angles keep the `deg` suffix. An arc is written with
    `bulge`, to 12 significant digits: a radius is ill-conditioned near a semicircle.

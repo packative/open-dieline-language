@@ -32,5 +32,5 @@ and the full source. The sources are in `examples/` and are parsed in CI.
 </div>
 </div>
 
-The figures are drawn by the reference processor from the example programs, at their
-default parameter values (`python tools/build_figures.py`).
+The figures are drawn by an ODL processor from the example programs, at their default
+parameter values.

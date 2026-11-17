@@ -58,7 +58,8 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | Code | Raised when |
 |---|---|
 | W310 | Linework drawn in a panel leaves the piece. |
-| W320 | A free outline segment has a kind other than `cut`. |
+| W311 | A spike of an outline, narrower than the drawing tolerance, was removed. |
+| W320 | A free outline segment has a kind other than `cut` or `untooled`. |
 | W321 | A drawn line of a folding kind crosses a `cut` line. |
 | W401 | Unknown material class. |
 | W410 | A folding names a panel or hinge that does not exist for the current parameter values. |

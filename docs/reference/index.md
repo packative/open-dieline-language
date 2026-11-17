@@ -11,7 +11,7 @@ reference decides.
 |---|---|
 | [Specification](../spec/00-overview.md) | The meaning of every construct, in chapters 0 to 13 |
 | [Grammar](grammar.md) | The syntax, as an LALR grammar. Normative for what parses |
-| [Reference Processor](processor.md) | An implementation of the specification: evaluates a program to JSON, SVG and the solved profile |
+| [Syntax Checker](syntax-checker.md) | The package `odl_lang`: checks that a text is valid ODL syntax. It does not evaluate |
 | [Resolved Dieline Schema](schema.md) | The JSON form of an evaluated design |
 | [Diagnostics](../spec/12-diagnostics.md) | Every error and warning code |
 

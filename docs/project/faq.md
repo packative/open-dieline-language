@@ -25,9 +25,10 @@ I/O, and can be checked before anything is drawn.
 
 ## Can I Use It Today?
 
-Yes, as a draft. You can write programs and evaluate them with the
-[reference processor](../reference/processor.md), which gives the drawing as JSON, as
-SVG, or as ODL with explicit coordinates. Some constructs are not implemented yet.
+Yes, as a draft. You can write programs and check their syntax with the
+[syntax checker](../reference/syntax-checker.md) of this repository. Evaluating a
+program, drawing it or converting it needs an ODL processor, which is a separate
+project.
 
 ## Does ODL Do Sheet Layout or 3D Rendering?
 

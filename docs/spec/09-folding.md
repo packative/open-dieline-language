@@ -67,7 +67,8 @@ The name `default` is taken by the implicit folding (9.2). `if`, with `else` and
     each hinge the angle of its kind (a kind without an entry stays flat), or one angle
     for all. `defaults` is a target only with `all`. A key of `defaults` is the name of
     a kind, without arguments: a design that folds some creases the other way declares
-    them `crease(side: inside)` and folds them by name. This is how a library states
+    them `crease(side: inside)` and folds them by name. Runs of different kinds between
+    the same two panels fold as one (5.6): they take the angle that is largest in amount. This is how a library states
     its house rule once per design.
 - For designs whose names were generated, for example by an importer, a hinge or panel
   can be named by position: `fold hinge_at((120, 45)) to 90deg`, `base: panel_at((60, 40))`
@@ -265,8 +266,10 @@ Fits are applied to the final state, after the last step. Two definitions:
   in the final state. It is 0 for a piece that does not rise from its base.
 
 The closed placement puts the base frame of the moving piece M relative to that of the
-target T. Like the reference model, it has no board thickness. `turn`, then `offset`,
-are applied afterwards, in T's base frame.
+target T. Like the reference model, it has no board thickness. `turn`, about the normal
+through M's own origin, then `offset`, are applied afterwards, in T's base frame. The
+placement a processor reports includes `turn` and `offset` and is the closed one,
+whatever `open` says; joins between pieces are verified in the closed placement.
 
 | Relation | Orientation of M | Origin of M in T's base frame | Opening direction | Default `travel` |
 |---|---|---|---|---|
@@ -308,14 +311,16 @@ not start on the outline).
   pieces end level. A failure is E421.
 
 A blank may be the moving piece of several `crosses` fits, and such fits may form a
-cycle: this is what a grid of dividers is. The first one written places the blank; the
-others are verified against that placement.
+cycle: this is what a grid of dividers is. The first fit that names a blank not yet
+placed places it, whether it is the moving piece or the target; later fits between two
+placed blanks are verified against their placements.
 
 **Counted pieces.** A piece with `count: n` (2.5) is n blanks, `name[0]` to `name[n-1]`.
 Their panels and hinges take the same index: `divider_panel[2]`. In a folding, a `fold`,
 `base` or `join` that names such a panel or hinge without an index applies to every
-copy. A `fit` MUST name one blank by its index (E205), except with `next_to`, where the
-copies are set out in a row.
+copy; a join between panels of two counted pieces applies to every combination. An
+index outside `0..n-1` is skipped with a warning (W410). A `fit` MUST name one blank by
+its index (E205), except with `next_to`, where the copies are set out in a row.
 
 A Level 2 processor SHOULD report pieces whose panels cross each other in the closed
 placement (W422), apart from `laminated_onto` and `crosses`.

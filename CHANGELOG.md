@@ -36,11 +36,10 @@ For designs taken over from other systems:
 - One-sided parameter ranges: `in 5mm..*`, `in *..50mm`.
 - Coinciding outline segments of two panels are one line.
 
-Reference processor (new, in `processor/`):
+Syntax checker (new, in `validator/`):
 
-- Python package `odl`: `resolve`, `to_svg`, `to_solved`; command line `python -m odl`.
-- Evaluates Level 0 and Level 1, verifies face and edge joins and closing hinges.
-- The figures of the documentation are drawn with it.
+- Python package `odl_lang`: the grammar, `parse`, `check` (E100, E101),
+  `reserved_words`; command line `odl-lang check`.
 
 Changed:
 

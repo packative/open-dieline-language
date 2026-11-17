@@ -9,7 +9,7 @@ The smallest complete design. Four walls in a row and a glue flap, a window in t
 <figure class="odl-figure" markdown>
 ![Flat layout of the sleeve](../assets/figures/example-00-flat.svg)
 <figcaption>Flat layout at the default parameter values. <span class="odl-legend-cut">Red</span>: cut.
-<span class="odl-legend-crease">Blue, dashed</span>: crease. Drawn by the reference processor from the program below.</figcaption>
+<span class="odl-legend-crease">Blue, dashed</span>: crease. Drawn by an ODL processor from the program below.</figcaption>
 </figure>
 
 ## What It Shows

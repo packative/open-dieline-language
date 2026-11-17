@@ -68,7 +68,8 @@ processor produces the same cuts:
 4. A run with `n = 0` has no cut: it is a tie, or a plain crease for `perf_crease`.
 5. Lengths are measured along the line, also on a curve.
 6. For `pattern: zipper`, each cut of length `c` is turned by `angle` about its own
-   middle point, leaning the way `direction` says.
+   middle point: counter-clockwise from the direction of the line for `forward`,
+   clockwise for `backward`.
 
 ## 6.2 Where kinds appear
 
@@ -83,7 +84,8 @@ processor produces the same cuts:
 **`untooled`.** An outline segment or a part of a shared boundary may have the kind
 `untooled`: no tool works there. On a free outline segment it means the board is not
 separated along it, for example where a drawing shows only part of a larger blank. It
-takes no arguments, is not a hinge, and is never written to a manufacturing file.
+takes no arguments, is not a hinge, is of class `annotation`, and is never written to a
+manufacturing file.
 
 A free outline segment with a kind other than `cut` leaves the panel attached to the
 waste or to a neighbouring blank along it. This is rarely intended; a processor SHOULD

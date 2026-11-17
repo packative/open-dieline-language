@@ -13,7 +13,7 @@ is still open.
     Draft 0.2 was audited once after it was written, by an independent reviewer who
     probed the grammar and recomputed the examples by hand. The audit found two blocking
     and nine major defects; they are fixed in this text. The fixes themselves have not
-    been audited again; the reference processor written afterwards exercises them.
+    been audited again; a processor written afterwards, outside this repository, exercises them.
 
 ## Fixed in 0.2
 
@@ -62,18 +62,18 @@ of 523 templates showed what such a library uses that 0.2 could not say.
 | Identical pieces, interlocking dividers | 4 | `count`, fit relation `crosses` |
 
 !!! warning "How far draft 0.3 has been checked"
-    The additions were audited once; the findings are fixed in this text. A reference
-    processor was then written from the specification. It evaluates all seven examples,
-    verifies their joins, and reported 18 further defects of the text, which are fixed
-    too. A sweep of the examples across their parameter ranges found three missing
-    `require` statements, now added.
+    The additions were audited once; the findings are fixed in this text. A processor
+    was then written from the specification, outside this repository. It evaluates all
+    seven examples, verifies their foldings and round-trips them through the solved
+    profile. Building it exposed about 30 defects of the text, which are fixed too, and
+    three missing `require` statements in the examples, now added.
 
 ## Still Open
 
 | Limit | Effect |
 |---|---|
-| The reference processor is partial | It evaluates all seven examples and verifies their joins. It does not implement `split`, `import`, counted pieces, slot joins, joins between pieces, fit placement or the expansion of perforations into single cuts |
-| One implementation | The rules are exercised by one processor, written from the specification. A second, independent one has not confirmed them |
+| This repository checks syntax only | Whether a program is well-named, well-typed and geometrically sound is decided by a processor. Processors are separate projects |
+| One implementation | The rules have been exercised by one processor, written from the specification. A second, independent one has not confirmed them |
 | Words and strings in the JSON form | Both are JSON strings; a writer of the solved profile tells them apart by the key |
 | Existing libraries need rewriting | A template that draws loose lines converts automatically only to the solved profile, which has no parameters. A parametric version is written panel-first, by hand or by a tool that does not exist yet |
 | Verification has no board thickness | An error smaller than the tolerance, about one caliper, passes. Which glued panel is inside is recorded, not measured |
@@ -85,5 +85,4 @@ of 523 templates showed what such a library uses that 0.2 could not say.
 
 ## Figures
 
-The figures on this site are drawn by the reference processor from the example
-programs.
+The figures on this site are drawn by an ODL processor from the example programs.

@@ -8,14 +8,16 @@ The file `grammar/odl.lark` is normative for syntax. It is an LALR(1) grammar in
 [Lark](https://github.com/lark-parser/lark) notation. White space and line breaks are
 insignificant; `#` starts a comment.
 
-Load it with the basic lexer, so that reserved words are reserved everywhere:
+The [syntax checker](syntax-checker.md) loads it for you:
 
 ```python
-from lark import Lark
+import odl_lang
 
-parser = Lark(open("grammar/odl.lark").read(), parser="lalr", lexer="basic", maybe_placeholders=False)
-tree = parser.parse(open("examples/00-sleeve.odl").read())
+tree = odl_lang.parse(open("examples/00-sleeve.odl").read())
 ```
+
+To load it yourself, use the basic lexer, so that reserved words are reserved everywhere:
+`Lark(text, parser="lalr", lexer="basic", maybe_placeholders=False)`.
 
 The grammar checks form only. Names, types, units, selectors and geometry are checked by
 a processor, with the codes in [Diagnostics](../spec/12-diagnostics.md).

@@ -8,9 +8,9 @@ This page builds a complete design in six steps: an open-ended sleeve with a win
 a tear line. It takes about ten minutes to read.
 
 !!! note "What you can run today"
-    The [reference processor](../reference/processor.md) evaluates a program and draws
-    it: `python -m odl resolve sleeve.odl --svg sleeve.svg`. It is a draft, like the
-    language.
+    The [syntax checker](../reference/syntax-checker.md) of this repository tells you
+    whether a program is valid ODL syntax: `odl-lang check sleeve.odl`. Computing the
+    drawing is the job of an ODL processor, which is a separate project.
 
 ## 1. Start a Design
 

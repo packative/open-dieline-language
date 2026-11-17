@@ -9,7 +9,7 @@ Two panels glued into a flat sleeve, closed at each end by lens-shaped flaps on 
 <figure class="odl-figure" markdown>
 ![Flat layout of the pillow pack](../assets/figures/example-05-flat.svg)
 <figcaption>Flat layout at the default parameter values. <span class="odl-legend-cut">Red</span>: cut.
-<span class="odl-legend-crease">Blue, dashed</span>: crease. Drawn by the reference processor from the program below.</figcaption>
+<span class="odl-legend-crease">Blue, dashed</span>: crease. Drawn by an ODL processor from the program below.</figcaption>
 </figure>
 
 ## What It Shows

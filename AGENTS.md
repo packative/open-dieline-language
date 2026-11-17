@@ -20,9 +20,9 @@ On the published site the same content is at `llms.txt` (index), `llms-full.txt`
 
 Facts to keep in mind:
 
-- Evaluate what you write with the reference processor in `processor/`:
-  `python -m odl check file.odl` (from `processor/`, or after `pip install ./processor`).
-  It is a draft: `processor/README.md` lists what it does not support.
+- Check the syntax of what you write: `pip install ./validator`, then
+  `odl-lang check file.odl`. The checker proves syntax only; evaluating a program needs
+  an ODL processor, which is a separate project.
 - The grammar is `grammar/odl.lark` (Lark, `parser="lalr"`, `lexer="basic"`).
 - Use only statements, kinds and functions that the Spec Card lists.
 
@@ -30,9 +30,14 @@ Facts to keep in mind:
 
 - `python tools/check.py` must pass: it parses every example, rejects every file in
   `tests/invalid/`, and parses every `odl` code block in `docs/` and `README.md`.
-- `python -m pytest processor/tests -q` must pass. A change to the meaning of the
-  language changes the processor and its tests in the same change.
-- The figures are drawn by `python tools/build_figures.py`; run it after changing an example.
+- `python -m pytest validator/tests -q` must pass.
+- **Scope of this repository:** the language (specification, grammar, schema,
+  examples, proposals), its documentation, and the syntax checker in `validator/`.
+  Nothing else. No evaluator, renderer, converter, importer or exporter is added here;
+  those are processors and live in their own repositories. The only code allowed is
+  what checks syntax and what builds the documentation.
+- The figures in `docs/assets/figures/` are static files drawn by a processor outside
+  this repository. After changing an example, have them redrawn there.
 - `mkdocs build --strict` must pass. Every page needs a `description` in its front matter.
 - A change to the language updates the chapter in `docs/spec/`, `grammar/odl.lark` if
   syntax changes, an example or code block that uses it, `docs/agents/spec-card.md`,

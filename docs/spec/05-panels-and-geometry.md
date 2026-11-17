@@ -265,24 +265,28 @@ A hinge is a fold line shared by exactly two panels. Hinges have their own names
     the outline in between. The original name stops being a panel. The first new name is
     the part to the right of the path direction, the second the part to the left. Both
     keep the role and the frame of the original. Hinges and lines of the original go to
-    the part they lie in and keep their names; a hinge or line that the path crosses is
-    an error (E308).
+    the part they lie in and keep their names; a hinge or line that the path crosses or
+    ends on is an error (E308), and a path that does not run from boundary to boundary
+    is E304. In the example, `side` hangs from its bottom edge.
 
 Once declared, a hinge can be referred to by its name or as `a ~ b` (5.8).
 
 **Several runs between two panels.** Two panels may be joined by more than one hinge,
 each with its own name, kind and `along` path: a crease, then a perforated run, then a
 crease again, or two creases with a slit between them. The runs MUST lie on one straight
-line and MUST NOT overlap (E304). They fold as one: a `fold` that names one of them
+line (E304). They fold as one: a `fold` that names one of them
 folds all, and two of them MUST NOT be given different angles in one step (E401).
 `a ~ b` then denotes the set of runs; where a single hinge is needed, use a name. A
-`hinge ... along` whose path lies on a hinge that already exists takes that part over,
-which is how a design changes the kind of a part of an attached panel's hinge.
+`hinge ... along` whose path lies wholly inside one existing hinge and leaves some of it
+takes that part over, which is how a design changes the kind of a part of an attached
+panel's hinge. Any other overlap of two runs, and a second hinge without `along`, is an
+error (E304).
 
 **A hinge on the edge of a hole.** The shared boundary may be the edge of a hole of one
 panel: a panel that stands inside a window of another, hinged to its rim. The inner
 panel is declared as a free panel and joined with `hinge`; the hole MUST have been cut
-before the hinge is declared.
+before the hinge is declared. Along the hinge, the cut line of the hole is `untooled`
+(6.2): the hinge is the only tooling there.
 
 **Curved hinges.** A curved hinge is one circular arc or one cubic Bézier segment that
 does not cross its own chord and has no inflection (E307). Board folded along a curved
@@ -355,6 +359,8 @@ A processor MUST verify, for every piece:
    hole (E304);
 4. the fold graph is connected (E305);
 5. linework drawn `in` a panel stays inside the piece (W310 when it does not);
+   a spike of an outline that is narrower than the drawing `tolerance` is removed, with
+   a warning (W311);
 6. a drawn line of a kind that can fold does not cross a `cut` line; ending on one is
    not crossing (W321).
 
