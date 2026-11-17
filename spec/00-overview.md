@@ -2,14 +2,14 @@
 
 Status: **draft 0.1**. Nothing in this document is stable yet.
 
-## 0.1 What PDL is
+## 0.1 What ODL is
 
-PDL, the Packaging Dieline Language, is a text language for packaging dielines. A PDL
+ODL, the Open Dieline Language, is a text language for packaging dielines. An ODL
 program describes a package as a set of named panels joined by fold lines, the tooling
 lines that are cut, creased, perforated or half-cut into the board, the material it is
 made of, and, optionally, how the flat blank folds into its three-dimensional shape.
 
-A PDL program is not a drawing. It is the recipe a drawing is computed from: change a
+An ODL program is not a drawing. It is the recipe a drawing is computed from: change a
 parameter and every dependent panel, flap and cut-out follows. A conforming processor
 turns a program into a **resolved dieline**: exact geometry in millimetres, with every
 line typed by its manufacturing operation and every fold carrying its angle and step.
@@ -29,25 +29,25 @@ line typed by its manufacturing operation and every fold carrying its angle and 
    token. Design intent is stated once; dependent numbers are computed, not typed.
 6. **Verifiable.** Requirements and checks are part of the program, and a processor
    reports exactly which one failed and where.
-7. **Round-trippable.** The resolved dieline is itself valid PDL (the *solved profile*),
-   so any drawing, imported or computed, has a PDL form.
+7. **Round-trippable.** The resolved dieline is itself valid ODL (the *solved profile*),
+   so any drawing, imported or computed, has an ODL form.
 
 ## 0.3 Scope and non-goals
 
-PDL is a language definition: what a program may say and what it means. It is meant to
+ODL is a language definition: what a program may say and what it means. It is meant to
 be read and written by CAD systems and other tools. How a tool draws, renders, lays out
 or manufactures what a program describes is that tool's business.
 
 Outside the language:
 
 - **Sheet layout.** Placing blanks on a sheet, step and repeat, nesting, die-board and
-  stripping tools. PDL describes one design; each CAD system handles layout itself.
-- **3D presentation.** PDL states which hinge folds, by what angle and in what order
+  stripping tools. ODL describes one design; each CAD system handles layout itself.
+- **3D presentation.** ODL states which hinge folds, by what angle and in what order
   (chapter 9). It does not define meshes, board thickness in 3D, the bent shape of board
   at a curved crease, animation or rendering.
-- **Artwork and print content.** PDL marks where print may go; it does not carry graphics.
+- **Artwork and print content.** ODL marks where print may go; it does not carry graphics.
 - **Physical simulation.** Whether the board cracks or the glue holds is for tools that
-  consume PDL.
+  consume ODL.
 - **A general-purpose programming language.** There are no user functions, no I/O, no
   strings to compute with.
 
@@ -78,13 +78,13 @@ of plain drawings reads.
 | Inside / outside | The two faces of the board. The inside is the face toward the packed product. |
 | Caliper | Board thickness. |
 | Grain | The machine direction of paperboard or the flute direction of corrugated board. |
-| Processor | Any tool that reads PDL: a parser, checker, resolver, exporter or viewer. |
+| Processor | Any tool that reads ODL: a parser, checker, resolver, exporter or viewer. |
 | Resolved dieline | The result of evaluating a program (chapter 11). |
 
 ## 0.6 Notation
 
 The words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. The normative grammar
-is [`grammar/pdl.lark`](../grammar/pdl.lark); grammar excerpts in the chapters are
+is [`grammar/odl.lark`](../grammar/odl.lark); grammar excerpts in the chapters are
 informative copies. Examples are in [`examples/`](../examples).
 
 ## 0.7 Chapters

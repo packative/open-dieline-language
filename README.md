@@ -1,6 +1,6 @@
-# PDL: Packaging Dieline Language
+# ODL: Open Dieline Language
 
-PDL is a text language for packaging dielines. A program names the panels of a package,
+ODL is a text language for packaging dielines. A program names the panels of a package,
 the fold lines between them, the cuts, creases, perforations and half cuts in the board,
 the material, and how the flat blank folds into its shape. A processor computes the exact
 die drawing and the folded model from it.
@@ -8,8 +8,8 @@ die drawing and the folded model from it.
 Status: **draft 0.1**. The language is being specified; there is no reference
 implementation yet. See [`ROADMAP.md`](ROADMAP.md).
 
-```pdl
-pdl 0.1
+```odl
+odl 0.1
 
 design sleeve "Open-ended sleeve" {
   param L: length = 90mm in 30mm..300mm "Inner length"
@@ -43,7 +43,7 @@ design sleeve "Open-ended sleeve" {
 
 ## What the language covers
 
-| Area | In PDL |
+| Area | In ODL |
 |---|---|
 | Parameters | Typed, with units, ranges and defaults; derived values as expressions |
 | Structure | Named panels attached edge to edge, straight or curved hinges; loops over panels; reusable components with exported parts |
@@ -51,15 +51,15 @@ design sleeve "Open-ended sleeve" {
 | Material | Class, caliper, grain or flute direction, bend radius; usable in expressions |
 | Folding (3D) | Named foldings with steps, signed fold angles, curved creases, glue / tuck / lock joins, multi-piece fits with defined placement |
 | Verification | `require` on inputs, built-in geometry rules, `check` on results, checkable joins |
-| Output | A resolved dieline (JSON) and a solved profile that is itself PDL |
+| Output | A resolved dieline (JSON) and a solved profile that is itself ODL |
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
 | [`spec/`](spec/00-overview.md) | The language specification, chapters 0 to 12 |
-| [`grammar/pdl.lark`](grammar/pdl.lark) | The normative grammar (LALR(1)) |
-| [`schema/`](schema/pdl-resolved.schema.json) | JSON Schema of the resolved dieline |
+| [`grammar/odl.lark`](grammar/odl.lark) | The normative grammar (LALR(1)) |
+| [`schema/`](schema/odl-resolved.schema.json) | JSON Schema of the resolved dieline |
 | [`examples/`](examples) | Complete programs |
 | [`tests/invalid/`](tests/invalid) | Programs the grammar must reject |
 | [`docs/design-rationale.md`](docs/design-rationale.md) | Why the language looks the way it does |

@@ -3,11 +3,11 @@
 ## 2.1 Files
 
 ```
-file      = "pdl" version { import } { design | component }
+file      = "odl" version { import } { design | component }
 import    = "import" STRING "as" NAME
 ```
 
-A file holds any number of designs and components. `import "closures.pdl" as closures`
+A file holds any number of designs and components. `import "closures.odl" as closures`
 makes the components of another file available as `closures.<name>`. The path is relative
 to the importing file. Imports MUST NOT form a cycle. Only components are imported;
 designs of the imported file are ignored.
@@ -22,7 +22,7 @@ A design is one package: its parameters, materials, pieces, process and foldings
 optional string is its title. Items may appear in any order, but a name MUST be declared
 before it is used (2.5).
 
-```pdl
+```odl
 design rsc "Regular slotted container" {
   meta { standard: "FEFCO 0201" }
   param L: length = 300mm in 80mm..1200mm "Inner length"

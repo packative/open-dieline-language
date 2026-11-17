@@ -1,11 +1,11 @@
 # 8. Requirements and checks
 
-PDL separates three questions: are the inputs acceptable, is the geometry well formed,
+ODL separates three questions: are the inputs acceptable, is the geometry well formed,
 and does the result meet the designer's intent.
 
 ## 8.1 Requirements
 
-```pdl
+```odl
 require W <= L "W is the shorter side of the case"
 ```
 
@@ -24,7 +24,7 @@ graph. These failures are errors. They cannot be switched off.
 
 ## 8.3 Checks
 
-```pdl
+```odl
 check front.width == back.width "Opposite walls are equal"
 check min_gap(cut, crease) >= 1.5mm
 check bounds().width <= 1020mm "Blank fits the press sheet"
@@ -41,7 +41,7 @@ Geometry functions such as `bounds()` and `min_gap()` then need a piece argument
 
 ## 8.4 Reserved: solver-aided relations (Level 3)
 
-PDL 0.1 is constructive: every size is computed from parameters by expressions, in
+ODL 0.1 is constructive: every size is computed from parameters by expressions, in
 declaration order. A later version adds values the processor solves for, and relations
 it must satisfy:
 

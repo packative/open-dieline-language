@@ -74,7 +74,7 @@ Annotation kinds carry information and are never tooled.
 A nick is a short gap in a cut line that keeps the blank attached to the sheet until it
 is stripped.
 
-```pdl
+```odl
 nick front.bottom @ 50% { width: 0.4mm }
 ```
 

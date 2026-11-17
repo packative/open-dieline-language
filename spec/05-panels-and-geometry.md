@@ -45,7 +45,7 @@ Other role names are allowed.
 **Free panel.** Without `on`, the panel's frame is the piece frame moved to `at`
 (default `(0, 0)`) and turned by `rotate` (default `0deg`).
 
-```pdl
+```odl
 panel front: wall = rect(L, H)
 panel label = rect(40mm, 20mm) at (300mm, 0mm) rotate 90deg
 ```
@@ -54,7 +54,7 @@ panel label = rect(40mm, 20mm) at (300mm, 0mm) rotate 90deg
 earlier, and that edge becomes a hinge between the two (5.6). The edge is straight, or
 one curved segment (an arc or a Bézier segment) for a curved crease:
 
-```pdl
+```odl
 panel right: wall = extend(W) on front.right
 panel lid = extend(W) on back.top as perf_crease(cut: 4mm, crease: 4mm)
 ```
@@ -134,7 +134,7 @@ When a `path` is the outline of an attached panel it is written in the hinge fra
 MUST start at `(b, 0)` and end at `(0, 0)`, without `close`. The hinge closes it, along
 the parent's edge, straight or curved.
 
-```pdl
+```odl
 panel tongue: lock = path {
   move (lid.outer.length, 0mm)
   line to (lid.outer.length - 4mm, 12mm) as flank
@@ -150,7 +150,7 @@ A hinge is a fold line shared by exactly two panels. There are three ways to get
 1. **Attach.** `panel b = ... on a.edge` creates a hinge named like the attached panel.
 2. **Declare.** `hinge` joins two panels that already share a boundary segment:
 
-   ```pdl
+   ```odl
    hinge spine: cover ~ flap as crease
    ```
 
@@ -159,7 +159,7 @@ A hinge is a fold line shared by exactly two panels. There are three ways to get
    solved profile uses, and the way to close a ring of panels in the flat.
 3. **Split.** `split` divides one panel along an open path into two:
 
-   ```pdl
+   ```odl
    split fold_line: side along path {
      move (0mm, side.height / 2)
      line to (side.width, side.height / 2)
@@ -175,7 +175,7 @@ A hinge is a fold line shared by exactly two panels. There are three ways to get
 
 **Curved hinges.** A curved hinge is one circular arc or one cubic Bézier segment that
 does not cross its own chord and has no inflection (E307). Board folded along a curved
-crease does not stay flat. PDL records the crease and its fold angle; the folded shape
+crease does not stay flat. ODL records the crease and its fold angle; the folded shape
 is outside the language (9.4).
 
 Hinge attributes:

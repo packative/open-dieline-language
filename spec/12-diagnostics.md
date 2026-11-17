@@ -56,7 +56,7 @@ do not. A processor MAY add its own diagnostics with codes outside the ranges be
 A diagnostic for a failed comparison SHOULD give the values of both sides:
 
 ```
-carton.pdl:71:3: E250 check failed: min_gap(cut, crease) >= 1.5mm
+carton.odl:71:3: E250 check failed: min_gap(cut, crease) >= 1.5mm
   left side: 1.2mm (between `window` and hinge `right`)
   right side: 1.5mm
 ```

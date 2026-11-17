@@ -3,7 +3,7 @@
 `process` states how the blank is made. It does not change the geometry a program
 describes; it supplies defaults for tooling and limits for checks.
 
-```pdl
+```odl
 process {
   method: flatbed_diecut
   tolerance: 0.5mm

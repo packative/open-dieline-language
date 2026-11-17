@@ -1,10 +1,10 @@
-// PDL - Packaging Dieline Language
-// Normative grammar for PDL 0.1 (draft). Lark syntax, LALR(1).
+// ODL - Open Dieline Language
+// Normative grammar for ODL 0.1 (draft). Lark syntax, LALR(1).
 // Whitespace and newlines are insignificant; '#' starts a comment to end of line.
 
 start: version_decl import_stmt* (design | component)*
 
-version_decl: "pdl" NUMBER      // major.minor, no unit suffix
+version_decl: "odl" NUMBER      // major.minor, no unit suffix
 import_stmt: "import" STRING "as" NAME
 
 // ---- top level -------------------------------------------------------------

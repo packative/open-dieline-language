@@ -1,18 +1,18 @@
 # Design rationale
 
-Why PDL 0.1 looks the way it does. Informative.
+Why ODL 0.1 looks the way it does. Informative.
 
 ## A program, not a drawing
 
 A drawing exchange file holds lines. It cannot say that two walls are equal because they
 are opposite sides of the same box, or that a flap is half the width plus the board
 thickness. Once the numbers are in the file, the reasons are gone, and a change of size
-or board means redrawing. PDL keeps the reasons: sizes are expressions over parameters
+or board means redrawing. ODL keeps the reasons: sizes are expressions over parameters
 and material, and the structure is a graph of named panels.
 
 ## Panels and hinges are the primitives
 
-Most dieline tools start from lines and recover panels afterwards. PDL starts from
+Most dieline tools start from lines and recover panels afterwards. ODL starts from
 panels, because everything a package designer talks about is a panel or a relation
 between panels: this wall, that dust flap, the flap glued to the back. Attaching a panel
 to an edge of another gives its position, its hinge and its place in the fold graph in
@@ -38,7 +38,7 @@ plausible picture.
 
 ## Stable names, validated selectors
 
-A reference to "the third edge" breaks as soon as a notch adds an edge. PDL refers to
+A reference to "the third edge" breaks as soon as a notch adds an edge. ODL refers to
 entities by declared names and to their parts by selectors with a defined meaning
 (`front.top`, `lid.outer`). A selector that matches nothing or more than one thing is an
 error. It is never resolved by position in a list.
@@ -71,7 +71,7 @@ has a depth and a face. Putting these on the kind keeps the manufacturing meanin
 the line through every transformation, and lets the folded view show the same thing the
 die will make.
 
-## The result is also PDL
+## The result is also ODL
 
 The solved profile closes the loop: every program resolves to explicit geometry that is
 still a valid program, and every drawing that is imported becomes a program at Level 0.
@@ -79,7 +79,7 @@ Tools that compare, store or learn from dielines then deal with one format.
 
 ## What was left out on purpose
 
-- **Artwork.** Print content belongs to graphic tools; PDL marks bleed, safety and
+- **Artwork.** Print content belongs to graphic tools; ODL marks bleed, safety and
   glue areas.
 - **Imposition.** Nesting blanks on a sheet is a production decision per job.
 - **User-defined functions.** Components cover reuse of geometry; expressions stay

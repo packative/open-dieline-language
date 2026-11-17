@@ -13,7 +13,7 @@ join    = "join" type NAME ":" face "to" face [ attributes ]
 fit     = "fit" piece relation piece [ attributes ]
 ```
 
-```pdl
+```odl
 folding erect "Erect and close" {
   base: front
   step "Form the tube" {
@@ -82,7 +82,7 @@ The reference model treats the board as having no thickness.
    a Level 2 processor verifies it (E420).
 
 **Curved hinges.** A fold angle on a curved hinge is a statement of intent: the angle
-the designer wants between the two panels at the crease. PDL records it and defines no
+the designer wants between the two panels at the crease. ODL records it and defines no
 folded shape for it. Board folded along a curved crease bends, and how that shape is
 computed or shown is outside the language (0.3). The reference model above applies to
 straight hinges only: a panel that hangs from a curved hinge, and everything behind it
@@ -101,7 +101,7 @@ inside (positive angles). A fold of more than 15° the other way SHOULD be repor
 
 A join states that two faces lie against each other.
 
-```pdl
+```odl
 join glue seam: glue_flap.outside to left.inside { adhesive: "hot melt" }
 join tuck top_lock: top.tuck.outside to front.inside
 ```
@@ -147,7 +147,7 @@ panel sizes, the angles and the seam agree.
 
 A design of several pieces states how they go together.
 
-```pdl
+```odl
 fit lid sits_on tray { open: 0 }
 ```
 

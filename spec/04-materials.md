@@ -4,7 +4,7 @@
 material = "material" NAME "=" NAME [ "{" { attribute } "}" ]
 ```
 
-```pdl
+```odl
 material board = corrugated {
   flute: "B"
   caliper: 3mm
@@ -49,7 +49,7 @@ Other keys are passed through to the resolved dieline unchanged.
 A material's numeric attributes are available to expressions: `board.caliper`,
 `board.bend_radius`. This is how a design compensates for board thickness:
 
-```pdl
+```odl
 let t = board.caliper
 panel left: wall = extend(W - t) on back.right
 ```
@@ -62,6 +62,6 @@ material with `of` (2.5).
 `grain` states the direction on the flat blank. A processor that draws a grain mark
 places it itself; the mark is not part of the program. Checks may use it:
 
-```pdl
+```odl
 check board.grain == y "Flutes must run vertically in the walls"
 ```

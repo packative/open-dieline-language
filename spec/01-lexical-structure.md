@@ -2,7 +2,7 @@
 
 ## 1.1 Source text
 
-A PDL source file is UTF-8 text. The file extension is `.pdl`. Spaces, tabs and line
+An ODL source file is UTF-8 text. The file extension is `.odl`. Spaces, tabs and line
 breaks separate tokens and have no other meaning. A `#` outside a string starts a comment
 that runs to the end of the line.
 
@@ -59,7 +59,7 @@ escapes. Strings are used for titles, descriptions and messages; they are never 
 ```
 along and arc as at bulge ccw check close component curve cw design draw drawing else
 export false fit fold folding for hinge if import in into join kind large let line
-material meta move nick not of on or panel param path pdl piece process radius require
+material meta move nick not odl of on or panel param path piece process radius require
 rotate split step then to true use via
 ```
 
@@ -72,8 +72,8 @@ the name of a built-in function or line kind.
 
 Every file starts with the version of the language it is written in:
 
-```pdl
-pdl 0.1
+```odl
+odl 0.1
 ```
 
 A processor MUST reject a file whose major version it does not support, and SHOULD accept

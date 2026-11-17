@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:pdl:schema:0.1:resolved",
-  "title": "PDL resolved dieline",
-  "description": "The result of evaluating a PDL design (specification chapter 11). Lengths in mm, angles in degrees, times in seconds.",
+  "$id": "urn:odl:schema:0.1:resolved",
+  "title": "ODL resolved dieline",
+  "description": "The result of evaluating an ODL design (specification chapter 11). Lengths in mm, angles in degrees, times in seconds.",
   "type": "object",
-  "required": ["pdl", "design", "valid", "pieces"],
+  "required": ["odl", "design", "valid", "pieces"],
   "additionalProperties": false,
   "properties": {
-    "pdl": {"type": "string", "pattern": "^\\d+\\.\\d+$", "description": "Language version of the source."},
+    "odl": {"type": "string", "pattern": "^\\d+\\.\\d+$", "description": "Language version of the source."},
     "design": {
       "type": "object",
       "required": ["name"],

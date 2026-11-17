@@ -1,7 +1,7 @@
-pdl 0.1
+odl 0.1
 
 # The solved profile: explicit coordinates only. This is what `resolve` writes
-# for any PDL program and what an importer writes for a drawing that has no
+# for any ODL program and what an importer writes for a drawing that has no
 # parameters. All numbers are millimetres in the piece frame.
 
 design folder "Two-panel folder, solved" {

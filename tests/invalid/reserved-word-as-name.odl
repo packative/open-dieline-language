@@ -1,2 +1,2 @@
-pdl 0.1
+odl 0.1
 design d { panel fold = rect(10mm, 10mm) }

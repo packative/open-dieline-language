@@ -9,7 +9,7 @@ draw = "draw" kind name [ "in" panel ] "=" shape [ "at" point [ "rotate" angle ]
 `draw` adds linework that is not a panel outline: windows, holes, slits, tear lines,
 relief scores and annotations.
 
-```pdl
+```odl
 draw cut window in front = rect(48mm, 48mm, round: 5mm, origin: center) at front.center
 draw cut hang_hole in header = slot(32mm, 8mm) at header.center
 draw perf(cut: 3mm, tie: 1mm) tear_line in front = path {
@@ -39,7 +39,7 @@ Other kinds are drawn as given and do not change any outline.
 for = "for" NAME "in" ( expr ".." expr | list ) "{" { geometry-statement } "}"
 ```
 
-```pdl
+```odl
 for i in 0..vents - 1 {
   draw cut vent[i] in back = circle(6mm) at back.center + ((i - (vents - 1) / 2) * 12mm, 0mm)
 }
@@ -52,7 +52,7 @@ evaluated once, before the first pass.
 **Over a list.** The body runs once per item, in order. The items are usually panels, so
 that the same flap or feature is put on several of them:
 
-```pdl
+```odl
 for w in [front, right, back, left] {
   panel top[w]: flap = extend(W / 2, inset: 3mm) on w.top
   panel bottom[w]: flap = extend(W / 2, inset: 3mm) on w.bottom
@@ -72,7 +72,7 @@ or an expression of it.
 if = "if" expr "{" { geometry-statement } "}" [ "else" ( if | "{" { geometry-statement } "}" ) ]
 ```
 
-```pdl
+```odl
 if opening == tear {
   draw perf(cut: 3mm, tie: 1mm) tear_line in front = path { move (0mm, 95mm) line to (L, 95mm) }
 }
@@ -92,7 +92,7 @@ export    = "export" NAME { "," NAME }
 use       = "use" name ":" call "on" edge
 ```
 
-```pdl
+```odl
 component tuck_closure(depth: length, tuck: length = 15mm, corner: length = 3mm) on edge {
   panel lid: closure = extend(depth) on edge
   panel tuck: tuck = extend(tuck, inset: 0.5mm, round: corner) on lid.outer
@@ -100,7 +100,7 @@ component tuck_closure(depth: length, tuck: length = 15mm, corner: length = 3mm)
 }
 ```
 
-```pdl
+```odl
 use top: tuck_closure(W, tuck: 14mm) on back.top
 ```
 

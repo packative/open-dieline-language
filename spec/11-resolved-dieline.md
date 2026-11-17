@@ -28,7 +28,7 @@ no components, only named geometry.
 
 | Part | Content |
 |---|---|
-| Design | name, title, PDL version, metadata, drawing settings, parameter values used |
+| Design | name, title, ODL version, metadata, drawing settings, parameter values used |
 | Materials | every attribute, defaults filled in |
 | Pieces | name, material, bounding box |
 | Panels | name, role, piece, outline as segments with kinds, holes |
@@ -45,7 +45,7 @@ names are written `name[i]` or `name[entity]`.
 ## 11.3 JSON form
 
 The interchange form of a resolved dieline is JSON, described by
-[`schema/pdl-resolved.schema.json`](../schema/pdl-resolved.schema.json). Lengths are
+[`schema/odl-resolved.schema.json`](../schema/odl-resolved.schema.json). Lengths are
 millimetres, angles degrees, times seconds. Geometry is given as segments:
 
 ```json
@@ -65,11 +65,11 @@ overrides it explicitly.
 
 ## 11.5 The solved profile
 
-The solved profile is the resolved dieline written as PDL: Level 0 constructs only
+The solved profile is the resolved dieline written as ODL: Level 0 constructs only
 (0.4). Every program can be rewritten into it, and it evaluates to the same resolved
 dieline.
 
-```pdl
+```odl
 design folder "Two-panel folder, solved" {
   piece blank {
     panel cover = path { move (0, 0) line to (100, 0) line to (100, 70) line to (0, 70) close }

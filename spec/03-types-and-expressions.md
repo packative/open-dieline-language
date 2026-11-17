@@ -42,7 +42,7 @@ Only the first eight are parameter types. The others arise from expressions.
 param = "param" NAME ":" type "=" expr [ "in" expr ".." expr ] [ STRING ]
 ```
 
-```pdl
+```odl
 param L: length = 300mm in 80mm..1200mm "Inner length"
 param window: bool = true "Die-cut window in the front panel"
 param opening: enum(tuck, tear) = tuck
@@ -57,7 +57,7 @@ param opening: enum(tuck, tear) = tuck
 
 ## 3.4 Derived values
 
-```pdl
+```odl
 let t = board.caliper
 let flap = (W + t) / 2
 ```

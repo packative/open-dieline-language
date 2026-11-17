@@ -3,7 +3,7 @@
 
 - every file in examples/ must parse;
 - every file in tests/invalid/ must be rejected;
-- every ```pdl block in spec/ and README.md must parse, as a file or as a fragment.
+- every ```odl block in spec/ and README.md must parse, as a file or as a fragment.
 
 Usage: python tools/check.py      (exit code 0 when everything behaves as expected)
 """
@@ -17,14 +17,14 @@ from lark import Lark
 from lark.exceptions import LarkError
 
 ROOT = Path(__file__).resolve().parent.parent
-FENCE = re.compile(r"```pdl\n(.*?)```", re.S)
+FENCE = re.compile(r"```odl\n(.*?)```", re.S)
 
 # A fragment in the specification is tried as a whole file, then inside each wrapper.
 WRAPPERS = (
     "{}",
-    "pdl 0.1\n{}",
-    "pdl 0.1\ndesign _ {{\n{}\n}}",
-    "pdl 0.1\ndesign _ {{ folding _ {{\n{}\n}} }}",
+    "odl 0.1\n{}",
+    "odl 0.1\ndesign _ {{\n{}\n}}",
+    "odl 0.1\ndesign _ {{ folding _ {{\n{}\n}} }}",
 )
 
 
@@ -37,16 +37,16 @@ def parses(parser: Lark, text: str) -> LarkError | None:
 
 
 def main() -> int:
-    parser = Lark((ROOT / "grammar" / "pdl.lark").read_text(encoding="utf-8"),
+    parser = Lark((ROOT / "grammar" / "odl.lark").read_text(encoding="utf-8"),
                   parser="lalr", lexer="basic", maybe_placeholders=False)
     failed = 0
 
-    for path in sorted((ROOT / "examples").glob("*.pdl")):
+    for path in sorted((ROOT / "examples").glob("*.odl")):
         err = parses(parser, path.read_text(encoding="utf-8"))
         failed += err is not None
         print(f"{'FAIL    ' if err else 'ok      '} {path.relative_to(ROOT)}" + (f"\n{err}" if err else ""))
 
-    for path in sorted((ROOT / "tests" / "invalid").glob("*.pdl")):
+    for path in sorted((ROOT / "tests" / "invalid").glob("*.odl")):
         err = parses(parser, path.read_text(encoding="utf-8"))
         failed += err is None
         print(f"{'rejected' if err else 'FAIL    '} {path.relative_to(ROOT)}"

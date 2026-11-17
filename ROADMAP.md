@@ -1,6 +1,6 @@
 # Roadmap
 
-How PDL gets from this draft to a stable, public language. Each milestone has an exit
+How ODL gets from this draft to a stable, public language. Each milestone has an exit
 criterion; the next one starts when it is met.
 
 ## Where the draft stands
@@ -22,7 +22,7 @@ beyond the grammar.
 |---|---|---|---|
 | M1 | Review and freeze 0.1 | Review by structural designers and die makers. Write 20 designs across families: cases, folding cartons, crash-lock bottoms, trays, sleeves, mailers, displays, inserts. Close the open items marked "0.1" below. | All 20 designs are written without workarounds, or each workaround has an accepted proposal. |
 | M2 | Reference processor (0.2) | Parser to syntax tree, evaluator, resolver to JSON and to the solved profile, SVG and DXF export, command line (`check`, `resolve`, `export`, `fmt`). Conformance suite: golden resolved JSON per example, one test per error code. | Every example resolves; a second, independent parser passes the conformance suite. |
-| M3 | Folding (0.3) | Reference kinematics, Level 2 join verification, collision warning, `fit` placement. Straight hinges only; rendering and export of the folded model stay with the tools that read PDL. | The foldings of all M1 designs verify; a wrong seam or a wrong wall length is caught by a join. |
+| M3 | Folding (0.3) | Reference kinematics, Level 2 join verification, collision warning, `fit` placement. Straight hinges only; rendering and export of the folded model stay with the tools that read ODL. | The foldings of all M1 designs verify; a wrong seam or a wrong wall length is caught by a join. |
 | M4 | Language growth (0.4) | Edge features (notch, tab and slot locks), a mirror operation, text and dimension annotations, print zones. Standard component library: tuck closures, crash-lock and auto bottoms, dust flaps, handles, hang tabs, tear strips. | The M1 designs shrink by at least a third in statements with no loss of meaning. |
 | M5 | Solver level and edits (0.5) | Level 3: free values and relations (`mate`, `align`, `symmetric`, `clearance`). An edit format: change a parameter or attribute by name, get the list of entities that changed. | Tab-and-slot locks are written as relations; an edit never changes an entity it does not name or depend on. |
 | M6 | Tooling and public release | Formatter, language server, syntax highlighting, importer from typed DXF to Level 0, web playground, documentation site. | A new user writes and folds a carton in the playground from the documentation alone. |
@@ -46,10 +46,10 @@ Closed in this draft: placement rules for every `fit` relation (9.7), curved hin
 
 | Decision | Status |
 |---|---|
-| Name | Decided: PDL, "Packaging Dieline Language". Check trademarks before the public release; the acronym is also used for page description languages. |
+| Name | Decided: ODL, "Open Dieline Language", files `.odl`. Check trademarks before the public release. The acronym and the extension have other uses in software (Microsoft Object Description Language, ODMG Object Definition Language, OneDrive log files); none is in packaging. |
 | License | Decided: Apache-2.0 for specification, grammar, schema and tools. |
 | Copyright holder | Decided: PROVOTIVE CO., LTD. |
 | Sheet layout | Decided: outside the language; each CAD system handles it. |
-| 3D presentation | Decided: outside the language. PDL states fold intent (hinge, angle, step, join); it defines no folded shape for curved creases, no thickness model and no rendering. |
+| 3D presentation | Decided: outside the language. ODL states fold intent (hinge, angle, step, join); it defines no folded shape for curved creases, no thickness model and no rendering. |
 | Governance | Open. Proposed: company-owned until 1.0, proposals in the open. |
 | Home | Open. Repository name, organisation, and a domain for the schema `$id` and the site; the schema uses a URN until then. Decide at M6. |
