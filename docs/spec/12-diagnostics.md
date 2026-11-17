@@ -31,7 +31,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E242 | Two passes of a loop declare the same name. |
 | E243 | The alternatives of a conditional `use` are not placed the same way. |
 | E250 | A `check` condition is false. |
-| E301 | A panel outline is not closed or crosses itself. |
+| E301 | A panel outline is not closed, or crosses or touches itself. |
 | E302 | Two panels of a piece overlap in the flat. |
 | E303 | A shape function cannot build its shape from the given values. |
 | E304 | A hinge does not lie on the boundary of both its panels; runs between two panels are not on one line or overlap; a cut removes part of a hinge; two coinciding outline segments state different kinds. |
@@ -58,7 +58,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | Code | Raised when |
 |---|---|
 | W310 | Linework drawn in a panel leaves the piece. |
-| W311 | A spike of an outline, narrower than the drawing tolerance, was removed. |
+| W311 | A spike of an outline, a run that encloses no area (5.9), was removed. |
 | W320 | A free outline segment has a kind other than `cut` or `untooled`. |
 | W321 | A drawn line of a folding kind crosses a `cut` line. |
 | W401 | Unknown material class. |

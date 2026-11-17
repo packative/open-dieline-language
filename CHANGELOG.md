@@ -50,6 +50,13 @@ Changed:
 - A design-level `let`, `require`, `check`, `output` or `table` may stand beside `piece`
   blocks.
 
+Clarified after the second library run (no change of syntax):
+
+- 5.9: an outline that touches itself at one point is not simple (E301); a spike is
+  defined (straight or curved, any length, no enclosed area) and removed before the check.
+- 5.6: shared boundary is matched with the tolerance, so a hinge without `along` also
+  takes free edges within the tolerance of each other; converters should state `along`.
+
 ## 0.2 (draft, unreleased)
 
 Response to the review of draft 0.1. Programs written for 0.1 need changes.

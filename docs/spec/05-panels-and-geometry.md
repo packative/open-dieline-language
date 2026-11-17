@@ -251,6 +251,11 @@ A hinge is a fold line shared by exactly two panels. Hinges have their own names
     that path instead, which MUST lie on the shared boundary; the rest of the shared
     boundary is left untooled. This is the form the solved profile uses, and the way to
     close a ring of panels in the flat.
+
+    Shared boundary is matched with the drawing `tolerance` (5.10): two free edges
+    that merely lie within the `tolerance` of each other count as shared, and a hinge
+    without `along` takes them too. A program written by a converter from drawn lines
+    SHOULD state `along` on every hinge.
 3. **Split.** `split` divides one panel along an open path into two:
 
     ```odl
@@ -353,14 +358,18 @@ edges that a cut makes have no name and are not matched by the directional selec
 
 A processor MUST verify, for every piece:
 
-1. every panel outline is closed and simple (E301);
+1. every panel outline is closed and simple: it neither crosses itself nor touches
+   itself, not even at one point (E301). Spikes are removed first (item 5);
 2. panels do not overlap in the flat (E302);
 3. every hinge lies on the boundary of both its panels, the outline or the edge of a
    hole (E304);
 4. the fold graph is connected (E305);
 5. linework drawn `in` a panel stays inside the piece (W310 when it does not);
-   a spike of an outline that is narrower than the drawing `tolerance` is removed, with
-   a warning (W311);
+   a spike of an outline is removed, with a warning (W311). A spike is a run of
+   consecutive segments, straight or curved, that leaves the outline at a point and
+   comes back to within the drawing `tolerance` of that point, while every point of the
+   run lies within the `tolerance` of another point of the run: it encloses no area.
+   Its length does not matter;
 6. a drawn line of a kind that can fold does not cross a `cut` line; ending on one is
    not crossing (W321).
 
