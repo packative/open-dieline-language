@@ -43,6 +43,7 @@ Processors (evaluation, drawing, conversion, import and export) are separate pro
 | Migration tooling | 0.4 | Convert drawings of loose lines to the solved profile, and lift them to parametric programs; an equivalence test per template. |
 | Confirm chapter 13 against ISO 19593-1 and the CFF2 and DDES specifications | 0.3 | Then make it normative. |
 | Thickness-aware verification | 0.3 | Optional level above the reference model. |
+| Conditional path segments and conditional pieces | 0.4 | Proposal 0002: `if` and `for` inside a path, `if` around a piece. |
 | Curved creases made of several segments | 0.4 | A curved hinge is one arc or one Bézier segment. |
 | Laminated constructions (wrap on greyboard) | 0.4 | `laminated_onto` places the wrap; turn-ins and wrapped edges need constructs. |
 | Kinds for foil, braille and drilling | 0.4 | Custom kinds today. |
