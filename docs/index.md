@@ -1,0 +1,97 @@
+---
+description: "Landing page. What ODL is, a complete example with its flat layout, what the language covers, and where to go next."
+hide:
+  - navigation
+---
+
+<div class="odl-hero" markdown>
+
+<p class="odl-eyebrow">Open Dieline Language · Draft 0.1</p>
+
+# Dielines as Programs
+
+<p class="odl-lead">ODL is an open text language for packaging dielines. A program names
+the panels of a package, the fold lines between them, the cuts, creases and perforations
+in the board, the material, and how the flat blank folds into its shape.</p>
+
+[Write Your First Dieline](get-started/first-dieline.md){ .md-button .md-button--primary }
+[Read the Specification](reference/index.md){ .md-button }
+[For AI Agents](agents/index.md){ .md-button }
+
+</div>
+
+## A Complete Design
+
+A sleeve with a window, a tear line and its folding. Change `L`, `W`, `H` or the board
+and every panel follows.
+
+```odl
+--8<-- "examples/00-sleeve.odl"
+```
+
+<figure class="odl-figure" markdown>
+![Flat layout of the sleeve: four walls in a row, a glue flap, a window in the front and a tear line in the back](assets/figures/example-00-flat.svg)
+<figcaption>The flat blank this program describes. <span class="odl-legend-cut">Red</span>: cut.
+<span class="odl-legend-crease">Blue, dashed</span>: crease. Orange: perforation. Illustration drawn from the
+program's rules by hand; ODL has no reference processor yet.</figcaption>
+</figure>
+
+## What the Language Covers
+
+<div class="odl-cards" markdown>
+
+<div class="odl-card" markdown>
+### Parameters
+Typed inputs with units, ranges and defaults. Dependent sizes are expressions, so a
+change of size or board needs no redrawing.
+</div>
+
+<div class="odl-card" markdown>
+### Panels and Hinges
+Panels attach edge to edge. One statement gives a panel its position, its crease and
+its place in the fold graph.
+</div>
+
+<div class="odl-card" markdown>
+### Line Kinds
+Cut, crease, perforation, cut-crease and half cut, each with its own arguments. Nicks
+and annotation kinds for bleed, safety and glue areas.
+</div>
+
+<div class="odl-card" markdown>
+### Folding
+Steps, signed fold angles, and joins that state which faces end up together. A wrong
+seam is a failed check.
+</div>
+
+<div class="odl-card" markdown>
+### Verification
+`require` on inputs, built-in geometry rules, `check` on results, and a code for every
+error.
+</div>
+
+<div class="odl-card" markdown>
+### One Format
+Every program resolves to explicit geometry that is still valid ODL. Imported drawings
+become programs too.
+</div>
+
+</div>
+
+## Who It Is For
+
+| You are | Start here |
+|---|---|
+| A structural designer or CAD developer | [Your First Dieline](get-started/first-dieline.md), then [Core Concepts](get-started/concepts.md) |
+| Building a tool that reads or writes ODL | [Reference](reference/index.md) and the [Grammar](reference/grammar.md) |
+| An AI agent, or building one | [For AI Agents](agents/index.md) and the [Spec Card](agents/spec-card.md) |
+| Evaluating ODL as a format | [Design Rationale](project/design-rationale.md), [Known Issues](project/known-issues.md), [Roadmap](project/roadmap.md) |
+
+## Status
+
+ODL is a draft. The specification, the grammar, the schema and the examples exist. A
+reference processor does not: programs can be parsed today, not yet evaluated. The
+[Roadmap](project/roadmap.md) lists what comes next and the
+[Known Issues](project/known-issues.md) page lists what is wrong in this draft.
+
+ODL is published by Packative under the Apache License 2.0.

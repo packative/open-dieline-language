@@ -42,7 +42,7 @@ design rsc "Regular slotted container" {
     panel bottom[w]: flap = extend(flap, inset: slot / 2) on w.bottom
   }
 
-  check front.width == back.width "Opposite walls are equal"
+  check front.top.length == back.top.length "Opposite walls are equal"
   check bounds().width <= 2400mm "Blank fits the corrugator width"
 
   process {

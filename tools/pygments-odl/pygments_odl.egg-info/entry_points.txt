@@ -1,0 +1,2 @@
+[pygments.lexers]
+odl = pygments_odl:OdlLexer

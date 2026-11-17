@@ -1,0 +1,8 @@
+pyproject.toml
+pygments_odl/__init__.py
+pygments_odl.egg-info/PKG-INFO
+pygments_odl.egg-info/SOURCES.txt
+pygments_odl.egg-info/dependency_links.txt
+pygments_odl.egg-info/entry_points.txt
+pygments_odl.egg-info/requires.txt
+pygments_odl.egg-info/top_level.txt

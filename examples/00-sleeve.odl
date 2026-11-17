@@ -1,0 +1,32 @@
+odl 0.1
+
+# An open-ended sleeve: the smallest complete design.
+
+design sleeve "Open-ended sleeve" {
+  param L: length = 90mm in 30mm..300mm "Inner length"
+  param W: length = 30mm in 10mm..150mm "Inner width"
+  param H: length = 60mm in 20mm..300mm "Sleeve depth"
+
+  material board = folding_boxboard { caliper: 0.4mm  grain: x }
+  let t = board.caliper
+
+  panel front: wall = rect(L, H)
+  panel right: wall = extend(W) on front.right
+  panel back: wall = extend(L) on right.right
+  panel left: wall = extend(W - t) on back.right
+  panel glue_flap: glue = extend(12mm, taper: 10deg) on front.left
+
+  draw cut window in front = rect(L * 0.5, H * 0.5, round: 4mm, origin: center) at front.center
+  draw perf(cut: 3mm, tie: 1mm) tear_line in back = path {
+    move back.base @ 50%
+    line to back.outer @ 50%
+  }
+
+  folding erect {
+    base: front
+    step "Form the sleeve" {
+      fold right, back, left, glue_flap to 90deg
+    }
+    join glue seam: glue_flap.outside to left.inside
+  }
+}

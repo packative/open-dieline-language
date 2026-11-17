@@ -1,7 +1,7 @@
 odl 0.1
 
 # A straight tuck end folding carton with a reusable closure component,
-# a window, a hang hole and an optional tear-open perforation.
+# a window, vent holes and an optional tear-open perforation.
 
 component tuck_closure(depth: length, tuck: length = 15mm, corner: length = 3mm) on edge {
   panel lid: closure = extend(depth) on edge
@@ -52,13 +52,15 @@ design tuck_end "Straight tuck end carton" {
   if opening == tear {
     # a perforated line across the front: the consumer tears the top away
     draw perf(cut: 3mm, tie: 1mm) tear_line in front = path {
-      move (0mm, H - 25mm)
-      line to (L, H - 25mm)
+      move (0mm, H - 15mm)
+      line to (L, H - 15mm)
     }
     # a half cut from the outside lets the back panel hinge open cleanly
+    # `back` is an attached panel: its x axis runs down its hinge from the top,
+    # its y axis away from `right`. This is the same height as the tear line.
     draw half_cut(side: outside, depth: 50%) relief in back = path {
-      move (0mm, H - 25mm)
-      line to (L, H - 25mm)
+      move (15mm, 0mm)
+      line to (15mm, L)
     }
   }
 

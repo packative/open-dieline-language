@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-17.4 -17.4 1078.8 393.8" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif" role="img">
+<path d="M35.00,257.50 L338.00,257.50 L338.00,101.50 L35.00,101.50 L35.00,257.50Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="2.01" stroke-linejoin="round"/>
+<path d="M338.00,101.50 L338.00,257.50 L541.00,257.50 L541.00,101.50 L338.00,101.50Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="2.01" stroke-linejoin="round"/>
+<path d="M541.00,101.50 L541.00,257.50 L844.00,257.50 L844.00,101.50 L541.00,101.50Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="2.01" stroke-linejoin="round"/>
+<path d="M844.00,101.50 L844.00,257.50 L1044.00,257.50 L1044.00,101.50 L844.00,101.50Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="2.01" stroke-linejoin="round"/>
+<path d="M35.00,257.50 L35.00,101.50 L0.00,110.88 L0.00,248.12 L35.00,257.50Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="2.01" stroke-linejoin="round"/>
+<path d="M38.00,101.50 L335.00,101.50 L335.00,0.00 L38.00,0.00 L38.00,101.50Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="2.01" stroke-linejoin="round"/>
+<path d="M335.00,257.50 L38.00,257.50 L38.00,359.00 L335.00,359.00 L335.00,257.50Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="2.01" stroke-linejoin="round"/>
+<path d="M341.00,101.50 L538.00,101.50 L538.00,0.00 L341.00,0.00 L341.00,101.50Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="2.01" stroke-linejoin="round"/>
+<path d="M538.00,257.50 L341.00,257.50 L341.00,359.00 L538.00,359.00 L538.00,257.50Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="2.01" stroke-linejoin="round"/>
+<path d="M544.00,101.50 L841.00,101.50 L841.00,0.00 L544.00,0.00 L544.00,101.50Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="2.01" stroke-linejoin="round"/>
+<path d="M841.00,257.50 L544.00,257.50 L544.00,359.00 L841.00,359.00 L841.00,257.50Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="2.01" stroke-linejoin="round"/>
+<path d="M847.00,101.50 L1041.00,101.50 L1041.00,0.00 L847.00,0.00 L847.00,101.50Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="2.01" stroke-linejoin="round"/>
+<path d="M1041.00,257.50 L847.00,257.50 L847.00,359.00 L1041.00,359.00 L1041.00,257.50Z" fill="#f5f0ff" fill-rule="evenodd" stroke="#dc2626" stroke-width="2.01" stroke-linejoin="round"/>
+<polyline points="338.00,257.50 338.00,101.50" fill="none" stroke="#f5f0ff" stroke-width="4.82"/>
+<polyline points="338.00,257.50 338.00,101.50" fill="none" stroke="#2f6bff" stroke-width="2.01" stroke-dasharray="10.05 6.03"/>
+<polyline points="541.00,257.50 541.00,101.50" fill="none" stroke="#f5f0ff" stroke-width="4.82"/>
+<polyline points="541.00,257.50 541.00,101.50" fill="none" stroke="#2f6bff" stroke-width="2.01" stroke-dasharray="10.05 6.03"/>
+<polyline points="844.00,257.50 844.00,101.50" fill="none" stroke="#f5f0ff" stroke-width="4.82"/>
+<polyline points="844.00,257.50 844.00,101.50" fill="none" stroke="#2f6bff" stroke-width="2.01" stroke-dasharray="10.05 6.03"/>
+<polyline points="35.00,101.50 35.00,257.50" fill="none" stroke="#f5f0ff" stroke-width="4.82"/>
+<polyline points="35.00,101.50 35.00,257.50" fill="none" stroke="#2f6bff" stroke-width="2.01" stroke-dasharray="10.05 6.03"/>
+<polyline points="338.00,101.50 35.00,101.50" fill="none" stroke="#f5f0ff" stroke-width="4.82"/>
+<polyline points="338.00,101.50 35.00,101.50" fill="none" stroke="#2f6bff" stroke-width="2.01" stroke-dasharray="10.05 6.03"/>
+<polyline points="35.00,257.50 338.00,257.50" fill="none" stroke="#f5f0ff" stroke-width="4.82"/>
+<polyline points="35.00,257.50 338.00,257.50" fill="none" stroke="#2f6bff" stroke-width="2.01" stroke-dasharray="10.05 6.03"/>
+<polyline points="541.00,101.50 338.00,101.50" fill="none" stroke="#f5f0ff" stroke-width="4.82"/>
+<polyline points="541.00,101.50 338.00,101.50" fill="none" stroke="#2f6bff" stroke-width="2.01" stroke-dasharray="10.05 6.03"/>
+<polyline points="338.00,257.50 541.00,257.50" fill="none" stroke="#f5f0ff" stroke-width="4.82"/>
+<polyline points="338.00,257.50 541.00,257.50" fill="none" stroke="#2f6bff" stroke-width="2.01" stroke-dasharray="10.05 6.03"/>
+<polyline points="844.00,101.50 541.00,101.50" fill="none" stroke="#f5f0ff" stroke-width="4.82"/>
+<polyline points="844.00,101.50 541.00,101.50" fill="none" stroke="#2f6bff" stroke-width="2.01" stroke-dasharray="10.05 6.03"/>
+<polyline points="541.00,257.50 844.00,257.50" fill="none" stroke="#f5f0ff" stroke-width="4.82"/>
+<polyline points="541.00,257.50 844.00,257.50" fill="none" stroke="#2f6bff" stroke-width="2.01" stroke-dasharray="10.05 6.03"/>
+<polyline points="1044.00,101.50 844.00,101.50" fill="none" stroke="#f5f0ff" stroke-width="4.82"/>
+<polyline points="1044.00,101.50 844.00,101.50" fill="none" stroke="#2f6bff" stroke-width="2.01" stroke-dasharray="10.05 6.03"/>
+<polyline points="844.00,257.50 1044.00,257.50" fill="none" stroke="#f5f0ff" stroke-width="4.82"/>
+<polyline points="844.00,257.50 1044.00,257.50" fill="none" stroke="#2f6bff" stroke-width="2.01" stroke-dasharray="10.05 6.03"/>
+<text x="186.5" y="179.5" font-size="24.9" text-anchor="middle" dominant-baseline="central" fill="#5b03af">front</text>
+<text x="439.5" y="179.5" font-size="24.9" text-anchor="middle" dominant-baseline="central" fill="#5b03af">right</text>
+<text x="692.5" y="179.5" font-size="24.9" text-anchor="middle" dominant-baseline="central" fill="#5b03af">back</text>
+<text x="944.0" y="179.5" font-size="24.9" text-anchor="middle" dominant-baseline="central" fill="#5b03af">left</text>
+<text x="17.9" y="179.5" font-size="19.2" text-anchor="middle" dominant-baseline="central" fill="#5b03af" transform="rotate(-90 17.9 179.5)">glue_flap</text>
+<text x="186.5" y="50.8" font-size="24.9" text-anchor="middle" dominant-baseline="central" fill="#5b03af">top[front]</text>
+<text x="186.5" y="308.2" font-size="24.9" text-anchor="middle" dominant-baseline="central" fill="#5b03af">bottom[front]</text>
+<text x="439.5" y="50.8" font-size="24.9" text-anchor="middle" dominant-baseline="central" fill="#5b03af">top[right]</text>
+<text x="439.5" y="308.2" font-size="23.4" text-anchor="middle" dominant-baseline="central" fill="#5b03af">bottom[right]</text>
+<text x="692.5" y="50.8" font-size="24.9" text-anchor="middle" dominant-baseline="central" fill="#5b03af">top[back]</text>
+<text x="692.5" y="308.2" font-size="24.9" text-anchor="middle" dominant-baseline="central" fill="#5b03af">bottom[back]</text>
+<text x="944.0" y="50.8" font-size="24.9" text-anchor="middle" dominant-baseline="central" fill="#5b03af">top[left]</text>
+<text x="944.0" y="308.2" font-size="24.9" text-anchor="middle" dominant-baseline="central" fill="#5b03af">bottom[left]</text>
+</svg>

@@ -27,8 +27,8 @@ design sleeve "Open-ended sleeve" {
 
   draw cut window in front = rect(L * 0.5, H * 0.5, round: 4mm, origin: center) at front.center
   draw perf(cut: 3mm, tie: 1mm) tear_line in back = path {
-    move (back.width / 2, 0mm)
-    line to (back.width / 2, H)
+    move back.base @ 50%
+    line to back.outer @ 50%
   }
 
   folding erect {
@@ -57,20 +57,25 @@ design sleeve "Open-ended sleeve" {
 
 | Path | Content |
 |---|---|
-| [`spec/`](spec/00-overview.md) | The language specification, chapters 0 to 12 |
+| [`docs/`](docs/index.md) | The documentation site: guides, examples, reference, pages for AI agents |
+| [`docs/spec/`](docs/spec/00-overview.md) | The language specification, chapters 0 to 12 |
 | [`grammar/odl.lark`](grammar/odl.lark) | The normative grammar (LALR(1)) |
 | [`schema/`](schema/odl-resolved.schema.json) | JSON Schema of the resolved dieline |
 | [`examples/`](examples) | Complete programs |
 | [`tests/invalid/`](tests/invalid) | Programs the grammar must reject |
-| [`docs/design-rationale.md`](docs/design-rationale.md) | Why the language looks the way it does |
-| [`tools/check.py`](tools/check.py) | Parses every example and every code block of the specification |
+| [`mkdocs.yml`](mkdocs.yml), [`tools/docs_hooks.py`](tools/docs_hooks.py) | Site build; writes `llms.txt`, `llms-full.txt` and a Markdown copy of every page |
+| [`AGENTS.md`](AGENTS.md) | Entry point for AI agents working with ODL or in this repository |
+| [`tools/check.py`](tools/check.py) | Parses every example and every code block of the documentation |
 
-## Check the grammar against the examples
+## Build and check
 
 ```sh
 pip install -r tools/requirements.txt
-python tools/check.py
+python tools/check.py        # grammar against examples and documentation
+mkdocs serve                 # documentation at http://localhost:8000
 ```
+
+The site is published with GitHub Pages by `.github/workflows/docs.yml`.
 
 ## License
 

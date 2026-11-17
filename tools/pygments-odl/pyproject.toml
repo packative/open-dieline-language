@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pygments-odl"
+version = "0.1.0"
+description = "Pygments lexer for ODL, the Open Dieline Language"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+dependencies = ["pygments>=2.15"]
+
+[project.entry-points."pygments.lexers"]
+odl = "pygments_odl:OdlLexer"
+
+[tool.setuptools]
+packages = ["pygments_odl"]

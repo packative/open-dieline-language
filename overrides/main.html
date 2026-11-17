@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  {{ super() }}
+  {# Machine-readable entry points for AI agents #}
+  <link rel="alternate" type="text/markdown" title="This page as Markdown" href="{{ page.canonical_url }}index.md">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="{{ config.site_url }}llms.txt">
+  <link rel="alternate" type="text/plain" title="Full documentation as one file" href="{{ config.site_url }}llms-full.txt">
+{% endblock %}

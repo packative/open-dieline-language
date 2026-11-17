@@ -9,7 +9,7 @@ The language is a draft. Until 1.0, any part of it may change.
 2. For a change to syntax or semantics, add a proposal under `proposals/NNNN-title.md`:
    motivation, the change to the grammar and to the chapters, examples before and after,
    and what it breaks.
-3. A change to the language always updates, in one pull request: the chapter in `spec/`,
+3. A change to the language always updates, in one pull request: the chapter in `docs/spec/`,
    `grammar/odl.lark` if syntax changes, at least one example or code block that uses
    it, a negative sample in `tests/invalid/` if it adds a rule the grammar enforces, and
    `CHANGELOG.md`.
@@ -17,10 +17,18 @@ The language is a draft. Until 1.0, any part of it may change.
 ## Rules for the specification
 
 - The grammar file is normative for syntax; the chapters are normative for meaning.
-- Every `odl` code block in `spec/` and `README.md` must parse. `python tools/check.py`
+- Every `odl` code block in `docs/` and `README.md` must parse. `python tools/check.py`
   verifies this and runs in CI.
 - Use the terms of chapter 0.5. One term per concept.
 - State requirements with MUST, SHOULD and MAY. Give every new error a code in chapter 12.
+
+## Rules for the documentation
+
+- Every page starts with a `description` in its front matter: one sentence that says
+  what the page answers. It becomes the page's entry in `llms.txt`; the build fails
+  without it.
+- Complete programs live in `examples/` and are included into pages, never copied.
+- Write for a reader who arrives at the page alone, from a search or from an agent.
 
 ## License of contributions
 

@@ -3,7 +3,8 @@
 
 - every file in examples/ must parse;
 - every file in tests/invalid/ must be rejected;
-- every ```odl block in spec/ and README.md must parse, as a file or as a fragment.
+- every ```odl block in docs/ and README.md must parse, as a file or as a fragment
+  (blocks that only include a file with a snippet line are skipped: the file is checked).
 
 Usage: python tools/check.py      (exit code 0 when everything behaves as expected)
 """
@@ -52,9 +53,9 @@ def main() -> int:
         print(f"{'rejected' if err else 'FAIL    '} {path.relative_to(ROOT)}"
               + ("" if err else " (accepted, must be rejected)"))
 
-    docs = sorted((ROOT / "spec").glob("*.md")) + [ROOT / "README.md"]
+    docs = sorted((ROOT / "docs").rglob("*.md")) + [ROOT / "README.md"]
     for path in docs:
-        blocks = FENCE.findall(path.read_text(encoding="utf-8"))
+        blocks = [b for b in FENCE.findall(path.read_text(encoding="utf-8")) if "--8<--" not in b]
         bad = []
         for number, block in enumerate(blocks, 1):
             errors = [parses(parser, w.format(block)) for w in WRAPPERS]

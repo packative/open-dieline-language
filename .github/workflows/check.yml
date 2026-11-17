@@ -12,3 +12,4 @@ jobs:
           python-version: "3.12"
       - run: pip install -r tools/requirements.txt
       - run: python tools/check.py
+      - run: mkdocs build --strict

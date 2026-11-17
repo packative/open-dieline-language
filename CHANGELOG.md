@@ -17,3 +17,8 @@ First draft of the language.
 - Loops over lists of panels, with entity-indexed names (`top[front]`).
 - Placement rules for every `fit` relation; layout rule for dashed line kinds.
 - Normative Lark grammar, five examples, negative samples and a grammar check.
+- Documentation site (MkDocs, Packative brand theme) published with GitHub Pages:
+  tutorial, concepts, cookbook, folding guide, example pages with flat layouts,
+  reference, known issues, FAQ.
+- For AI agents: `llms.txt`, `llms-full.txt`, a Markdown copy of every page, a spec card
+  sized for a prompt, and `AGENTS.md`.
