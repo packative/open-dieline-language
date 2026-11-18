@@ -83,13 +83,11 @@ processor produces the same cuts:
 | A hinge (`on ... as`, `hinge ... as`, `split ... as`) | every kind that can be a hinge (E231 otherwise) | `crease` |
 | `draw` (7.1) | any kind | none; the kind is required |
 
-`emboss`, `braille` and `foil` are drawn as closed shapes only, and `drill` as a circle
-only (E231 otherwise). `braille` and `foil` do not cut: they change no outline and make
-no hole. A `drill` circle removes material like a closed `cut` shape: it makes a hole in
+`emboss` and `braille` are drawn as closed shapes only, and `drill` as a circle only
+(E231 otherwise). `braille` does not cut: it changes no outline and makes no hole. A `drill` circle removes material like a closed `cut` shape: it makes a hole in
 the panel, and a hinge MUST NOT pass through it (E304).
 
 ```odl
-draw foil(method: hot) logo_area in front = rect(40mm, 12mm, origin: center) at front.center
 draw braille name_area in front = rect(50mm, 14mm) at (10mm, 8mm)
 draw drill hang_hole in header = circle(6mm) at header.center
 ```
@@ -108,24 +106,22 @@ A line of a hinge-capable kind drawn with `draw` inside a panel is not a hinge. 
 stays rigid. Typical uses are a tear line (`perf`) and a relief score (`half_cut`). To
 make a panel fold along a line, use `split` (5.6).
 
-## 6.3 Print and annotation kinds
+## 6.3 Marking and annotation kinds
 
 These kinds carry information and are never tooled. Each kind belongs to a **class**,
 which exporters use to choose a layer.
 
 | Kind | Class | Meaning |
 |---|---|---|
-| `bleed` | print | Outline of the print bleed area. |
-| `safety` | print | Outline of the area that text and marks must stay inside. |
-| `glue_area` | print | Area where adhesive is applied. Argument `face`: `inside` or `outside`. |
-| `varnish_free` | print | Area kept free of coating, usually under a glue area. Argument `face`. |
-| `foil` | print | Area that receives foil. Arguments `method`: `hot` (default) or `cold`; `face`: `inside` or `outside` (default). |
-| `registration` | print | A registration mark for print-to-cut alignment. |
-| `grain_mark` | print | A drawn symbol for the grain or flute direction. The direction itself is the material's `grain` (4.2). |
+| `glue_area` | marking | Area where adhesive is applied. Argument `face`: `inside` or `outside`. |
+| `grain_mark` | marking | A drawn symbol for the grain or flute direction. The direction itself is the material's `grain` (4.2). |
 | `annotation` | annotation | Any note or outline for people. |
 | `construction` | annotation | Helper geometry; not exported to manufacturing files. |
 
-Tooling kinds are of class `tooling`. Text is written with the `text` statement (7.2).
+Tooling kinds are of class `tooling`. Print and finishing areas (bleed, safety margin,
+varnish, foil, registration marks) are not kinds of the language: they are derived from
+the cut outline by the system that prepares the print (0.3). A design that must carry
+one uses a custom kind (6.5). Text is written with the `text` statement (7.2).
 
 ## 6.4 Bridges and nicks
 

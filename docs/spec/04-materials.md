@@ -1,5 +1,5 @@
 ---
-description: "Material classes and attributes (caliper, grain, bend radius) and how expressions use them for board allowances."
+description: "Materials: the board values a dieline depends on (caliper, grain, bend radius, allowances), how expressions use them, and how a CAD system supplies them."
 ---
 
 # 4. Materials
@@ -17,20 +17,18 @@ material board = corrugated {
 }
 ```
 
-The first name is how the program refers to the material. The second is its class.
+The first name is how the program refers to the material. The second is a **label** for
+the kind of board, a word of the author's choice (`corrugated`, `carton`, `greyboard`).
+The language attaches no meaning to it; it is carried to the resolved dieline.
 
-## 4.1 Classes
+A material holds the values of the board that the geometry depends on. Which board is
+used is decided outside the program: the values written here are defaults, and the
+system that evaluates the design may supply others (4.5).
 
-| Class | Meaning |
-|---|---|
-| `folding_boxboard` | Coated carton board for folding cartons. |
-| `solid_board` | Solid fibre board, greyboard, chipboard. |
-| `corrugated` | Corrugated board; give `flute` and `walls`. |
-| `paper` | Paper for wraps, liners and labels. |
-| `plastic` | Plastic sheet (PET, PP). |
-| `other` | Anything else. |
+## 4.1 Labels
 
-A processor MUST accept an unknown class with a warning (W401) and treat it as `other`.
+There is no fixed list of labels and no check on them. Catalogues of boards, papers and
+their trade names belong to the systems that use ODL.
 
 ## 4.2 Attributes
 
@@ -38,16 +36,12 @@ A processor MUST accept an unknown class with a warning (W401) and treat it as `
 |---|---|---|---|
 | `caliper` | length | required | Board thickness. |
 | `grain` | `x`, `y`, `none` | `none` | The direction the board is stiffer along, as an axis of the piece frame: the machine direction of paperboard, the direction of the flutes of corrugated board. |
-| `bend_radius` | length | by class | Inner radius of a 90° fold (9.4). Defaults: carton and paper 0.5 × caliper, single-wall corrugated 1 × caliper, double-wall 1.25 × caliper. |
+| `bend_radius` | length | by `walls` | Inner radius of a 90° fold (9.4). Defaults: 0.5 × caliper without `flute`; with `flute`, 1 × caliper for one wall and 1.25 × caliper for more. |
 | `flute` | string | none | Flute profile of corrugated board: `"E"`, `"B"`, `"C"`, `"BC"`, ... |
 | `walls` | int | 1 | Number of fluted layers of corrugated board. |
 | `inside_loss` | length | none | How much shorter than the crease-to-crease size the inside of a folded panel is, per 90° fold. |
 | `outside_gain` | length | none | How much longer than the crease-to-crease size the outside of a folded panel is, per 90° fold. |
 | `ref` | string | none | Code of this board in an external board table. |
-| `grammage` | number | none | Mass per area in g/m². |
-| `stiffness_md`, `stiffness_cd` | number | none | Bending stiffness along and across the grain, in mN·m. |
-| `outside`, `inside` | string | none | Surface of each face: `"kraft"`, `"white"`, `"coated"`, ... |
-| `name` | string | none | Trade name or grade. |
 
 Other keys are passed through to the resolved dieline unchanged.
 
@@ -75,3 +69,19 @@ state its own `grain_axis` (2.5). Checks may use it:
 ```odl
 check board.grain == y "Flutes must run vertically in the walls"
 ```
+
+## 4.5 Binding a material
+
+The values of a material are inputs of an evaluation, like parameters (3.3). A processor
+MUST let its caller supply any attribute of any material of a design, addressed as
+`<material>.<key>`: `board.caliper`, `board.grain`. A supplied value replaces the one
+the program states, before anything else is evaluated (11.1).
+
+- A supplied value has the type of the attribute (E201).
+- `caliper` MUST be known after binding: stated in the program or supplied (E204).
+- A program SHOULD state the values it was designed with, so that it evaluates alone.
+- A `require` may limit the boards a design accepts:
+  `require board.caliper <= 3mm "Not for double-wall board"`.
+
+The resolved dieline records the values that were used.
+

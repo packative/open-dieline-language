@@ -83,8 +83,10 @@ Tools that compare, store or learn from dielines then deal with one format.
 
 ## What was left out on purpose
 
-- **Artwork.** Print content belongs to graphic tools; ODL marks bleed, safety and
-  glue areas.
+- **Artwork, print and finishing.** They belong to graphic and prepress tools, which
+  derive bleed and safety margins from the cut outline. ODL marks glue areas only.
+- **Board catalogues.** A program states the board values its geometry needs; the
+  system that evaluates it supplies the board.
 - **Imposition.** Nesting blanks on a sheet is a production decision per job.
 - **User-defined functions.** Components cover reuse of geometry; expressions stay
   simple enough to check dimensions statically.

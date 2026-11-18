@@ -189,7 +189,7 @@ Draw the board. The wrap is derived from it: same panels, a turn-in on every fre
 mitred corners.
 
 ```odl
-piece board of greyboard {
+piece board {
   panel top = rect(L, W)
   panel front: wall = extend(H) on top.bottom as score
   panel back: wall = extend(H) on top.top as score
@@ -197,7 +197,7 @@ piece board of greyboard {
   panel right: wall = extend(H) on top.right as score
 }
 
-wrap cover of art_paper on board {
+wrap cover on board {
   face: outside
   turn_in: 15mm
   corner: mitre
@@ -253,10 +253,9 @@ component euro_hole(target: panel, width: length = 32mm) {
 use hang: euro_hole(header)
 ```
 
-## Foil, Braille and a Drilled Hole
+## Braille and a Drilled Hole
 
 ```odl
-draw foil(method: hot) logo_area in front = rect(40mm, 12mm, origin: center) at front.center
 draw braille name_area in front = rect(50mm, 14mm) at (10mm, 8mm)
 draw drill hang_hole in header = circle(6mm) at header.center
 check min_gap(braille, fold_line) >= 8mm "Braille stays clear of the creases"

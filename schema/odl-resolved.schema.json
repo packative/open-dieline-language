@@ -269,7 +269,7 @@
         "class": {
           "enum": [
             "tooling",
-            "print",
+            "marking",
             "annotation"
           ]
         }

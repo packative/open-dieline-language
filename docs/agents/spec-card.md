@@ -54,8 +54,7 @@ design NAME "Title" {
 | Table | `table NAME { key_a: { x: 1mm }  key_b: { x: 2mm } }`, read as `NAME[enum_value].x` |
 | Types | `length angle time number int bool string enum(a "Label A", b)` |
 | Value | `let NAME = EXPR` |
-| Material | `material NAME = CLASS { caliper: 3mm  grain: x }` |
-| Classes | `folding_boxboard solid_board corrugated paper plastic other` |
+| Material | `material NAME = LABEL { caliper: 3mm  grain: x }`. LABEL is any word. The values are defaults: the system that evaluates the design may supply `NAME.caliper` and the others. No print areas (bleed, safety, varnish, foil) exist in the language |
 | Piece | `piece NAME ["Title"] [of MATERIAL] { count: 1  grain_axis: y  ... }` (optional when there is one blank) |
 | Free panel | `panel NAME[: ROLE] = SHAPE [at (x, y)] [rotate ANGLE] [mirrored]` |
 | Attached panel | `panel NAME[: ROLE] = SHAPE on EDGE [from A to B] [as KIND]` |
@@ -67,7 +66,7 @@ design NAME "Title" {
 | Group, mirror | `group G { ... }` then `mirror H: G about axis(POINT, 90deg)`; entities are `G.name`, `H.name` |
 | Nick | `nick EDGE @ 50% { width: 0.4mm }` |
 | Loop | `for i in 0..3 { ... }` or `for w in [front, back] { ... }`; names in the body take an index: `flap[w]` |
-| Wrap | `wrap NAME of MATERIAL on PIECE { face: outside  turn_in: 15mm  corner: mitre }`: the sheet glued onto a board piece, derived from it, with turn-ins on its free edges. Panels are `NAME.<panel>`, turn-ins `<edge>.turn_in` |
+| Wrap | `wrap NAME on PIECE { face: outside  turn_in: 15mm  corner: mitre }`: the sheet glued onto a board piece, derived from it, with turn-ins on its free edges. Panels are `NAME.<panel>`, turn-ins `<edge>.turn_in` |
 | Condition | `if COND { ... } else { ... }`. Directly in a design a block may hold `piece` blocks instead of geometry, so an option adds or removes a blank |
 | Component | `component NAME(p: length = 5mm) on edge { ... export a, b }` then `use INST: NAME(args) on EDGE`. Without `on`: `use INST: NAME(args) [at POINT]`. Add `mirrored` to reflect the instance. Parts are `INST.a` |
 | Checks | `require COND "msg"` (inputs), `check COND "msg"` (result) |
@@ -126,7 +125,7 @@ Prefer selectors to numbers: `at front.center`, `at lid.outer @ 50%`.
 | `braille` | closed shapes only; `side: inside`, `height` |
 | `drill` | a circle only; makes a hole |
 | any tooling kind | `rule: 0.71mm`, `tool: "id"` |
-| print | `bleed safety glue_area varnish_free registration grain_mark`, `foil(method: hot\|cold)` on closed shapes |
+| marking | `glue_area grain_mark` |
 | annotation | `annotation construction` |
 | custom | `x_NAME(action: cutting\|partial\|pressing\|none, fold: false)` |
 

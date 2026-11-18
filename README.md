@@ -109,13 +109,14 @@ Every drawing above comes from a complete program in [`examples/`](examples).
 |---|---|
 | **Parameters** | Typed, with units, ranges, defaults and labels in several languages; roles and groups; tables; outputs |
 | **Structure** | Named panels attached edge to edge or to part of an edge; fillets; groups and mirror; loops; reusable components |
-| **Line kinds** | `cut`, `crease`, `score`, `perf`, `perf_crease`, `half_cut`, `kiss_cut`, `emboss`, each with its arguments; bridges and nicks; print and annotation kinds; custom kinds |
-| **Material** | Class, caliper, grain or flute direction, bend radius; usable in expressions |
+| **Line kinds** | `cut`, `crease`, `score`, `perf`, `perf_crease`, `half_cut`, `kiss_cut`, `emboss`, each with its arguments; `braille`, `drill`; bridges and nicks; glue areas and annotation kinds; custom kinds |
+| **Material** | The board values the geometry depends on: caliper, grain, bend radius, allowances. Usable in expressions, supplied by the CAD system |
 | **Folding** | Named foldings with steps and signed angles; curved creases; joins between faces, between edges, and of a tab through a slot; fits between pieces |
 | **Verification** | `require` on inputs, built-in geometry rules, `check` on results, checkable joins; every problem has a code |
 | **Output** | A resolved dieline as JSON with a published schema, and a solved profile that is itself ODL |
 
-Out of scope by decision: sheet layout and 3D rendering. A CAD system that reads ODL
+Out of scope by decision: sheet layout, 3D rendering, print and finishing areas, and
+board catalogues. A CAD system that reads ODL
 does those itself.
 
 ## Quick start

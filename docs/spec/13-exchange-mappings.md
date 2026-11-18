@@ -42,17 +42,13 @@ unchanged.
 | `perf_crease(side: inside)` | ReverseCuttingCreasing |
 | `emboss` | Embossing |
 | `braille` | Braille |
-| `foil(method: hot)` | FoilStamping |
-| `foil(method: cold)` | ColdFoilStamping |
 | `drill` | Drilling |
 | `glue_area` | Gluing |
-| `bleed` | Bleed |
-| `varnish_free` | The inverse of the varnish group: the area the varnish leaves out |
 | `text`, `annotation` | Legend |
 | `dimension` | Dimensions |
 
 No confirmed counterpart: `perf` (written as Cutting after expansion into individual
-cuts), `kiss_cut`, `safety`, `registration`, `construction`.
+cuts), `kiss_cut`, `construction`.
 
 Processing steps with no ODL kind in this draft: Drilling, FoilStamping, ColdFoilStamping,
 Braille, Positions, White. An importer keeps them as custom kinds (6.5).
@@ -69,7 +65,7 @@ CFF2 numbers its line types, and sites commonly remap them. The usual assignment
 | `score`, `half_cut` | 4, score |
 | `perf(pattern: zipper)` | 41, zipper |
 | `perf_crease` | 42, cut-crease |
-| annotation and print classes | auxiliary lines |
+| annotation and marking classes | auxiliary lines |
 
 CFF2 carries, per line, a rule thickness and bridges as a count and a width. They map to
 the `rule`, `bridges` and `bridge_width` arguments (6.1). CFF2 has lines and arcs only: a
@@ -79,7 +75,7 @@ Bézier segment is written as arcs fitted within the drawing `tolerance`.
 
 DXF has no line-type semantics. An exporter writes one layer per kind, named after the
 kind (`CUT`, `CREASE`, `SCORE`, `PERF`, `PERF_CREASE`, `HALF_CUT`, `KISS_CUT`, `EMBOSS`,
-and the print and annotation kinds in upper case), with reverse variants suffixed
+and the marking and annotation kinds in upper case), with reverse variants suffixed
 `_REVERSE`. An importer reads layers by a mapping table supplied with the file; ODL
 defines no meaning for layer names or colours of other systems.
 

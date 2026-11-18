@@ -47,7 +47,7 @@ type: any_name ["(" enum_item ("," enum_item)* ")"]     // "panel" and "material
 enum_item: NAME lstring?
 
 piece: "piece" NAME lstring? ["of" NAME] "{" (geom_stmt | attr)* "}"
-wrap: "wrap" NAME lstring? "of" NAME "on" NAME "{" (geom_stmt | attr)* "}"     // a piece derived from another (5.12)
+wrap: "wrap" NAME lstring? ["of" NAME] "on" NAME "{" (geom_stmt | attr)* "}"     // a piece derived from another (5.12)
 
 // ---- geometry statements ---------------------------------------------------
 

@@ -484,15 +484,16 @@ nested in it.
 ## 5.12 Wraps
 
 ```
-wrap = "wrap" NAME [ string ] "of" NAME "on" NAME "{" { NAME ":" value | geometry-statement } "}"
+wrap = "wrap" NAME [ string ] [ "of" NAME ] "on" NAME "{" { NAME ":" value | geometry-statement } "}"
 ```
 
 A wrap is a piece (2.5) whose panels are derived from another piece: the sheet that is
-glued onto a board, as on a rigid box. `of` names its material, `on` the **covered
-piece**, which MUST be declared earlier and MUST NOT be a wrap itself (E314).
+glued onto a board, as on a rigid box. `on` names the **covered piece**, which MUST be declared earlier and MUST NOT be a wrap itself (E314). `of` MAY name a
+material for the sheet; without it the wrap has none, and nothing in its geometry needs
+one.
 
 ```odl
-wrap cover of art_paper on board {
+wrap cover on board {
   face: outside
   turn_in: 15mm
   corner: mitre
