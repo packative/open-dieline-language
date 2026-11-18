@@ -185,4 +185,4 @@ then open an issue or add a file to [`proposals/`](proposals).
 
 ## License
 
-Apache License 2.0. Copyright 2026 PROVOTIVE CO., LTD. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
