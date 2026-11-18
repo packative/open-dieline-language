@@ -121,8 +121,6 @@ Prefer selectors to numbers: `at front.center`, `at lid.outer @ 50%`.
 | `perf_crease` | `cut`, `crease` (or the process values) |
 | `half_cut` | `side: inside\|outside`, `depth: 50%` |
 | `kiss_cut` | `side` |
-| `braille` | closed shapes only; `side: inside`, `height` |
-| `drill` | a circle only; makes a hole |
 | any tooling kind | `rule: 0.71mm`, `tool: "id"` |
 | marking | `glue_area grain_mark` |
 | annotation | `annotation construction` |

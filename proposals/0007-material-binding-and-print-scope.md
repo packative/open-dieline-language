@@ -37,7 +37,7 @@ Kinds and attribute keys are words, not grammar, so removing them changes no rul
 | Chapter | Change |
 |---|---|
 | 4 Materials | The second name of a material is a free label. 4.1 loses its class list and W401. Catalogue attributes leave the table. New 4.5: binding a material from outside |
-| 6.1, 6.3 | `bleed`, `safety`, `varnish_free`, `registration`, `foil` and `emboss` are removed. The class `print` becomes `marking` and holds `glue_area` and `grain_mark` |
+| 6.1, 6.3 | `bleed`, `safety`, `varnish_free`, `registration`, `foil`, `emboss`, `braille` and `drill` are removed. The class `print` becomes `marking` and holds `glue_area` and `grain_mark` |
 | 10 Process | The keys `bleed`, `safety` and `print_face` are removed |
 | 0.3 Scope | Print, finishing and board catalogues are listed as outside the language |
 | 5.12 Wraps | `of` is optional |
@@ -54,7 +54,7 @@ Rules of the new section 4.5:
 - A program SHOULD state the values it was designed with, so that it evaluates alone.
 
 Kept, because they are structure or tooling: `glue_area` (where the blank is glued),
-`grain_mark`, `braille`, `drill`, `text`, `dimension`, and the tooling keys of
+`grain_mark`, `text`, `dimension`, and the tooling keys of
 `process` (rule, crease width, nicks, tolerance).
 
 ## Examples before and after
@@ -117,8 +117,8 @@ the system that prepares the print.
 
 ## What it breaks
 
-- A program that draws `bleed`, `safety`, `varnish_free`, `registration`, `foil` or
-  `emboss` is rejected (E230). It uses a custom kind (`x_bleed`, `x_emboss`) or drops
+- A program that draws `bleed`, `safety`, `varnish_free`, `registration`, `foil`,
+  `emboss`, `braille` or `drill` is rejected (E230). It uses a custom kind (`x_bleed`, `x_emboss`) or drops
   the line.
 - The process keys `bleed`, `safety` and `print_face` lose their meaning; like any
   unknown key they are passed through unchanged.
@@ -139,6 +139,10 @@ the system that prepares the print.
 1. Should the label of a material be dropped from the syntax altogether
    (`material board { caliper: 0.4mm }`)? It would change every existing program.
 
-Settled after acceptance: `emboss` follows the print kinds out. It is a decorative
-finishing step placed by the artwork. `braille` stays: it is regulated, its tool sits in
-the die, and it must keep clear of creases, which a `check` can state.
+Settled after acceptance: `emboss`, `braille` and `drill` follow the print kinds out,
+and with them proposal 0004, which had added them. They are steps of their own, made
+with other tools than the die and placed by the artwork or the job. The rule is now
+simple: the language holds the lines the die cuts and creases, and where the blank is
+glued. A design that must carry another step uses a custom kind, which `min_gap`
+accepts like any other: `check min_gap(x_braille, fold_line) >= 8mm`. A hole is a closed
+`cut` shape, as before.

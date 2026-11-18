@@ -39,8 +39,7 @@ reads it.
 ## Which Line Types Does It Know?
 
 Cut, crease, score, perforation, cut-crease, half cut and kiss cut, with
-arguments such as cut and tie length, cut depth, rule thickness and bridges; braille
-and drilled holes; glue areas; and custom kinds, so a special rule of
+arguments such as cut and tie length, cut depth, rule thickness and bridges; glue areas; and custom kinds, so a special rule of
 another system passes through unchanged. See [Line Kinds](../spec/06-line-kinds.md).
 
 ## Why Should an AI Agent Write ODL Instead of Coordinates?
