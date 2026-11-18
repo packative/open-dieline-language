@@ -9,7 +9,8 @@ description: "Evaluation order, the resolved dieline and its JSON form, validity
 A processor evaluates a design for a set of parameter values in this order:
 
 1. **Parse** the file and its imports (errors E1xx).
-2. **Bind parameters**, in declaration order: each takes the supplied value or its
+2. **Bind materials and parameters**: supplied material values replace the stated
+   ones (4.5); then the parameters, in declaration order: each takes the supplied value or its
    default, and its range is checked (E201).
 3. **Solve**, at Level 3, when the design has free values: find their values so that
    every relation holds (8.4). Steps 4 and 7 are repeated as the search needs.

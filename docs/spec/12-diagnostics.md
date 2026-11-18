@@ -25,7 +25,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E220 | A selector matches nothing. |
 | E221 | A selector matches more than one thing. |
 | E230 | Unknown line kind, or an unknown argument of a kind. |
-| E231 | A kind is not allowed in its position: a kind that cannot fold on a hinge; `emboss`, `braille` or `foil` on an open line; `drill` on a shape that is not a circle. |
+| E231 | A kind is not allowed in its position: a kind that cannot fold on a hinge; `emboss` or `braille` on an open line; `drill` on a shape that is not a circle. |
 | E240 | A design exceeds a limit of the processor (11.1). |
 | E241 | A component uses itself, directly or through others. |
 | E242 | Two passes of a loop declare the same name. |
@@ -68,7 +68,6 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | W320 | A free outline segment has a kind other than `cut` or `untooled`. |
 | W314 | A turn-in of a wrap is deeper than the panel it folds onto. |
 | W321 | A drawn line of a folding kind crosses a `cut` line. |
-| W401 | Unknown material class. |
 | W410 | A folding names a panel or hinge that does not exist for the current parameter values. |
 | W420 | A hinge folds against the direction its kind is made for. |
 | W422 | Two panels pass through each other in the final state (Level 2). |

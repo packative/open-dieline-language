@@ -4,12 +4,13 @@ Status: accepted into draft 0.4. Where this text differs from the specification,
 specification holds. Differences: `corner` is `mitre` or `square`, there is no
 `library` corner; the outward shift of the wrap's hinges is the attribute `allowance`,
 by default one caliper of the covered board per fold, not half; a turn-in is reached as
-`<edge>.turn_in`; `turn_in` is not a reserved word. Several boards under one wrap stay
+`<edge>.turn_in`; `turn_in` is not a reserved word; the material of a wrap is optional
+(proposal 0007). Several boards under one wrap stay
 open.
 
 ## Motivation
 
-A rigid box is greyboard covered with a printed wrap. The wrap is larger than the board
+A rigid box is a board covered with a sheet, the wrap. The wrap is larger than the board
 by a turn-in on every free edge, and its corners are cut so the turn-ins do not overlap.
 In 0.3 the wrap is a second piece drawn by hand and placed with `fit wrap laminated_onto
 board` (9.7). Its size repeats the board's size plus allowances, and nothing ties the
@@ -20,9 +21,9 @@ two together: change the board and the wrap is wrong without an error.
 ### 1. `wrap`: a piece derived from another piece
 
 ```text
-piece board of greyboard { ... }
+piece board { ... }
 
-wrap cover of art_paper on board {
+wrap cover on board {
   face: outside
   turn_in: 15mm
   corner: mitre          # mitre | square | library
@@ -31,7 +32,7 @@ wrap cover of art_paper on board {
 }
 ```
 
-`wrap NAME of MATERIAL on PIECE` declares a piece whose outline is derived:
+`wrap NAME on PIECE` declares a piece whose outline is derived:
 
 - Its panels are the panels of the covered piece that lie on the stated `face`, with the
   same names and hinges. A hinge of the wrap is `score` unless `hinge_kind` says otherwise.
@@ -65,7 +66,7 @@ Grammar sketch:
 
 ```text
 ?design_item: … | wrap
-wrap: "wrap" NAME lstring? "of" NAME "on" NAME "{" (attr | geom_stmt)* "}"
+wrap: "wrap" NAME lstring? ["of" NAME] "on" NAME "{" (attr | geom_stmt)* "}"
 ```
 
 ## Example: before and after
@@ -81,11 +82,10 @@ design rigid_lid "Rigid lid, board and wrap" {
   param H: length = 30mm
   param turn: length = 15mm
 
-  material greyboard = solid_board { caliper: 2mm }
-  material art_paper = paper { caliper: 0.15mm }
-  let t = greyboard.caliper
+  material stock = board { caliper: 2mm }
+  let t = stock.caliper
 
-  piece board of greyboard {
+  piece board {
     panel top = rect(L, W)
     panel front: wall = extend(H) on top.bottom as score
     panel back: wall = extend(H) on top.top as score
@@ -95,7 +95,7 @@ design rigid_lid "Rigid lid, board and wrap" {
 
   # The wrap repeats every size of the board, plus allowances worked out by hand.
   # Nothing reports an error when the board changes and the wrap does not.
-  piece cover of art_paper {
+  piece cover {
     panel top = rect(L + 2 * t, W + 2 * t)
     panel front: wall = extend(H + t) on top.bottom as score
     panel back: wall = extend(H + t) on top.top as score
@@ -123,10 +123,9 @@ design rigid_lid "Rigid lid, board and wrap" {
   param W: length = 120mm
   param H: length = 30mm
 
-  material greyboard = solid_board { caliper: 2mm }
-  material art_paper = paper { caliper: 0.15mm }
+  material stock = board { caliper: 2mm }
 
-  piece board of greyboard {
+  piece board {
     panel top = rect(L, W)
     panel front: wall = extend(H) on top.bottom as score
     panel back: wall = extend(H) on top.top as score
@@ -134,7 +133,7 @@ design rigid_lid "Rigid lid, board and wrap" {
     panel right: wall = extend(H) on top.right as score
   }
 
-  wrap cover of art_paper on board {
+  wrap cover on board {
     face: outside
     turn_in: 15mm
     corner: mitre

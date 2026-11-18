@@ -131,7 +131,6 @@ def test_finishing_kinds():
     src = """odl 0.4
 design d {
   panel card = rect(90mm, 140mm)
-  draw foil(method: cold, face: outside) logo in card = rect(40mm, 12mm, origin: center) at card.center
   draw braille(side: inside, height: 0.2mm) name_area in card = rect(50mm, 14mm) at (20mm, 12mm)
   draw drill hang_hole in card = circle(6mm) at (45mm, 128mm)
   check min_gap(braille, cut) >= 5mm "Braille stays clear of the edge"
@@ -145,14 +144,13 @@ def test_a_wrap():
 design rigid_lid {
   param L: length = 200mm
   param with_cover: bool = true
-  material greyboard = solid_board { caliper: 2mm }
-  material art_paper = paper { caliper: 0.15mm }
-  piece board of greyboard {
+  material stock = board { caliper: 2mm }
+  piece board {
     panel top = rect(L, 120mm)
     panel front: wall = extend(30mm) on top.bottom as score
   }
   if with_cover {
-    wrap cover of art_paper on board {
+    wrap cover on board {
       face: outside
       turn_in: 15mm
       corner: mitre
@@ -188,3 +186,14 @@ design tab_lock {
 """
     assert odl_lang.check(src) == []
     assert {"free", "relate"} <= set(odl_lang.reserved_words())
+
+
+def test_a_wrap_needs_no_material():
+    src = """odl 0.4
+design d {
+  material stock = board { caliper: 2mm }
+  piece base { panel top = rect(100mm, 60mm) }
+  wrap cover on base { turn_in: 15mm }
+}
+"""
+    assert odl_lang.check(src) == []

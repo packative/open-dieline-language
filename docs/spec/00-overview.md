@@ -49,7 +49,11 @@ Outside the language:
 - **3D presentation.** ODL states which hinge folds, by what angle and in what order
   (chapter 9). It does not define meshes, board thickness in 3D, the bent shape of board
   at a curved crease, animation or rendering.
-- **Artwork and print content.** ODL marks where print may go; it does not carry graphics.
+- **Artwork, print and finishing.** ODL carries no graphics and no print areas: bleed,
+  safety margins, varnish, foil and registration marks are derived from the cut outline
+  by the system that prepares the print.
+- **Board catalogues.** A program states the board values its geometry depends on; which
+  board is used, and its trade data, comes from the system that evaluates it (4.5).
 - **Physical simulation.** Whether the board cracks or the glue holds is for tools that
   consume ODL.
 - **A general-purpose programming language.** There are no user functions, no I/O, no
