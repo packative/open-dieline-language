@@ -218,5 +218,4 @@ use top: tuck_closure(W, tuck_depth: 14mm) on back.top
 - A component MAY use other components. Use MUST NOT be recursive (E241).
 - Entities created by an instance belong to the piece of the edge or panel it works on.
 
-Components are the unit of reuse for closures, locks, handles and inserts, and the unit a
-standard library is built from.
+Components are the unit of reuse for closures, locks, handles and inserts.
