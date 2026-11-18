@@ -132,6 +132,21 @@
             }
           }
         },
+        "free": {
+          "type": "object",
+          "description": "Every free value (8.4) with the value the processor solved for.",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["value"],
+            "properties": {
+              "value": {"type": "number"},
+              "start": {"type": "number"},
+              "type": {"type": "string"},
+              "label": {"$ref": "#/$defs/text"},
+              "range": {"type": "array", "minItems": 2, "maxItems": 2}
+            }
+          }
+        },
         "outputs": {
           "type": "object",
           "additionalProperties": {

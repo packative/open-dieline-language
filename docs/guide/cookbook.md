@@ -204,6 +204,22 @@ wrap cover of art_paper on board {
 }
 ```
 
+## Let the Processor Place a Slot
+
+State that the tab meets the slot and leave the position free. This needs a Level 3
+processor.
+
+```odl
+free slot_x: length = L - 2mm in L - 10mm..L
+
+draw cut slot in base = path {
+  move (slot_x, 10mm)
+  line to (slot_x, 10mm + tab_w)
+}
+
+relate mate(tab, slot) in erect
+```
+
 ## A Reusable Closure
 
 A component has its own parameters and attaches to an edge. Only exported parts are

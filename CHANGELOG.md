@@ -18,10 +18,14 @@ Added:
 - `wrap NAME of MATERIAL on PIECE { ... }`: a piece derived from the board it covers,
   with turn-ins and corner cuts (5.12, proposal 0005). Codes E314 and W314. The resolved
   dieline gains `covers` on a piece.
+- Level 3: `free` values and `relate` with `mate`, `align`, `symmetric` and `clearance`;
+  the processor solves for the free values (8.4, proposal 0006). Codes E260, E262 to E264
+  and W261. The resolved dieline gains `design.free`.
 
 Changed:
 
 - Version line is `odl 0.4`.
+- `free` and `relate` are reserved words.
 - `wrap` is a reserved word.
 - The schema of the resolved dieline is `urn:odl:schema:0.4:resolved`.
 - `foil`, `braille` and `drill` are kind names. A custom kind `x_foil` or `x_braille`

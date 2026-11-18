@@ -1,0 +1,7 @@
+odl 0.4
+
+# a free value states its start and both ends of its range
+design d {
+  free gap: length = 2mm
+  panel p = rect(10mm + gap, 10mm)
+}

@@ -51,17 +51,70 @@ another. Pairs of chains that touch are ignored: a crease ends on the outline, a
 is not a gap. What remains is what matters to the die maker, for example a window cut
 close to a crease.
 
-## 8.4 Reserved: solver-aided relations (Level 3)
+## 8.4 Free values and relations (Level 3)
 
-ODL 0.4 is constructive: every size is computed from parameters by expressions, in
-declaration order. A later version adds values the processor solves for, and relations
-it must satisfy:
+Everything else in ODL is constructive: a size is an expression of parameters, computed
+in declaration order. Some intent is a condition on the result instead. A locking tab
+must meet its slot after folding; the author should not have to derive the slot position
+by hand. A **free value** is a value the processor chooses, and a **relation** is a
+condition it must make true.
 
 ```
-free gap: length in 0.5mm..3mm
-relate mate(tab, slot)
-relate symmetric(left_flap, right_flap, about: front.center)
+free   = "free" NAME ":" type "=" expr "in" bound ".." bound [ string ]
+relate = "relate" expr [ "in" NAME ] [ string ]
 ```
 
-The words `free`, `relate`, `mate`, `align`, `symmetric` and `clearance` are set aside
-for this. A program SHOULD NOT use them as names.
+```odl
+free slot_x: length = L - 2mm in L - 10mm..L "Slot position"
+
+draw cut slot in base = path {
+  move (slot_x, 10mm)
+  line to (slot_x, 10mm + tab_w)
+}
+
+relate mate(tab, slot) in erect
+```
+
+Both statements stand directly in a design. They need a Level 3 processor; a processor
+below Level 3 MUST reject a design that has them (E264).
+
+**Free values.** A free value has the type `length`, `angle` or `number`, a starting
+value and a range, both ends given. It is used in expressions like a `let`, from its
+declaration on. The topology of a design MUST NOT depend on one: a free value MUST NOT
+occur in a condition of an `if`, a bound or list of a `for`, a `count`, an index or a
+conditional `use` (E263).
+
+**Relations.** The expression of a `relate` is a `bool`. It may be any comparison, and
+it may use these functions:
+
+| Function | True when |
+|---|---|
+| `mate(tab, slot)` | The slot join of the tab panel through the slot line would verify (9.6). Needs `in`. |
+| `align(a, b, axis: x)` | The two points have the same coordinate on the axis, `x` or `y`, in the flat. |
+| `symmetric(a, b, about: line)` | Entity `b` is the mirror image of entity `a` about the line (5.11), in the flat. |
+| `clearance(a, b)` | Not a `bool` but a length: the smallest distance between two panels or two pieces. Compared with a length: `clearance(insert, tray) >= 1.5mm`. Needs `in` for the folded state. |
+
+With `in <folding>`, the relation is evaluated in the final state of that folding, with
+the positions of the reference model (9.4) and the folding's `tolerance`. Without it,
+the relation is evaluated on the flat blank with the drawing `tolerance` (5.10). A
+string after a relation is its message, as for `require`.
+
+**Solving.** A Level 3 processor solves a design after it has bound the parameters
+(11.1):
+
+1. It evaluates the design with every free value at its start.
+2. If a relation does not hold, it looks for values of the free values, each inside its
+   range, for which every relation holds.
+3. Of all solutions it takes the one nearest the starting values: the smallest sum of
+   squared differences, each divided by the width of its range. A solved value is
+   reported rounded to the drawing `precision`.
+4. `require`, the built-in rules and `check` are then evaluated on the solved design, as
+   for any other.
+
+Errors: the relations have no common solution inside the ranges (E260; the message names
+relations that cannot hold together); a `relate` names an entity or folding that does
+not exist, or gives a function operands of the wrong kind (E262). A free value that no
+relation depends on keeps its start (W261).
+
+The resolved dieline lists every free value with its start, range and solved value
+(11.2). The solved profile has no free values and no relations: they are solved.

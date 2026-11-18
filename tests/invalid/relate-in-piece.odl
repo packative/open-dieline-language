@@ -1,0 +1,9 @@
+odl 0.4
+
+# `free` and `relate` stand directly in a design
+design d {
+  piece a {
+    free gap: length = 2mm in 0mm..5mm
+    panel p = rect(10mm + gap, 10mm)
+  }
+}

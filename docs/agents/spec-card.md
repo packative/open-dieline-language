@@ -37,10 +37,10 @@ design NAME "Title" {
 - Declare a name before using it. Every entity name is declared once per design.
 - Do not declare a reserved word as a name:
   `about along and arc as at bulge ccw chamfer check close component curve cw design
-  dimension draw drawing else export false fillet fit fold folding follow for from group
-  hinge if import in into join kind large let line material meta mirror mirrored move
-  nick not odl of on or output panel param path piece process radius require reversed
-  rotate split step table text then through to true use via`.
+  dimension draw drawing else export false fillet fit fold folding follow for free from
+  group hinge if import in into join kind large let line material meta mirror mirrored
+  move nick not odl of on or output panel param path piece process radius relate require
+  reversed rotate split step table text then through to true use via wrap`.
 - Roles, line kinds, join types and enum values are words, not names: a panel may be
   named `tuck` and have the role `tuck`.
 - Do not add a plain number to a length: `L + 5mm`, not `L + 5`. The literal `0` is fine.
@@ -71,6 +71,7 @@ design NAME "Title" {
 | Condition | `if COND { ... } else { ... }`. Directly in a design a block may hold `piece` blocks instead of geometry, so an option adds or removes a blank |
 | Component | `component NAME(p: length = 5mm) on edge { ... export a, b }` then `use INST: NAME(args) on EDGE`. Without `on`: `use INST: NAME(args) [at POINT]`. Add `mirrored` to reflect the instance. Parts are `INST.a` |
 | Checks | `require COND "msg"` (inputs), `check COND "msg"` (result) |
+| Free value, relation (Level 3 processors only) | `free X: length = START in A..B`, then `relate mate(TAB, SLOT) in FOLDING`, `relate align(P, Q, axis: x)`, `relate symmetric(A, B, about: LINE)`, `relate clearance(A, B) >= 1mm in FOLDING`, or any comparison. The processor picks X so the relations hold |
 | Process | `process { method: flatbed_diecut  nicks: auto }` |
 
 Roles: `wall base flap closure tuck dust glue lock gusset partition`.

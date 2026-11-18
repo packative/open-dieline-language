@@ -65,7 +65,7 @@ uses. A processor states the highest level it supports.
 | 0 | Solved | `design`, `meta`, `drawing`, `material`, `process`, `piece`, `panel` with literal `path` outlines, `hinge`, `draw`, `text` and `dimension` with literal geometry, `nick`, `folding`. Numeric literals only. |
 | 1 | Parametric | Level 0 plus `param`, `output`, `let`, `table`, expressions, attached panels (`on`), shape functions, fillets and `follow` in paths, `split`, `group` / `mirror`, `for`, `if`, `component` / `use`, `require`, `check`. |
 | 2 | Folding-verified | Level 1 plus verification of `join` and `fit` statements against the folded shape (chapter 9.6). |
-| 3 | Solver-aided | Reserved for a later version: free variables and geometric relations solved by the processor (chapter 8.4). |
+| 3 | Solver-aided | Level 2 plus `free` values and `relate`: values the processor solves for so that stated relations hold (chapter 8.4). |
 
 Levels 0 and 1 share one grammar. Level 0 is the subset a resolver writes and an importer
 of plain drawings reads.
