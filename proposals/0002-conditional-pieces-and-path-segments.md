@@ -1,6 +1,8 @@
 # Proposal 0002: Conditional pieces and conditional path segments (target: 0.4)
 
-Status: proposed.
+Status: accepted into draft 0.4. Where this text differs from the specification, the
+specification holds. Difference: a `fillet` or `chamfer` treats the corner at the end of
+its segment, as everywhere else in a path, not at its start.
 
 ## Motivation
 

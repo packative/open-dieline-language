@@ -18,10 +18,10 @@ from lark import Lark, Token, Tree
 from lark.exceptions import LarkError, UnexpectedCharacters, UnexpectedEOF, UnexpectedToken
 
 __all__ = ["VERSION", "Problem", "SyntaxProblem", "check", "grammar_path", "grammar_text", "parse", "reserved_words"]
-__version__ = "0.3.0.dev0"
+__version__ = "0.4.0.dev0"
 
 #: The language version this grammar defines.
-VERSION = "0.3"
+VERSION = "0.4"
 
 
 @dataclass

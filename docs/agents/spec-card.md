@@ -1,16 +1,16 @@
 ---
-description: "The whole ODL 0.3 language on one page, sized to fit in a prompt: file skeleton, every statement, units, shapes, selectors, line kinds, folding and joins, and the mistakes to avoid."
+description: "The whole ODL 0.4 language on one page, sized to fit in a prompt: file skeleton, every statement, units, shapes, selectors, line kinds, folding and joins, and the mistakes to avoid."
 ---
 
 # Spec Card
 
-ODL 0.3 on one page. Sized to be pasted into a prompt. Normative detail is in the
+ODL 0.4 on one page. Sized to be pasted into a prompt. Normative detail is in the
 [Reference](../reference/index.md).
 
 ## Skeleton
 
 ```odl
-odl 0.3
+odl 0.4
 
 design NAME "Title" {
   param L: length = 100mm in 20mm..500mm "Label"
@@ -32,7 +32,7 @@ design NAME "Title" {
 
 ## Rules of Form
 
-- First line `odl 0.3`. Line breaks do not matter. `#` starts a comment.
+- First line `odl 0.4`. Line breaks do not matter. `#` starts a comment.
 - Units attach to the number: `3mm`, `90deg`, `50%`, `1.5s`. Also `cm`, `m`, `in`, `pt`, `rad`.
 - Declare a name before using it. Every entity name is declared once per design.
 - Do not declare a reserved word as a name:
@@ -67,7 +67,7 @@ design NAME "Title" {
 | Group, mirror | `group G { ... }` then `mirror H: G about axis(POINT, 90deg)`; entities are `G.name`, `H.name` |
 | Nick | `nick EDGE @ 50% { width: 0.4mm }` |
 | Loop | `for i in 0..3 { ... }` or `for w in [front, back] { ... }`; names in the body take an index: `flap[w]` |
-| Condition | `if COND { ... } else { ... }` |
+| Condition | `if COND { ... } else { ... }`. Directly in a design a block may hold `piece` blocks instead of geometry, so an option adds or removes a blank |
 | Component | `component NAME(p: length = 5mm) on edge { ... export a, b }` then `use INST: NAME(args) on EDGE`. Without `on`: `use INST: NAME(args) [at POINT]`. Add `mirrored` to reflect the instance. Parts are `INST.a` |
 | Checks | `require COND "msg"` (inputs), `check COND "msg"` (result) |
 | Process | `process { method: flatbed_diecut  nicks: auto }` |
@@ -81,7 +81,7 @@ Roles: `wall base flap closure tuck dust glue lock gusset partition`.
 | `rect(w, h, round: r, origin: center)` | Origin lower-left unless `origin: center` |
 | `circle(d)`, `ellipse(w, h)`, `slot(w, h)`, `polygon(n, d)` | Centred on their origin |
 | `extend(depth, inset: i, taper: a, round: r, chamfer: c)` | Only with `on`: a flap over the edge, or over the part given by `from ... to` |
-| `path { move P  line to P  arc to P radius R cw\|ccw  arc to P bulge B  curve to P via C1, C2  follow PATH  close }` | Exactly one `move`, first. A segment may end with `as NAME`, `kind KIND`, then `fillet R` or `chamfer C` for the corner at its end (`0mm` = sharp) |
+| `path { move P  line to P  arc to P radius R cw\|ccw  arc to P bulge B  curve to P via C1, C2  follow PATH  close }` | Exactly one `move`, first. Between `move` and `close`, `if COND { segments } else { segments }` and `for i in A..B { segments }` add or drop segments. A segment may end with `as NAME`, `kind KIND`, then `fillet R` or `chamfer C` for the corner at its end (`0mm` = sharp) |
 
 A pair of values in `extend` is `(left, right)` on a horizontal hinge and
 `(bottom, top)` on a vertical one. `from A to B` is measured the same way.
@@ -182,5 +182,5 @@ Inside a `group`, names are bare; outside, `GROUP.name`. An `output` may be name
 5. Leaving out `cut` and `tie` on `perf` when the process gives no `perf_cut` and
    `perf_tie`: the language has no default.
 6. For a tube, stating the glue join only. Add the edge join that says it closes.
-7. Inventing statements or kinds. Only what is on this card exists in 0.3; for a special
+7. Inventing statements or kinds. Only what is on this card exists in 0.4; for a special
    rule use an `x_` kind.

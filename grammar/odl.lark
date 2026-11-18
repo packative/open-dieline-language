@@ -1,5 +1,5 @@
 // ODL - Open Dieline Language
-// Normative grammar for ODL 0.3 (draft). Lark syntax, LALR.
+// Normative grammar for ODL 0.4 (draft). Lark syntax, LALR.
 // White space and line breaks are insignificant; '#' starts a comment to end of line.
 // The grammar uses no lookahead and no terminal priorities, so it can drive
 // token-level constrained decoding. Load it with a lexer that reserves keywords
@@ -82,7 +82,8 @@ use: "use" target ":" expr [use_attach | placement] attr_block?
 use_attach: "on" expr ["from" expr "to" expr] mirrored?
 
 for_stmt: "for" NAME "in" expr [".." expr] "{" geom_stmt* "}"   // integer range, or a list
-if_stmt: "if" expr "{" geom_stmt* "}" ["else" (if_stmt | "{" geom_stmt* "}")]
+if_stmt: "if" expr "{" block_item* "}" ["else" (if_stmt | "{" block_item* "}")]
+?block_item: geom_stmt | piece     // a piece only in a block that stands directly in a design (2.5)
 
 // A declared name. Qualified forms (a.b) are for the solved profile only.
 target: NAME ("." NAME | "[" expr "]")*
@@ -155,7 +156,10 @@ lang: lang_tag ":" STRING
 
 // ---- paths -----------------------------------------------------------------
 
-path: "path" "{" move_to path_seg* close? "}"
+path: "path" "{" move_to path_item* close? "}"
+?path_item: path_seg | path_if | path_for
+path_if: "if" expr "{" path_item* "}" ["else" (path_if | "{" path_item* "}")]
+path_for: "for" NAME "in" expr [".." expr] "{" path_item* "}"
 move_to: "move" expr
 ?path_seg: "line" "to" expr seg_opts -> line_to
          | "arc" "to" expr arc_shape arc_dir? large? seg_opts -> arc_to
@@ -166,7 +170,7 @@ arc_shape: "radius" expr | "bulge" expr
 !arc_dir: "cw" | "ccw"
 !large: "large"
 !follow_opt: "reversed" | "mirrored" | "rotate" expr
-seg_opts: ["as" NAME] ["kind" kind_spec] [corner]
+seg_opts: ["as" target] ["kind" kind_spec] [corner]     // an index only in a `for` block: as tread[i]
 corner: "fillet" expr | "chamfer" expr
 
 // ---- terminals -------------------------------------------------------------

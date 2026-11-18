@@ -1,0 +1,14 @@
+odl 0.4
+
+# `close` stands outside every block of a path
+design d {
+  param a: bool = true
+  panel p = path {
+    move (0mm, 0mm)
+    line to (10mm, 0mm)
+    line to (10mm, 10mm)
+    if a {
+      close
+    }
+  }
+}

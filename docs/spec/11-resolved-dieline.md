@@ -115,7 +115,8 @@ Canonical form, so that two processors write the same text for the same dieline:
 2. Every panel is a free panel with its role and a `path` outline in the piece frame,
    starting at the vertex with the smallest y, then smallest x, running
    counter-clockwise; an outline without a vertex starts at its lowest point. Its frame
-   is then the piece frame. Every named edge is written with `as`, so that selectors on
+   is then the piece frame. The path holds no `if` or `for` block, and only the pieces
+   that exist are written. Every named edge is written with `as`, so that selectors on
    `outer`, `side_a` or a path label still resolve; an edge that a cut interrupted is
    written as its first remaining segment with the name.
 3. Holes and notches are already applied to outlines; a hole is written as a closed
