@@ -14,8 +14,6 @@ Added:
   (2.5, proposal 0002).
 - A curved hinge may be a chain of tangent arcs, Bézier segments and straight segments
   that bend to one side, declared with `hinge ... along` or `split` (5.6, proposal 0003).
-- Kinds `braille` and `drill` (tooling) in place of custom kinds (6.1, 6.2,
-  proposal 0004).
 - `wrap NAME on PIECE { ... }`: a piece derived from the board it covers,
   with turn-ins and corner cuts (5.12, proposal 0005). Codes E314 and W314. The resolved
   dieline gains `covers` on a piece.
@@ -36,17 +34,17 @@ Changed:
 
 Removed (proposal 0007):
 
-- The kinds `bleed`, `safety`, `varnish_free` and `registration`: print and finishing
-  areas are derived from the cut outline by the system that prepares the print. A design
+- The kinds `bleed`, `safety`, `varnish_free`, `registration` and `emboss`: print and finishing
+  areas and steps are derived from the cut outline by the system that prepares the print. A design
   that must carry one uses a custom kind.
+- The kinds `foil`, `braille` and `drill`, which proposal 0004 had added earlier in this
+  draft; proposal 0004 is withdrawn.
 - The process keys `bleed`, `safety` and `print_face`.
 - The material attributes `grammage`, `stiffness_md`, `stiffness_cd`, `outside`,
   `inside` and `name` as defined keys; unknown keys are still passed through.
 - `free` and `relate` are reserved words.
 - `wrap` is a reserved word.
 - The schema of the resolved dieline is `urn:odl:schema:0.4:resolved`.
-- `braille` and `drill` are kind names. A custom kind `x_braille` still works; the
-  standard name is preferred.
 - E307 no longer rejects a curved hinge of several segments; it reports a corner in the
   chain, a crossing, an inflection, or a hinge that ends where it starts.
 - E205 also covers a `piece` in a block that is not directly in the design and a block

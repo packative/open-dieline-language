@@ -50,7 +50,7 @@ Outside the language:
   (chapter 9). It does not define meshes, board thickness in 3D, the bent shape of board
   at a curved crease, animation or rendering.
 - **Artwork, print and finishing.** ODL carries no graphics and no print areas: bleed,
-  safety margins, varnish, foil and registration marks are derived from the cut outline
+  safety margins, varnish, foil, embossing, braille, drilling and registration marks are derived from the cut outline
   by the system that prepares the print.
 - **Board catalogues.** A program states the board values its geometry depends on; which
   board is used, and its trade data, comes from the system that evaluates it (4.5).

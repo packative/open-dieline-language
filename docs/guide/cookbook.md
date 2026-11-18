@@ -253,14 +253,6 @@ component euro_hole(target: panel, width: length = 32mm) {
 use hang: euro_hole(header)
 ```
 
-## Braille and a Drilled Hole
-
-```odl
-draw braille name_area in front = rect(50mm, 14mm) at (10mm, 8mm)
-draw drill hang_hole in header = circle(6mm) at header.center
-check min_gap(braille, fold_line) >= 8mm "Braille stays clear of the creases"
-```
-
 ## A Special Rule from Another System
 
 A kind whose name starts with `x_` is passed through unchanged.

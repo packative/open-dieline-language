@@ -40,9 +40,6 @@ unchanged.
 | `half_cut(side: inside)` | ReversePartialCutting |
 | `perf_crease(side: outside)` | CuttingCreasing |
 | `perf_crease(side: inside)` | ReverseCuttingCreasing |
-| `emboss` | Embossing |
-| `braille` | Braille |
-| `drill` | Drilling |
 | `glue_area` | Gluing |
 | `text`, `annotation` | Legend |
 | `dimension` | Dimensions |
@@ -74,7 +71,7 @@ Bézier segment is written as arcs fitted within the drawing `tolerance`.
 ## 13.4 DXF
 
 DXF has no line-type semantics. An exporter writes one layer per kind, named after the
-kind (`CUT`, `CREASE`, `SCORE`, `PERF`, `PERF_CREASE`, `HALF_CUT`, `KISS_CUT`, `EMBOSS`,
+kind (`CUT`, `CREASE`, `SCORE`, `PERF`, `PERF_CREASE`, `HALF_CUT`, `KISS_CUT`,
 and the marking and annotation kinds in upper case), with reverse variants suffixed
 `_REVERSE`. An importer reads layers by a mapping table supplied with the file; ODL
 defines no meaning for layer names or colours of other systems.

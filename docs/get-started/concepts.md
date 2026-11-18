@@ -83,7 +83,6 @@ Every line has a kind: the operation the tooling performs.
 | `perf_crease(cut, crease)` | Cut-crease: cuts alternating with creased lengths |
 | `half_cut(side, depth)` | Cuts part of the way through, from one face |
 | `kiss_cut` | Cuts the top layer of a laminate |
-| `emboss` | Raises or sinks an area |
 
 Free outline edges are `cut`. Hinges are `crease` unless stated. Everything else is
 drawn with `draw <kind>`. See [Line Kinds](../spec/06-line-kinds.md).
