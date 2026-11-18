@@ -9,7 +9,7 @@ strict: true
 
 theme:
   name: material
-  custom_dir: overrides
+  custom_dir: tools/theme
   logo: assets/packative-logo.svg
   favicon: assets/favicon.svg
   font: false
