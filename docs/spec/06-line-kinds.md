@@ -20,6 +20,8 @@ A kind is a word, not a declared name (2.6).
 | `half_cut` | The knife cuts part of the way through the board, from one face. | no | yes |
 | `kiss_cut` | The knife cuts through the top layer of a laminate and leaves the carrier whole. | no | no |
 | `emboss` | The board is raised or sunk inside a closed outline. | no | no |
+| `braille` | Braille dots are embossed inside a closed outline. The dots are artwork; ODL states the area and the tool side. | no | no |
+| `drill` | A drill removes a round hole. The hole is made by drilling, not by the die. | yes | no |
 
 Arguments of each kind:
 
@@ -37,6 +39,8 @@ Arguments of each kind:
 | `half_cut` | `depth` | number | `50%` | Cut depth as a fraction of the caliper, more than 0 and less than 1. |
 | `emboss` | `side` | `inside`, `outside` | `outside` | The face that is raised. |
 | `emboss` | `height` | length | none | Height of the relief. |
+| `braille` | `side` | `inside`, `outside` | `inside` | The face the embossing tool enters. With `inside`, the dots are read on the outside. |
+| `braille` | `height` | length | none | Height of the dots. |
 
 Arguments every tooling kind accepts:
 
@@ -79,7 +83,16 @@ processor produces the same cuts:
 | A hinge (`on ... as`, `hinge ... as`, `split ... as`) | every kind that can be a hinge (E231 otherwise) | `crease` |
 | `draw` (7.1) | any kind | none; the kind is required |
 
-`emboss` is drawn as a closed shape only.
+`emboss`, `braille` and `foil` are drawn as closed shapes only, and `drill` as a circle
+only (E231 otherwise). `braille` and `foil` do not cut: they change no outline and make
+no hole. A `drill` circle removes material like a closed `cut` shape: it makes a hole in
+the panel, and a hinge MUST NOT pass through it (E304).
+
+```odl
+draw foil(method: hot) logo_area in front = rect(40mm, 12mm, origin: center) at front.center
+draw braille name_area in front = rect(50mm, 14mm) at (10mm, 8mm)
+draw drill hang_hole in header = circle(6mm) at header.center
+```
 
 **`untooled`.** An outline segment or a part of a shared boundary may have the kind
 `untooled`: no tool works there. On a free outline segment it means the board is not
@@ -106,6 +119,7 @@ which exporters use to choose a layer.
 | `safety` | print | Outline of the area that text and marks must stay inside. |
 | `glue_area` | print | Area where adhesive is applied. Argument `face`: `inside` or `outside`. |
 | `varnish_free` | print | Area kept free of coating, usually under a glue area. Argument `face`. |
+| `foil` | print | Area that receives foil. Arguments `method`: `hot` (default) or `cold`; `face`: `inside` or `outside` (default). |
 | `registration` | print | A registration mark for print-to-cut alignment. |
 | `grain_mark` | print | A drawn symbol for the grain or flute direction. The direction itself is the material's `grain` (4.2). |
 | `annotation` | annotation | Any note or outline for people. |

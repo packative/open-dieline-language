@@ -25,7 +25,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E220 | A selector matches nothing. |
 | E221 | A selector matches more than one thing. |
 | E230 | Unknown line kind, or an unknown argument of a kind. |
-| E231 | A kind is not allowed in its position: a kind that cannot fold on a hinge, `emboss` on an open line. |
+| E231 | A kind is not allowed in its position: a kind that cannot fold on a hinge; `emboss`, `braille` or `foil` on an open line; `drill` on a shape that is not a circle. |
 | E240 | A design exceeds a limit of the processor (11.1). |
 | E241 | A component uses itself, directly or through others. |
 | E242 | Two passes of a loop declare the same name. |

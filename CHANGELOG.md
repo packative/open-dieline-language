@@ -13,10 +13,14 @@ Added:
   (2.5, proposal 0002).
 - A curved hinge may be a chain of tangent arcs, Bézier segments and straight segments
   that bend to one side, declared with `hinge ... along` or `split` (5.6, proposal 0003).
+- Kinds `foil` (print), `braille` and `drill` (tooling) in place of custom kinds
+  (6.1 to 6.3, proposal 0004).
 
 Changed:
 
 - Version line is `odl 0.4`.
+- `foil`, `braille` and `drill` are kind names. A custom kind `x_foil` or `x_braille`
+  still works; the standard names are preferred.
 - E307 no longer rejects a curved hinge of several segments; it reports a corner in the
   chain, a crossing, an inflection, or a hinge that ends where it starts.
 - E205 also covers a `piece` in a block that is not directly in the design and a block

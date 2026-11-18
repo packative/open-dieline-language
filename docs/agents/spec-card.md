@@ -121,8 +121,10 @@ Prefer selectors to numbers: `at front.center`, `at lid.outer @ 50%`.
 | `half_cut` | `side: inside\|outside`, `depth: 50%` |
 | `kiss_cut` | `side` |
 | `emboss` | closed shapes only; `side`, `height` |
+| `braille` | closed shapes only; `side: inside`, `height` |
+| `drill` | a circle only; makes a hole |
 | any tooling kind | `rule: 0.71mm`, `tool: "id"` |
-| print | `bleed safety glue_area varnish_free registration grain_mark` |
+| print | `bleed safety glue_area varnish_free registration grain_mark`, `foil(method: hot\|cold)` on closed shapes |
 | annotation | `annotation construction` |
 | custom | `x_NAME(action: cutting\|partial\|pressing\|none, fold: false)` |
 

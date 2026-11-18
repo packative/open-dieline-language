@@ -125,3 +125,16 @@ design d {
 }
 """
     assert odl_lang.check(src) == []
+
+
+def test_finishing_kinds():
+    src = """odl 0.4
+design d {
+  panel card = rect(90mm, 140mm)
+  draw foil(method: cold, face: outside) logo in card = rect(40mm, 12mm, origin: center) at card.center
+  draw braille(side: inside, height: 0.2mm) name_area in card = rect(50mm, 14mm) at (20mm, 12mm)
+  draw drill hang_hole in card = circle(6mm) at (45mm, 128mm)
+  check min_gap(braille, cut) >= 5mm "Braille stays clear of the edge"
+}
+"""
+    assert odl_lang.check(src) == []
