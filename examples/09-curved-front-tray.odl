@@ -1,0 +1,72 @@
+odl 0.4
+
+# A shelf tray with a bowed front. The fold between the base and the front lip is a curved
+# hinge made of three arcs that are tangent where they meet: a tight arc at each end and a
+# flat one between them. The chain is a path, and `split` divides the blank along it.
+
+design curved_front_tray "Tray with a curved front" [ko: "곡선 앞면 트레이", ja: "曲線前面トレー"] {
+  meta { description: "Glued tray whose front lip folds on a chain of tangent arcs"  dimensions: inner  joint: glued }
+
+  param W: length = 220mm in 120mm..500mm "Inner width" [ko: "내측 폭", ja: "内寸幅"] { role: length, group: "Size" }
+  param D: length = 120mm in 60mm..300mm "Inner depth" [ko: "내측 깊이", ja: "内寸奥行"] { role: width, group: "Size" }
+  param H: length = 50mm in 25mm..150mm "Wall height" [ko: "벽 높이", ja: "壁の高さ"] { role: height, group: "Size" }
+  param lip: length = 22mm in 10mm..60mm "Height of the front lip at its middle" [ko: "앞턱 높이", ja: "前縁の高さ"] { group: "Front" }
+  param corner: length = 45mm in 20mm..80mm "Radius of the fold at its ends" [ko: "끝 반지름", ja: "端の半径"] { group: "Front" }
+  param hang_hole: bool = true "Hang hole in the back wall" [ko: "걸이 구멍", ja: "吊り穴"] { group: "Options" }
+
+  material board = carton { caliper: 0.5mm  grain: x }
+
+  # The curved fold. Each end arc turns through `end_turn`; the middle arc turns through
+  # twice `mid_half`. An arc and the next share the line through their centres at the
+  # point where they meet, so the chain has no corner.
+  let end_turn = 32deg
+  let mid_half = 6deg
+  let joint_x = corner * (sin(mid_half + end_turn) - sin(mid_half))    # where an end arc meets the middle arc
+  let joint_y = corner * (cos(mid_half + end_turn) - cos(mid_half))
+  let middle = (W / 2 - joint_x) / sin(mid_half)                       # radius of the middle arc
+  let bow = middle * (1 - cos(mid_half)) - joint_y                     # how far the fold bows forward
+
+  require middle > corner "The middle of the fold is flatter than its ends"
+
+  # one panel first: the base and the lip together, then divided along the fold. The path
+  # of a `split` is written in the frame of the panel it divides: from its lower-left corner.
+  panel body = rect(W, lip + bow + D)
+  let y0 = lip + bow                     # height of the ends of the fold above the front edge
+  let crease = path {
+    move (0mm, y0)
+    arc to (joint_x, y0 + joint_y) radius corner ccw
+    arc to (W - joint_x, y0 + joint_y) radius middle ccw
+    arc to (W, y0) radius corner ccw
+  }
+  split front_fold: body along crease as crease into front, base
+
+  panel back: wall = extend(H) on base.top
+  panel left: wall = extend(H) on base.left
+  panel right: wall = extend(H) on base.right
+  # a pair of tapers on a vertical edge is (bottom, top); the relief goes next to the base
+  panel ear_left: glue = extend(H - 5mm, taper: (10deg, 0deg)) on back.left
+  panel ear_right: glue = extend(H - 5mm, taper: (10deg, 0deg)) on back.right
+
+  if hang_hole {
+    draw cut hang in back = slot(24mm, 7mm) at back.center
+  }
+
+  output fold_length = front_fold.length "Length of the curved fold" [ko: "곡선 접는 선 길이"]
+  output fold_bow = bow "Bow of the fold" [ko: "곡선 깊이"]
+  check front_fold.curved "The front folds on a curve"
+  check front_fold.chord == W "The fold runs from side to side"
+
+  folding erect "Erect" [ko: "조립", ja: "組み立て"] {
+    base: base
+    step "Walls" {
+      fold back, left, right to 90deg
+      fold ear_left, ear_right to 90deg
+    }
+    join glue corner_left: ear_left.outside to left.inside
+    join glue corner_right: ear_right.outside to right.inside
+    step "Front lip" {
+      # board does not stay flat when it folds on a curve: the angle is recorded
+      fold front_fold to 60deg
+    }
+  }
+}

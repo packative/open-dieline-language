@@ -1,0 +1,59 @@
+odl 0.4
+
+# The base of a rigid box: a tray of greyboard, cut and half-cut so that the walls stand
+# up, and the printed sheet that is glued round it. The sheet is a `wrap`: its panels,
+# its allowance for the board thickness and its turn-ins are derived from the board.
+
+design rigid_box "Rigid box base" [ko: "싸바리 상자 하짝", ja: "貼り箱の身"] {
+  meta { description: "Greyboard tray with a wrapped cover sheet"  dimensions: inner  joint: wrapped }
+
+  param L: length = 180mm in 60mm..500mm "Inner length" [ko: "내측 길이", ja: "内寸長さ"] { role: length, group: "Size" }
+  param W: length = 120mm in 60mm..400mm "Inner width" [ko: "내측 폭", ja: "内寸幅"] { role: width, group: "Size" }
+  param H: length = 50mm in 20mm..200mm "Inner height" [ko: "내측 높이", ja: "内寸高さ"] { role: height, group: "Size" }
+  param turn: length = 15mm in 8mm..30mm "Turn-in depth" [ko: "접어 넣는 폭", ja: "折り返し幅"] { group: "Cover sheet" }
+
+  # the values are defaults: the system that evaluates the design may bind other boards
+  material grey = greyboard { caliper: 2mm  grain: x }
+  material sheet = art_paper { caliper: 0.15mm  grain: x }
+
+  let t = grey.caliper
+
+  require grey.caliper <= 3mm "The half-cut corners are made for board up to 3 mm"
+  require 2 * turn + 2 * t <= H "The turn-ins at the two ends of a wall edge do not meet"
+
+  piece board "Board" [ko: "합지", ja: "芯材"] of grey {
+    # a half cut from the outside lets each wall stand up square
+    panel base: base = rect(L + 2 * t, W + 2 * t)
+    panel front: wall = extend(H) on base.bottom as half_cut(side: outside, depth: 60%)
+    panel back: wall = extend(H) on base.top as half_cut(side: outside, depth: 60%)
+    panel left: wall = extend(H) on base.left as half_cut(side: outside, depth: 60%)
+    panel right: wall = extend(H) on base.right as half_cut(side: outside, depth: 60%)
+  }
+
+  wrap cover "Cover sheet" [ko: "싸바리지", ja: "貼り紙"] of sheet on board {
+    face: outside
+    turn_in: turn
+    corner: mitre
+    hinge_kind: score
+
+    # a statement in the body works on the sheet and names its panels without its name
+    text title in base = "Cover" at (base.width / 2, 16mm) { height: 6mm }
+  }
+
+  output sheet_length = bounds(cover).width "Cover sheet length" [ko: "싸바리지 길이"]
+  output sheet_width = bounds(cover).height "Cover sheet width" [ko: "싸바리지 폭"]
+  check bounds(cover).width <= 1000mm "The cover sheet fits the press sheet"
+
+  folding erect "Erect and wrap" [ko: "조립", ja: "組み立て"] {
+    base: base
+    step "Stand the walls up" {
+      # the sheet folds with the board; its turn-ins go over the edges by themselves
+      fold front, back, left, right to 90deg
+    }
+    # in the flat, the left end of the front wall meets the bottom end of the left wall
+    join contact corner_fl: front.left to left.bottom
+    join contact corner_fr: front.right to right.bottom
+    join contact corner_bl: back.left to left.top
+    join contact corner_br: back.right to right.top
+  }
+}

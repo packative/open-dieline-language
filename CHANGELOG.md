@@ -27,6 +27,8 @@ Added:
 Changed:
 
 - Version line is `odl 0.4`.
+- Three more examples: a carton with options, a rigid box with a wrap, a tray with a
+  curved front.
 - The second name of a `material` is a free label without meaning; there is no list of
   classes and no W401. The default `bend_radius` follows `flute` and `walls`.
 - The class `print` of a kind is renamed `marking`; it holds `glue_area` and `grain_mark`.

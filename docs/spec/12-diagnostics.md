@@ -47,7 +47,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E311 | A slit leaves its panel. |
 | E312 | A part of an edge given with `from ... to` is out of range, or overlaps the part another panel is attached to. |
 | E313 | A mirrored panel has no edge to attach to: the reflection of its hinge does not lie on one edge of the same panel. |
-| E314 | A `wrap` covers a piece that is a wrap or is declared later, names an edge that is not a free edge of the covered piece, or has turn-ins that overlap. |
+| E314 | A `wrap` covers a piece that is a wrap or is declared later, names an edge that is not a free edge of the covered piece or cannot carry a turn-in, or has turn-ins that overlap. |
 | E330 | A nick is not on a `cut` line. |
 | E401 | A hinge is folded twice in one step, two runs between the same panels get different angles, or a folding has two `fold all`. |
 | E402 | A fold angle is outside `-180deg..180deg`. |

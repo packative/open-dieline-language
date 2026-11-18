@@ -66,6 +66,9 @@ nav:
       - Tray and Lid: examples/tray-and-lid.md
       - Pillow Pack: examples/pillow-pack.md
       - Counter Tray: examples/counter-tray.md
+      - Carton with Options: examples/carton-with-options.md
+      - Rigid Box: examples/rigid-box.md
+      - Curved-Front Tray: examples/curved-front-tray.md
       - Solved Profile: examples/solved-profile.md
   - Reference:
       - reference/index.md

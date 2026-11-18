@@ -1,0 +1,33 @@
+<svg role="img" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 225.852">
+<g id="blank" transform="translate(60 215.852) scale(1 -1)">
+<path d="M0 0 L220 0 L220 35.852 A45.001 45.001 0 0 0 196.999 26.559 A832.3 832.3 0 0 0 23.001 26.559 A45.001 45.001 0 0 0 0 35.852 L0 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M23.001 26.559 A832.3 832.3 0 0 1 196.999 26.559 A45.001 45.001 0 0 1 220 35.852 L220 155.852 L0 155.852 L0 35.852 A45.001 45.001 0 0 1 23.001 26.559 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 155.852 L220 155.852 L220 205.852 L0 205.852 L0 155.852 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M-50 35.852 L0 35.852 L0 155.852 L-50 155.852 L-50 35.852 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M220 35.852 L270 35.852 L270 155.852 L220 155.852 L220 35.852 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 155.852 L0 205.852 L-45 205.852 L-45 163.787 L0 155.852 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M220 155.852 L265 163.787 L265 205.852 L220 205.852 L220 155.852 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 0 L220 0 L220 35.852" fill="none" stroke="#dc2626" stroke-width="0.65"/>
+<path d="M0 35.852 L0 0" fill="none" stroke="#dc2626" stroke-width="0.65"/>
+<path d="M220 205.852 L0 205.852" fill="none" stroke="#dc2626" stroke-width="0.65"/>
+<path d="M-50 35.852 L0 35.852" fill="none" stroke="#dc2626" stroke-width="0.65"/>
+<path d="M0 155.852 L-50 155.852 L-50 35.852" fill="none" stroke="#dc2626" stroke-width="0.65"/>
+<path d="M220 35.852 L270 35.852 L270 155.852 L220 155.852" fill="none" stroke="#dc2626" stroke-width="0.65"/>
+<path d="M0 205.852 L-45 205.852 L-45 163.787 L0 155.852" fill="none" stroke="#dc2626" stroke-width="0.65"/>
+<path d="M220 155.852 L265 163.787 L265 205.852 L220 205.852" fill="none" stroke="#dc2626" stroke-width="0.65"/>
+<path d="M0 35.852 A45.001 45.001 0 0 1 23.001 26.559 A832.3 832.3 0 0 1 196.999 26.559 A45.001 45.001 0 0 1 220 35.852" fill="none" stroke="#2f6bff" stroke-width="0.65" stroke-dasharray="4 2"/>
+<path d="M0 155.852 L220 155.852" fill="none" stroke="#2f6bff" stroke-width="0.65" stroke-dasharray="4 2"/>
+<path d="M0 35.852 L0 155.852" fill="none" stroke="#2f6bff" stroke-width="0.65" stroke-dasharray="4 2"/>
+<path d="M220 35.852 L220 155.852" fill="none" stroke="#2f6bff" stroke-width="0.65" stroke-dasharray="4 2"/>
+<path d="M0 155.852 L0 205.852" fill="none" stroke="#2f6bff" stroke-width="0.65" stroke-dasharray="4 2"/>
+<path d="M220 155.852 L220 205.852" fill="none" stroke="#2f6bff" stroke-width="0.65" stroke-dasharray="4 2"/>
+<path d="M101.5 177.352 L118.5 177.352 A3.5 3.5 0 0 1 118.5 184.352 L101.5 184.352 A3.5 3.5 0 0 1 101.5 177.352 Z" fill="none" stroke="#dc2626" stroke-width="0.65"/>
+<text transform="translate(110.00 12.64) scale(1 -1)" font-size="8.10" text-anchor="middle" dominant-baseline="central" fill="#5b03af">front</text>
+<text transform="translate(110.00 90.33) scale(1 -1)" font-size="8.10" text-anchor="middle" dominant-baseline="central" fill="#5b03af">base</text>
+<text transform="translate(48.77 180.64) scale(1 -1)" font-size="8.10" text-anchor="middle" dominant-baseline="central" fill="#5b03af">back</text>
+<text transform="translate(-25.00 95.85) scale(1 -1)" font-size="8.10" text-anchor="middle" dominant-baseline="central" fill="#5b03af">left</text>
+<text transform="translate(245.00 95.85) scale(1 -1)" font-size="8.10" text-anchor="middle" dominant-baseline="central" fill="#5b03af">right</text>
+<text transform="translate(-21.85 182.78) scale(1 -1)" font-size="8.10" text-anchor="middle" dominant-baseline="central" fill="#5b03af">ear_left</text>
+<text transform="translate(241.85 182.78) scale(1 -1)" font-size="7.73" text-anchor="middle" dominant-baseline="central" fill="#5b03af">ear_right</text>
+</g>
+</svg>

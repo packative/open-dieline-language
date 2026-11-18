@@ -120,7 +120,7 @@ if with_lid {
 - A piece in a block exists only when the block is taken. A fit, a join or an `output`
   that names it stands under the same condition (9, `if` in a folding); a reference to
   it when it does not exist is E200.
-- A design MUST resolve to at least one piece (E204).
+- A design that declares a piece or a wrap MUST resolve to at least one piece (E204).
 
 Attributes of a piece, written in its body:
 

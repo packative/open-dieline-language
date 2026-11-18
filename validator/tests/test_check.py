@@ -114,9 +114,9 @@ design d {
   param W: length = 120mm
   let crease = path {
     move (0mm, 0mm)
-    arc to (25mm, -9mm) radius 40mm ccw
-    arc to (W - 25mm, -9mm) radius 260mm ccw
-    arc to (W, 0mm) radius 40mm ccw
+    arc to (22mm, -12mm) radius 45mm ccw
+    arc to (W - 22mm, -12mm) radius 363mm ccw
+    arc to (W, 0mm) radius 45mm ccw
   }
   panel base = path { move (0mm, 0mm) follow crease line to (W, 80mm) line to (0mm, 80mm) close }
   panel front = path { move (W, 0mm) follow crease reversed line to (0mm, -30mm) line to (W, -30mm) close }

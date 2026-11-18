@@ -1,0 +1,115 @@
+odl 0.4
+
+# A tuck-top carton whose options change the outlines themselves: a thumb notch in the
+# front wall and two styles of tuck are blocks inside a path, and a backing card is a
+# second blank that exists only when it is asked for.
+
+design carton_with_options "Carton with options" [ko: "옵션이 있는 카톤", ja: "オプション付きカートン"] {
+  meta { description: "Tuck-top carton with a thumb notch, two tuck styles and an optional backing card"  dimensions: inner  joint: glued }
+
+  param L: length = 90mm in 40mm..300mm "Inner length" [ko: "내측 길이", ja: "内寸長さ"] { role: length, group: "Size" }
+  param W: length = 35mm in 20mm..150mm "Inner width" [ko: "내측 폭", ja: "内寸幅"] { role: width, group: "Size" }
+  param H: length = 130mm in 50mm..400mm "Inner height" [ko: "내측 높이", ja: "内寸高さ"] { role: height, group: "Size" }
+  param thumb_notch: bool = true "Thumb notch in the front wall" [ko: "엄지 홈", ja: "指掛け"] { group: "Options" }
+  param notch_width: length = 24mm in 12mm..60mm "Width of the thumb notch" { group: "Options", show_when: thumb_notch }
+  param tuck: enum(round "Rounded tuck", toothed "Toothed tuck") = round "Tuck style" [ko: "꽂이 날개 형태", ja: "差し込みの形"] { group: "Options" }
+  param teeth: int = 4 in 2..8 "Teeth of the toothed tuck" { group: "Options", show_when: tuck == toothed }
+  param with_card: bool = true "Backing card as a second blank" [ko: "받침 카드", ja: "台紙"] { group: "Options" }
+
+  material board = carton { caliper: 0.45mm  grain: x }
+  process { nick_width: 0.4mm }
+
+  let t = board.caliper
+  let tuck_depth = 14mm
+  let glue_width = clamp(W * 0.4, 10mm, 18mm)
+  let dust_depth = min(W, L) / 2 - 1mm
+  let r = notch_width / 2
+  let b = L - 1mm                        # the tuck is 1 mm narrower than the lid
+  let tooth = b / teeth                  # one tooth of the toothed tuck
+
+  require notch_width <= L - 20mm "The thumb notch leaves 10 mm of the front wall on each side"
+  require r <= H - 20mm "The thumb notch is shallower than the front wall"
+  require tuck_depth < W "The tuck is shorter than the lid is deep"
+  require tooth >= 8mm "Each tooth of the tuck is at least 8 mm wide"
+
+  piece carton "Carton" [ko: "카톤", ja: "カートン"] of board {
+    panel back: wall = rect(L, H)
+    panel right: wall = extend(W) on back.right
+    # hinge frame of an edge that faces right: origin at its top end, x runs down the
+    # edge, y away from the wall. The outline runs from the bottom of the hinge to its top.
+    panel front: wall = path {
+      move (H, 0mm)
+      line to (H, L)
+      line to (0mm, L) as far_side
+      if thumb_notch {
+        line to (0mm, L / 2 + r)
+        arc to (0mm, L / 2 - r) radius r cw as notch
+      }
+      line to (0mm, 0mm)
+    } on right.right
+    panel left: wall = extend(W - t) on front.far_side
+    panel glue_flap: glue = extend(glue_width, taper: 12deg) on back.left
+
+    panel lid: closure = extend(W) on back.top
+    # the tuck hangs from the lid's outer edge, 0.5 mm in from each end; in the frame of
+    # that part x runs back along the edge and y away from the lid
+    panel tuck_flap: tuck = path {
+      move (b, 0mm)
+      if tuck == round {
+        line to (b, tuck_depth) fillet 5mm
+        line to (0mm, tuck_depth) fillet 5mm
+      } else {
+        line to (b, tuck_depth - 4mm)
+        for i in 0..teeth - 1 {
+          line to (b - (i + 0.5) * tooth, tuck_depth) as tooth_tip[i]
+          line to (b - (i + 1) * tooth, tuck_depth - 4mm)
+        }
+      }
+      line to (0mm, 0mm)
+    } on lid.outer from 0.5mm to L - 0.5mm
+
+    panel bottom: closure = extend(W) on back.bottom
+    panel bottom_tuck: tuck = extend(tuck_depth, inset: 0.5mm, round: 5mm) on bottom.outer
+
+    # a pair of tapers is (left, right) on every horizontal edge
+    panel dust_tr: dust = extend(dust_depth, taper: (8deg, 20deg)) on right.top
+    panel dust_br: dust = extend(dust_depth, taper: (8deg, 20deg)) on right.bottom
+    panel dust_tl: dust = extend(dust_depth, taper: (20deg, 8deg)) on left.top
+    panel dust_bl: dust = extend(dust_depth, taper: (20deg, 8deg)) on left.bottom
+
+    nick glue_flap.outer @ 50%
+  }
+
+  # the second blank exists only with the option
+  if with_card {
+    piece card "Backing card" [ko: "받침 카드", ja: "台紙"] of board {
+      panel backing = rect(L - 2mm, H - 2mm, round: 3mm)
+      draw cut hang_hole in backing = slot(20mm, 6mm) at (backing.width / 2, backing.height - 12mm)
+    }
+  }
+
+  output blank_length = bounds(carton).width "Blank length" [ko: "전개 길이"]
+  output blank_width = bounds(carton).height "Blank width" [ko: "전개 폭"]
+  check min_gap(cut, crease, carton) >= 1.5mm "No cut closer than 1.5 mm to a crease it does not meet"
+
+  folding erect "Erect and close" [ko: "조립", ja: "組み立て"] {
+    base: back
+    step "Glue the side seam" {
+      fold right, front, left, glue_flap to 90deg
+    }
+    join glue seam: glue_flap.outside to left.inside
+    join contact corner: left.right to back.left
+    step "Dust flaps" {
+      fold dust_tr, dust_tl, dust_br, dust_bl to 90deg
+    }
+    step "Tuck the closures" {
+      fold lid, bottom to 90deg
+      fold tuck_flap, bottom_tuck to 90deg
+    }
+    join tuck top_lock: tuck_flap.outside to front.inside
+    join tuck bottom_lock: bottom_tuck.outside to front.inside
+    if with_card {
+      fit card inside carton { offset: (1mm, 1mm) }
+    }
+  }
+}
