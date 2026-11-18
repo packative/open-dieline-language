@@ -79,9 +79,9 @@ design curved_front "Tray wall on a curved crease" {
   # the same crease as drawn: a tight arc, a flat arc, a tight arc, tangent at the joints
   let crease = path {
     move (0mm, 0mm)
-    arc to (25mm, -9mm) radius 40mm ccw
-    arc to (W - 25mm, -9mm) radius 260mm ccw
-    arc to (W, 0mm) radius 40mm ccw
+    arc to (23mm, -9.3mm) radius 45mm ccw       # turns 32deg
+    arc to (W - 23mm, -9.3mm) radius 354mm ccw  # turns 12deg; tangent to both end arcs at W = 120mm
+    arc to (W, 0mm) radius 45mm ccw
   }
   panel base = path {
     move (0mm, 0mm)

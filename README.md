@@ -91,7 +91,7 @@ to edge, a window, a tear line, and how the blank folds and where it is glued.
 <img src="docs/assets/readme/gallery.png" alt="Six dielines written in ODL: a regular slotted container, a tuck end carton, a tray with lid, a pillow pack, a counter display tray and a folder">
 </div>
 
-Every drawing above comes from a complete program in [`examples/`](examples).
+Every drawing above comes from a complete program in [`examples/`](examples). There are ten.
 
 | Program | Shows |
 |---|---|
@@ -102,6 +102,9 @@ Every drawing above comes from a complete program in [`examples/`](examples).
 | [`04-solved-profile.odl`](examples/04-solved-profile.odl) | The canonical form with explicit coordinates |
 | [`05-pillow-pack.odl`](examples/05-pillow-pack.odl) | Curved creases |
 | [`06-counter-tray.odl`](examples/06-counter-tray.odl) | A side written once and mirrored, lock tabs, a table, labels in three languages |
+| [`07-carton-with-options.odl`](examples/07-carton-with-options.odl) | Options that change an outline; an optional second blank |
+| [`08-rigid-box.odl`](examples/08-rigid-box.odl) | A board and the sheet that wraps it, with turn-ins and mitred corners |
+| [`09-curved-front-tray.odl`](examples/09-curved-front-tray.odl) | A fold on a chain of tangent arcs |
 
 ## What the language covers
 

@@ -342,11 +342,18 @@ before the hinge is declared. Along the hinge, the cut line of the hole is `unto
 - its two end points do not coincide.
 
 ```odl
+# a tight arc, a flat arc, a tight arc; two arcs are tangent where they meet when
+# the meeting point lies on the line through their centres
+let r = 45mm                                   # radius of the end arcs
+let a = 32deg                                  # angle an end arc turns through
+let b = 6deg                                   # half the angle the middle arc turns through
+let jx = r * (sin(a + b) - sin(b))             # where an end arc meets the middle arc
+let jy = r * (cos(a + b) - cos(b))
 let crease = path {
   move (0mm, 0mm)
-  arc to (25mm, -9mm) radius 40mm ccw
-  arc to (W - 25mm, -9mm) radius 260mm ccw
-  arc to (W, 0mm) radius 40mm ccw
+  arc to (jx, jy) radius r ccw
+  arc to (W - jx, jy) radius (W / 2 - jx) / sin(b) ccw
+  arc to (W, 0mm) radius r ccw
 }
 hinge front_fold: base ~ front along crease
 ```
@@ -515,22 +522,34 @@ name, role and outline, and one hinge for every hinge, with the same name. Holes
 covered piece are not copied. The panels are reached as `<wrap>.<panel>`.
 
 **Allowance.** The first panel of the covered piece is the reference: its wrap panel
-has the outline of the board panel. Every hinge of the wrap lies `allowance` further
-from the reference than the hinge it covers, once for every hinge on the way from the
-reference to it. The panels between grow by that amount; their other edges move with
-them.
+has the outline of the board panel, and its hinges lie where the board's do. Every
+other hinge of the wrap, a turn-in hinge included, lies further out than the edge it
+covers by `allowance` for every hinge between it and the reference panel, not counting
+itself. "Further out" is measured at right angles to the hinge, away from its panel
+nearer the reference. So a wall next to the reference is `allowance` deeper than the
+board wall, and its side edges do not move; the panels beyond move with their hinges.
+A processor MAY refuse an `allowance` above `0mm` on a covered piece whose geometry
+makes this ambiguous: a curved hinge, several hinges between two panels, or hinges in a
+ring (E240).
 
 **Turn-ins.** Every edge of a wrap panel that covers a free edge of the board and is
 listed in `edges` carries a turn-in: a panel of depth `turn_in`, hinged to that edge by
 `hinge_kind`, with role `turn_in` and the hinge attribute `angle: 180deg`. It is reached
-as `<edge>.turn_in`, for example `cover.front.bottom.turn_in`. A turn-in is as long as
-its edge.
+as `<edge>.turn_in`, for example `cover.front.bottom.turn_in`; on an edge without a
+name it is reached through the directional selector of the edge when that is unique
+(`cover.top.left.turn_in`), else as `edge<n>.turn_in`, where `n` counts the edges of the
+outline from 1. With `face: inside` the angle is `-180deg`: the sheet turns over the
+edge to the outside. A turn-in spans its edge; the corner rule then cuts its two sides.
+An edge that is free in more than one run, and a curved edge, cannot carry a turn-in
+(E314).
 
 **Corners.** Where two turn-ins meet at a convex corner of the wrap, each is cut back
-from the corner point: with `mitre`, along the line at 45° to its edge, moved back by
-half of `corner_gap`; with `square`, along the line perpendicular to its edge at the
-corner point, so that the square between them is empty, and `corner_gap` is not used.
-At a concave corner the two turn-ins are cut along the bisector of the corner.
+from the corner point. With `mitre`, the cut line of each is the bisector of the angle
+between the two edges (45° at a square corner), moved into the turn-in, at right angles
+to itself, by half of `corner_gap`; the hinge of the turn-in ends where the cut line
+meets it. With `square`, the cut line is perpendicular to the edge at the corner point,
+so that the area between the two turn-ins is empty, and `corner_gap` is not used. At a
+concave corner the two turn-ins are cut along the bisector of the corner.
 
 **Statements in the body** are geometry statements on the wrap, after it is derived: a
 window, a thumb cut, a text. They name the wrap's panels without the wrap's name.
@@ -540,10 +559,12 @@ same name by the same angle. Turn-ins fold by their own angle, 180° unless a `f
 names them. The wrap lies on the covered piece as by `laminated_onto` (9.7); it needs no
 `fit` and MUST NOT be moved by one (E405).
 
-A processor MUST report a wrap whose turn-ins overlap after the corner rule, or an entry
+A processor MUST report a wrap whose turn-ins overlap in the flat after the corner rule, or an entry
 of `edges` that is not a free edge of the covered piece (E314), and SHOULD warn when a
 turn-in is deeper than the panel it folds onto (W314).
 
 In the resolved dieline a wrap is a piece with the property `covers`, the name of the
-covered piece. In the solved profile it is written as an ordinary `piece`, followed in
+covered piece; its panels and hinges carry the names `<wrap>.<name>`. So that the solved
+profile reads back, a piece may declare names that begin with its own name, as an
+exception to 2.7. In the solved profile it is written as an ordinary `piece`, followed in
 each folding by `fit <wrap> laminated_onto <piece>`.

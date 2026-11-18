@@ -192,7 +192,8 @@
             "$ref": "#/$defs/name"
           },
           "class": {
-            "type": "string"
+            "type": "string",
+            "description": "The label of the material (chapter 4): a free word without meaning in the language."
           },
           "caliper": {
             "type": "number",

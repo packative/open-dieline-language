@@ -1,0 +1,89 @@
+<svg role="img" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 642 278">
+<g id="board" transform="translate(60 184) scale(1 -1)">
+<path d="M0 0 L184 0 L184 124 L0 124 L0 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 -50 L184 -50 L184 0 L0 0 L0 -50 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 124 L184 124 L184 174 L0 174 L0 124 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M-50 0 L0 0 L0 124 L-50 124 L-50 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M184 0 L234 0 L234 124 L184 124 L184 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 -50 L184 -50 L184 0" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M0 0 L0 -50" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M184 124 L184 174 L0 174 L0 124" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M-50 0 L0 0" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M0 124 L-50 124 L-50 0" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M184 0 L234 0 L234 124 L184 124" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M0 0 L184 0" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M0 124 L184 124" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M0 0 L0 124" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M184 0 L184 124" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<text transform="translate(92.00 62.00) scale(1 -1)" font-size="15.29" text-anchor="middle" dominant-baseline="central" fill="#5b03af">base</text>
+<text transform="translate(92.00 -25.00) scale(1 -1)" font-size="15.29" text-anchor="middle" dominant-baseline="central" fill="#5b03af">front</text>
+<text transform="translate(92.00 149.00) scale(1 -1)" font-size="15.29" text-anchor="middle" dominant-baseline="central" fill="#5b03af">back</text>
+<text transform="translate(-25.00 62.00) scale(1 -1)" font-size="15.29" text-anchor="middle" dominant-baseline="central" fill="#5b03af">left</text>
+<text transform="translate(209.00 62.00) scale(1 -1)" font-size="15.29" text-anchor="middle" dominant-baseline="central" fill="#5b03af">right</text>
+</g>
+<g id="cover" transform="translate(381 201) scale(1 -1)">
+<path d="M0 0 L184 0 L184 124 L0 124 L0 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 -52 L2.121 -52 L181.879 -52 L184 -52 L184 -49.879 L184 0 L0 0 L0 -49.879 L0 -52 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 124 L184 124 L184 173.879 L184 176 L181.879 176 L2.121 176 L0 176 L0 173.879 L0 124 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M-52 0 L-49.879 0 L0 0 L0 124 L-49.879 124 L-52 124 L-52 121.879 L-52 2.121 L-52 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M184 0 L233.879 0 L236 0 L236 2.121 L236 121.879 L236 124 L233.879 124 L184 124 L184 0 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 -49.879 L0 0 L-15 -15 L-15 -34.879 L0 -49.879 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M17.121 -67 L166.879 -67 L181.879 -52 L2.121 -52 L17.121 -67 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M184 -49.879 L199 -34.879 L199 -15 L184 0 L184 -49.879 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M184 124 L199 139 L199 158.879 L184 173.879 L184 124 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M2.121 176 L181.879 176 L166.879 191 L17.121 191 L2.121 176 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 124 L0 173.879 L-15 158.879 L-15 139 L0 124 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M-49.879 124 L0 124 L-15 139 L-34.879 139 L-49.879 124 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M-52 2.121 L-52 121.879 L-67 106.879 L-67 17.121 L-52 2.121 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M-34.879 -15 L-15 -15 L0 0 L-49.879 0 L-34.879 -15 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M199 -15 L218.879 -15 L233.879 0 L184 0 L199 -15 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M236 2.121 L251 17.121 L251 106.879 L236 121.879 L236 2.121 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M184 124 L233.879 124 L218.879 139 L199 139 L184 124 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 -52 L2.121 -52" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M181.879 -52 L184 -52 L184 -49.879" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M0 -49.879 L0 -52" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M184 173.879 L184 176 L181.879 176" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M2.121 176 L0 176 L0 173.879" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M-52 0 L-49.879 0" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M-49.879 124 L-52 124 L-52 121.879" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M-52 2.121 L-52 0" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M233.879 0 L236 0 L236 2.121" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M236 121.879 L236 124 L233.879 124" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M0 0 L-15 -15 L-15 -34.879 L0 -49.879" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M17.121 -67 L166.879 -67 L181.879 -52" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M2.121 -52 L17.121 -67" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M184 -49.879 L199 -34.879 L199 -15 L184 0" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M184 124 L199 139 L199 158.879 L184 173.879" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M181.879 176 L166.879 191 L17.121 191 L2.121 176" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M0 173.879 L-15 158.879 L-15 139 L0 124" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M-15 139 L-34.879 139 L-49.879 124" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M-52 121.879 L-67 106.879 L-67 17.121 L-52 2.121" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M-34.879 -15 L-15 -15" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M-49.879 0 L-34.879 -15" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M199 -15 L218.879 -15 L233.879 0" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M236 2.121 L251 17.121 L251 106.879 L236 121.879" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M233.879 124 L218.879 139 L199 139" fill="none" stroke="#dc2626" stroke-width="1.23"/>
+<path d="M0 0 L184 0" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M0 124 L184 124" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M0 0 L0 124" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M184 0 L184 124" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M0 -49.879 L0 0" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M2.121 -52 L181.879 -52" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M184 -49.879 L184 0" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M184 124 L184 173.879" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M2.121 176 L181.879 176" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M0 124 L0 173.879" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M-49.879 124 L0 124" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M-52 2.121 L-52 121.879" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M-49.879 0 L0 0" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M184 0 L233.879 0" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M236 2.121 L236 121.879" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<path d="M184 124 L233.879 124" fill="none" stroke="#2f6bff" stroke-width="1.23" stroke-dasharray="4 2"/>
+<text transform="translate(92 16) rotate(0) scale(1 -1)" font-size="8.571" text-anchor="middle" fill="#6b7280" font-family="sans-serif">Cover</text>
+<text transform="translate(92.00 62.00) scale(1 -1)" font-size="15.29" text-anchor="middle" dominant-baseline="central" fill="#5b03af">base</text>
+<text transform="translate(92.00 -26.00) scale(1 -1)" font-size="15.29" text-anchor="middle" dominant-baseline="central" fill="#5b03af">front</text>
+<text transform="translate(92.00 150.00) scale(1 -1)" font-size="15.29" text-anchor="middle" dominant-baseline="central" fill="#5b03af">back</text>
+<text transform="translate(-26.00 62.00) scale(1 -1)" font-size="15.29" text-anchor="middle" dominant-baseline="central" fill="#5b03af">left</text>
+<text transform="translate(210.00 62.00) scale(1 -1)" font-size="15.29" text-anchor="middle" dominant-baseline="central" fill="#5b03af">right</text>
+</g>
+</svg>

@@ -77,7 +77,9 @@ MUST let its caller supply any attribute of any material of a design, addressed 
 `<material>.<key>`: `board.caliper`, `board.grain`. A supplied value replaces the one
 the program states, before anything else is evaluated (11.1).
 
-- A supplied value has the type of the attribute (E201).
+- A supplied value has the type of the attribute (E201). A bare number is read in
+  millimetres for a length and in degrees for an angle.
+- A value for a material the design does not declare is E200.
 - `caliper` MUST be known after binding: stated in the program or supplied (E204).
 - A program SHOULD state the values it was designed with, so that it evaluates alone.
 - A `require` may limit the boards a design accepts:

@@ -4,7 +4,7 @@ description: "Index of the complete ODL example programs, with what each one dem
 
 # Examples
 
-Seven complete programs. Each page shows the flat layout, what the example demonstrates
+Ten complete programs. Each page shows the flat layout, what the example demonstrates
 and the full source. The sources are in `examples/` and are parsed in CI.
 
 | Example | Demonstrates |
@@ -15,6 +15,9 @@ and the full source. The sources are in `examples/` and are parsed in CI.
 | [Tray and Lid](tray-and-lid.md) | Two pieces, notches, glue joins, a fit |
 | [Pillow Pack](pillow-pack.md) | Curved creases and path outlines |
 | [Counter Tray](counter-tray.md) | Mirror, fillets, a table, labels in three languages, folding by kind |
+| [Carton with Options](carton-with-options.md) | Blocks inside a path, a blank that an option adds |
+| [Rigid Box](rigid-box.md) | A board and the sheet wrapped round it, with turn-ins |
+| [Curved-Front Tray](curved-front-tray.md) | A curved hinge made of a chain of tangent arcs |
 | [Solved Profile](solved-profile.md) | Explicit coordinates only |
 
 <div class="odl-cards" markdown>
