@@ -1,6 +1,8 @@
 # Proposal 0003: Curved hinges of several segments (target: 0.4)
 
-Status: proposed.
+Status: accepted into draft 0.4. Where this text differs from the specification, the
+specification holds. The open questions were settled as proposed: tangency within 1°,
+and straight segments anywhere in a chain.
 
 ## Motivation
 

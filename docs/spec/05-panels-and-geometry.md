@@ -71,7 +71,8 @@ panel label = rect(40mm, 20mm) at (300mm, 0mm) rotate 90deg
 
 **Attached panel.** With `on <edge>`, the panel hangs from an edge of a panel declared
 earlier, and that edge becomes a hinge between the two (5.6). The edge is straight, or
-one curved segment (an arc or a Bézier segment) for a curved crease.
+one curved segment (an arc or a Bézier segment) for a curved crease. A curved crease
+made of several segments is declared with `hinge ... along` (5.6).
 
 ```odl
 panel right: wall = extend(W) on front.right
@@ -280,7 +281,8 @@ A hinge is a fold line shared by exactly two panels. Hinges have their own names
     ```
 
     `a ~ b` denotes the hinge between two panels. The two outlines MUST share one
-    straight segment, several collinear ones, or one curved segment, longer than the
+    straight segment, several collinear ones, one curved segment, or a chain of
+    tangent segments (see "Curved hinges" below), longer than the
     drawing `tolerance` (E304); the hinge is all of it. With `along <path>`, the hinge is
     that path instead, which MUST lie on the shared boundary; the rest of the shared
     boundary is left untooled. This is the form the solved profile uses, and the way to
@@ -300,7 +302,7 @@ A hinge is a fold line shared by exactly two panels. Hinges have their own names
     ```
 
     The path is written in the frame of the panel being split. It is one straight
-    segment or one curved segment and MUST run from boundary to boundary without touching
+    segment, one curved segment or a chain as a curved hinge allows, and MUST run from boundary to boundary without touching
     the outline in between. The original name stops being a panel. The first new name is
     the part to the right of the path direction, the second the part to the left. Both
     keep the role and the frame of the original. Hinges and lines of the original go to
@@ -327,10 +329,36 @@ panel is declared as a free panel and joined with `hinge`; the hole MUST have be
 before the hinge is declared. Along the hinge, the cut line of the hole is `untooled`
 (6.2): the hinge is the only tooling there.
 
-**Curved hinges.** A curved hinge is one circular arc or one cubic Bézier segment that
-does not cross its own chord and has no inflection (E307). Board folded along a curved
-crease does not stay flat. ODL records the crease and its fold angle; the folded shape
-is outside the language (9.4).
+**Curved hinges.** A curved hinge is one circular arc, one cubic Bézier segment, or a
+**chain** of arcs, Bézier segments and straight segments. It is declared with
+`hinge ... along` or `split`; an attached panel hangs from one segment. The rules
+(E307 otherwise):
+
+- consecutive segments of a chain are tangent where they meet, within 1°; a chain with
+  a corner is two hinges;
+- the hinge does not cross itself or its own chord;
+- it has no inflection: every curved segment bends to the same side. Straight segments
+  may stand anywhere in a chain;
+- its two end points do not coincide.
+
+```odl
+let crease = path {
+  move (0mm, 0mm)
+  arc to (25mm, -9mm) radius 40mm ccw
+  arc to (W - 25mm, -9mm) radius 260mm ccw
+  arc to (W, 0mm) radius 40mm ccw
+}
+hinge front_fold: base ~ front along crease
+```
+
+The **chord** of a curved hinge is the straight line from the start of its first
+segment to the end of its last; the direction of the hinge (5.3) is that of its chord.
+`.length` is the sum of the segment lengths, and positions with `@` run along the
+chain. A chain of straight segments only is not a curved hinge: collinear runs are the
+several runs of a straight hinge, above.
+
+Board folded along a curved crease does not stay flat. ODL records the crease and its
+fold angle; the folded shape is outside the language (9.4).
 
 Hinge attributes:
 
@@ -340,7 +368,7 @@ Hinge attributes:
 | `relief` | length | Shortens the tooled line by this amount at each end. The two ends are left untooled. Not used together with `along`. |
 
 A hinge has `.length` (along the line), `.chord` (straight distance between its ends),
-`.start`, `.end`, `.kind` and `.curved`. A `split` takes the same attributes after its
+`.start`, `.end`, `.kind` and `.curved`, which is true when any segment is curved. A `split` takes the same attributes after its
 names.
 
 ## 5.7 The fold graph

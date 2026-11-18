@@ -59,7 +59,7 @@ design NAME "Title" {
 | Piece | `piece NAME ["Title"] [of MATERIAL] { count: 1  grain_axis: y  ... }` (optional when there is one blank) |
 | Free panel | `panel NAME[: ROLE] = SHAPE [at (x, y)] [rotate ANGLE] [mirrored]` |
 | Attached panel | `panel NAME[: ROLE] = SHAPE on EDGE [from A to B] [as KIND]` |
-| Hinge between existing panels | `hinge NAME: A ~ B [as KIND]` |
+| Hinge between existing panels | `hinge NAME: A ~ B [along PATH] [as KIND]`. A curved hinge is one arc, one curve, or a chain of tangent segments bending to one side |
 | Split a panel | `split NAME: PANEL along PATH [as KIND] into A, B` |
 | Linework | `draw KIND NAME [in PANEL] = SHAPE [at POINT] [rotate ANGLE]` |
 | Text | `text NAME [in PANEL] = "string" at POINT { height: 3mm }` |
