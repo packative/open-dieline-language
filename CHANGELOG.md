@@ -11,10 +11,14 @@ Added:
   (5.5, proposal 0002). A segment name in a `for` block carries an index: `as tread[i]`.
 - A `piece` inside an `if` block directly in a design: an option adds or removes a blank
   (2.5, proposal 0002).
+- A curved hinge may be a chain of tangent arcs, Bézier segments and straight segments
+  that bend to one side, declared with `hinge ... along` or `split` (5.6, proposal 0003).
 
 Changed:
 
 - Version line is `odl 0.4`.
+- E307 no longer rejects a curved hinge of several segments; it reports a corner in the
+  chain, a crossing, an inflection, or a hinge that ends where it starts.
 - E205 also covers a `piece` in a block that is not directly in the design and a block
   that mixes pieces with geometry; E204 a design that resolves to no piece.
 

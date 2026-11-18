@@ -106,3 +106,22 @@ design d {
 def test_version_line_of_the_previous_draft_is_accepted():
     assert odl_lang.check("odl 0.3\ndesign d { panel a = rect(1mm, 1mm) }\n") == []
     assert odl_lang.check("odl 0.5\n")[0].code == "E101"
+
+
+def test_a_curved_hinge_of_several_segments():
+    src = """odl 0.4
+design d {
+  param W: length = 120mm
+  let crease = path {
+    move (0mm, 0mm)
+    arc to (25mm, -9mm) radius 40mm ccw
+    arc to (W - 25mm, -9mm) radius 260mm ccw
+    arc to (W, 0mm) radius 40mm ccw
+  }
+  panel base = path { move (0mm, 0mm) follow crease line to (W, 80mm) line to (0mm, 80mm) close }
+  panel front = path { move (W, 0mm) follow crease reversed line to (0mm, -30mm) line to (W, -30mm) close }
+  hinge front_fold: base ~ front along crease as crease
+  folding erect { base: base  step { fold front_fold to 80deg } }
+}
+"""
+    assert odl_lang.check(src) == []

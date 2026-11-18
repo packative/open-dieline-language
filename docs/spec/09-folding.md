@@ -117,7 +117,7 @@ the folded package is outside the language (0.3).
 5. Closing hinges are not driven. A `fold` that names one states the angle it must have;
    a Level 2 processor verifies it (E420).
 
-**Curved hinges.** A fold angle on a curved hinge is a statement of intent: the angle
+**Curved hinges.** A fold angle on a curved hinge, of one segment or a chain (5.6), is a statement of intent: the angle
 the designer wants between the two panels at the crease. ODL records it and defines no
 folded shape for it. A panel that hangs from a curved hinge, and everything behind it in
 the fold tree, has no position in the reference model.

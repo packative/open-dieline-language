@@ -37,7 +37,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E304 | A hinge does not lie on the boundary of both its panels; runs between two panels are not on one line or overlap; a cut removes part of a hinge; two coinciding outline segments state different kinds. |
 | E305 | The fold graph of a piece is not connected. |
 | E306 | A cut shape separates a panel into two regions. |
-| E307 | A curved hinge crosses its chord, has an inflection, or is made of more than one segment. |
+| E307 | A curved hinge crosses itself or its chord, has an inflection, has a corner between two of its segments, or ends where it starts. |
 | E308 | A `split` path crosses a hinge or a line of the panel. |
 | E310 | The outline path of an attached panel does not run from `(b, 0)` to `(0, 0)`. |
 | E311 | A slit leaves its panel. |

@@ -108,7 +108,8 @@ The exact placement of each relation is defined in chapter [9.7](../spec/09-fold
 
 ## Curved Creases
 
-A hinge may be one arc or one Bézier segment. ODL records the crease and the fold angle
+A hinge may be one arc, one Bézier segment, or a chain of tangent segments declared
+with `hinge ... along`. ODL records the crease and the fold angle
 you intend. It defines no folded shape for it: board bends along a curved crease, and
 how that shape is computed or shown is left to the tool.
 
