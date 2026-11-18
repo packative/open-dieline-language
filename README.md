@@ -7,7 +7,7 @@ die drawing and the folded model from it.
 
 Status: **draft 0.3**. This repository holds the language, its documentation and a
 syntax checker. Programs that evaluate, draw or convert ODL are processors and live in
-their own repositories. See [`ROADMAP.md`](ROADMAP.md).
+their own repositories.
 
 ```odl
 odl 0.3

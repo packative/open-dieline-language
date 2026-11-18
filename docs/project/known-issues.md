@@ -75,7 +75,10 @@ of 523 templates showed what such a library uses that 0.2 could not say.
 | This repository checks syntax only | Whether a program is well-named, well-typed and geometrically sound is decided by a processor. Processors are separate projects |
 | One implementation | The rules have been exercised by one processor, written from the specification. A second, independent one has not confirmed them |
 | Words and strings in the JSON form | Both are JSON strings; a writer of the solved profile tells them apart by the key |
-| Existing libraries need rewriting | A template that draws loose lines converts automatically only to the solved profile, which has no parameters. A parametric version is written panel-first, by hand or by a tool that does not exist yet |
+| Options that add a vertex or a blank cannot stay parameters | A `path` is one statement and a `piece` cannot stand in an `if`. [Proposal 0002](proposal-0002.md) adds both for 0.4 |
+| A curved hinge is one arc or one Bézier segment | A curved crease made of several segments cannot be a hinge |
+| Laminated constructions are placed, not built | `laminated_onto` places a wrap; turn-ins and wrapped edges have no constructs |
+| No solver-aided relations | The words are reserved in chapter 8.4; a program states every coordinate by expression |
 | Verification has no board thickness | An error smaller than the tolerance, about one caliper, passes. Which glued panel is inside is recorded, not measured |
 | Curved creases have no folded shape | Joins behind a curved crease are not verified |
 | Chapter 13 is informative | The mappings to PDF processing steps and CFF2 were compiled from public descriptions and are not confirmed against the standards |

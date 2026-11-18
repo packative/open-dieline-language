@@ -85,14 +85,14 @@ become programs too.
 | A structural designer or CAD developer | [Your First Dieline](get-started/first-dieline.md), then [Core Concepts](get-started/concepts.md) |
 | Building a tool that reads or writes ODL | [Reference](reference/index.md) and the [Grammar](reference/grammar.md) |
 | An AI agent, or building one | [For AI Agents](agents/index.md) and the [Spec Card](agents/spec-card.md) |
-| Evaluating ODL as a format | [Design Rationale](project/design-rationale.md), [Known Issues](project/known-issues.md), [Roadmap](project/roadmap.md) |
+| Evaluating ODL as a format | [Design Rationale](project/design-rationale.md), [Known Issues](project/known-issues.md) |
 
 ## Status
 
 ODL is a draft. This repository holds the language: the specification, the grammar, the
 schema of the result, the examples, and a [syntax checker](reference/syntax-checker.md).
 Programs that evaluate ODL, draw it or convert to and from it are processors; they are
-separate projects. The [Roadmap](project/roadmap.md) lists what comes next and the
-[Known Issues](project/known-issues.md) page lists the limits of this draft.
+separate projects. The [Known Issues](project/known-issues.md) page lists the limits of
+this draft and what is proposed for the next one.
 
 ODL is published by Packative under the Apache License 2.0.

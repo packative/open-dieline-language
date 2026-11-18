@@ -91,7 +91,6 @@ nav:
       - agents/index.md
       - Spec Card: agents/spec-card.md
   - Project:
-      - Roadmap: project/roadmap.md
       - Proposal for 0.3: project/proposal-0001.md
       - Proposal for 0.4: project/proposal-0002.md
       - Known Issues: project/known-issues.md
