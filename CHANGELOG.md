@@ -2,7 +2,7 @@
 
 ## 0.3 (draft, unreleased)
 
-Makes ODL able to carry an existing library of parametric templates (proposal 0001).
+Makes ODL able to carry an existing library of parametric templates.
 Programs written for 0.2 stay valid after changing the version line, unless they declare
 one of the new reserved words as a name.
 
