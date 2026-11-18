@@ -1,5 +1,5 @@
 ---
-description: "The tooling line kinds (cut, crease, score, perf, perf_crease, half_cut, kiss_cut, emboss) with their arguments, custom kinds, print and annotation kinds, bridges and nicks."
+description: "The tooling line kinds (cut, crease, score, perf, perf_crease, half_cut, kiss_cut, braille, drill) with their arguments, custom kinds, print and annotation kinds, bridges and nicks."
 ---
 
 # 6. Line kinds
@@ -19,7 +19,6 @@ A kind is a word, not a declared name (2.6).
 | `perf_crease` | Cut-crease: cuts through the board alternating with creased lengths. | in part | yes |
 | `half_cut` | The knife cuts part of the way through the board, from one face. | no | yes |
 | `kiss_cut` | The knife cuts through the top layer of a laminate and leaves the carrier whole. | no | no |
-| `emboss` | The board is raised or sunk inside a closed outline. | no | no |
 | `braille` | Braille dots are embossed inside a closed outline. The dots are artwork; ODL states the area and the tool side. | no | no |
 | `drill` | A drill removes a round hole. The hole is made by drilling, not by the die. | yes | no |
 
@@ -37,8 +36,6 @@ Arguments of each kind:
 | `perf_crease` | `side` | `inside`, `outside` | `outside` | The face the creasing rule enters. |
 | `half_cut`, `kiss_cut` | `side` | `inside`, `outside` | `outside` | The face the knife enters. |
 | `half_cut` | `depth` | number | `50%` | Cut depth as a fraction of the caliper, more than 0 and less than 1. |
-| `emboss` | `side` | `inside`, `outside` | `outside` | The face that is raised. |
-| `emboss` | `height` | length | none | Height of the relief. |
 | `braille` | `side` | `inside`, `outside` | `inside` | The face the embossing tool enters. With `inside`, the dots are read on the outside. |
 | `braille` | `height` | length | none | Height of the dots. |
 
@@ -83,7 +80,7 @@ processor produces the same cuts:
 | A hinge (`on ... as`, `hinge ... as`, `split ... as`) | every kind that can be a hinge (E231 otherwise) | `crease` |
 | `draw` (7.1) | any kind | none; the kind is required |
 
-`emboss` and `braille` are drawn as closed shapes only, and `drill` as a circle only
+`braille` is drawn as a closed shape only, and `drill` as a circle only
 (E231 otherwise). `braille` does not cut: it changes no outline and makes no hole. A `drill` circle removes material like a closed `cut` shape: it makes a hole in
 the panel, and a hinge MUST NOT pass through it (E304).
 
@@ -119,7 +116,7 @@ which exporters use to choose a layer.
 | `construction` | annotation | Helper geometry; not exported to manufacturing files. |
 
 Tooling kinds are of class `tooling`. Print and finishing areas (bleed, safety margin,
-varnish, foil, registration marks) are not kinds of the language: they are derived from
+varnish, foil, embossing, registration marks) are not kinds of the language: they are derived from
 the cut outline by the system that prepares the print (0.3). A design that must carry
 one uses a custom kind (6.5). Text is written with the `text` statement (7.2).
 

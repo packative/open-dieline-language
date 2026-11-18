@@ -36,7 +36,7 @@ Changed:
 
 Removed (proposal 0007):
 
-- The kinds `bleed`, `safety`, `varnish_free` and `registration`: print and finishing
+- The kinds `bleed`, `safety`, `varnish_free`, `registration` and `emboss`: print and finishing
   areas are derived from the cut outline by the system that prepares the print. A design
   that must carry one uses a custom kind.
 - The process keys `bleed`, `safety` and `print_face`.

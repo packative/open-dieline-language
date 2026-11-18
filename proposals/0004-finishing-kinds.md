@@ -29,7 +29,7 @@ draw drill(diameter: 6mm) hang_hole in header at header.center
 
 Rules:
 
-- `braille` on an open line is E231, as for `emboss`.
+- `braille` on an open line is E231.
 - `braille` does not cut: it does not change a panel outline and creates no hole.
 - `drill` removes material like a `cut` circle: it creates a hole in the panel, and a
   hinge may not pass through it (E304). `drill` on a shape that is not a circle is E231.

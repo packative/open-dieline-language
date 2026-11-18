@@ -109,7 +109,7 @@ Every drawing above comes from a complete program in [`examples/`](examples).
 |---|---|
 | **Parameters** | Typed, with units, ranges, defaults and labels in several languages; roles and groups; tables; outputs |
 | **Structure** | Named panels attached edge to edge or to part of an edge; fillets; groups and mirror; loops; reusable components |
-| **Line kinds** | `cut`, `crease`, `score`, `perf`, `perf_crease`, `half_cut`, `kiss_cut`, `emboss`, each with its arguments; `braille`, `drill`; bridges and nicks; glue areas and annotation kinds; custom kinds |
+| **Line kinds** | `cut`, `crease`, `score`, `perf`, `perf_crease`, `half_cut`, `kiss_cut`, each with its arguments; `braille`, `drill`; bridges and nicks; glue areas and annotation kinds; custom kinds |
 | **Material** | The board values the geometry depends on: caliper, grain, bend radius, allowances. Usable in expressions, supplied by the CAD system |
 | **Folding** | Named foldings with steps and signed angles; curved creases; joins between faces, between edges, and of a tab through a slot; fits between pieces |
 | **Verification** | `require` on inputs, built-in geometry rules, `check` on results, checkable joins; every problem has a code |
