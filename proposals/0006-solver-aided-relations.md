@@ -70,6 +70,84 @@ free: "free" NAME ":" type ["in" bound ".." bound] ["=" expr]
 relate: "relate" (relation_call | expr) ["in" NAME]
 ```
 
+## Example: before and after
+
+Today, in ODL 0.3:
+
+```odl
+odl 0.3
+
+design tab_lock "Wall with a tab that locks into the base" {
+  param L: length = 100mm
+  param D: length = 60mm
+  param H: length = 40mm
+  param tab_w: length = 20mm
+
+  material board = corrugated { caliper: 1.5mm }
+  let t = board.caliper
+
+  panel base = rect(L, D)
+  panel wall_a: wall = extend(H) on base.bottom
+  panel ear: wall = extend(D / 2) on wall_a.right
+  panel tab: lock = extend(8mm) on ear.bottom from (D / 2 - tab_w) / 2 to (D / 2 + tab_w) / 2
+
+  # The slot position is derived by hand from the fold: the ear turns 90deg, so the tab
+  # lands one caliper inside the right edge of the base.
+  draw cut slot in base = path {
+    move (L - t, (D / 2 - tab_w) / 2)
+    line to (L - t, (D / 2 + tab_w) / 2)
+  }
+
+  folding erect {
+    base: base
+    step "Raise the wall" { fold wall_a to 90deg }
+    step "Turn the ear" { fold ear to 90deg }
+    step "Lock" { fold tab to 90deg }
+    join slot lock: tab through slot
+  }
+}
+```
+
+With this proposal:
+
+```text
+odl 0.5
+
+design tab_lock "Wall with a tab that locks into the base" {
+  param L: length = 100mm
+  param D: length = 60mm
+  param H: length = 40mm
+  param tab_w: length = 20mm
+
+  material board = corrugated { caliper: 1.5mm }
+
+  panel base = rect(L, D)
+  panel wall_a: wall = extend(H) on base.bottom
+  panel ear: wall = extend(D / 2) on wall_a.right
+  panel tab: lock = extend(8mm) on ear.bottom from (D / 2 - tab_w) / 2 to (D / 2 + tab_w) / 2
+
+  free slot_x: length in L - 10mm..L = L - 2mm
+  free slot_y: length in 0mm..D / 2 = D / 8
+
+  draw cut slot in base = path {
+    move (slot_x, slot_y)
+    line to (slot_x, slot_y + tab_w)
+  }
+
+  folding erect {
+    base: base
+    step "Raise the wall" { fold wall_a to 90deg }
+    step "Turn the ear" { fold ear to 90deg }
+    step "Lock" { fold tab to 90deg }
+    join slot lock: tab through slot
+  }
+
+  relate mate(tab, slot) in erect
+}
+```
+
+The author states that the tab meets the slot; the slot position is computed from the folding instead of derived by hand.
+
 ## Not proposed
 
 - Free values of type `int`, `bool` or `enum`: no search over structure.

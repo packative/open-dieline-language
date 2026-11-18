@@ -37,6 +37,50 @@ Rules:
 Grammar: three words are added to the kind names; `drill ... at <point>` uses the
 existing placement.
 
+## Example: before and after
+
+Today, in ODL 0.3:
+
+```odl
+odl 0.3
+
+design header_card "Header card" {
+  param W: length = 90mm
+  param H: length = 140mm
+
+  panel card = rect(W, H)
+
+  # custom kinds: every program picks its own names and arguments
+  draw x_foil(action: none, tool: "hot") logo_area in card = rect(40mm, 12mm, origin: center) at card.center
+  draw x_braille(action: pressing, side: inside) name_area in card = rect(50mm, 14mm) at (20mm, 12mm)
+  draw cut hang_hole in card = circle(6mm) at (W / 2, H - 12mm)
+
+  # a rule about braille can only be written against the custom name
+  check min_gap(x_braille, cut) >= 5mm "Braille stays clear of the edge"
+}
+```
+
+With this proposal:
+
+```text
+odl 0.4
+
+design header_card "Header card" {
+  param W: length = 90mm
+  param H: length = 140mm
+
+  panel card = rect(W, H)
+
+  draw foil(method: hot) logo_area in card = rect(40mm, 12mm, origin: center) at card.center
+  draw braille name_area in card = rect(50mm, 14mm) at (20mm, 12mm)
+  draw drill(diameter: 6mm) hang_hole in card at (W / 2, H - 12mm)
+
+  check min_gap(braille, cut) >= 5mm "Braille stays clear of the edge"
+}
+```
+
+The three lines mean the same in every program, and the hole is stated as drilled, not die-cut.
+
 ## Not proposed
 
 - Braille text content and dot layout. They belong to the artwork.

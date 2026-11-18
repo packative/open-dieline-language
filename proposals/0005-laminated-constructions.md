@@ -63,6 +63,82 @@ Grammar sketch:
 wrap: "wrap" NAME lstring? "of" NAME "on" NAME "{" (attr | geom_stmt)* "}"
 ```
 
+## Example: before and after
+
+Today, in ODL 0.3:
+
+```odl
+odl 0.3
+
+design rigid_lid "Rigid lid, board and wrap" {
+  param L: length = 200mm
+  param W: length = 120mm
+  param H: length = 30mm
+  param turn: length = 15mm
+
+  material greyboard = solid_board { caliper: 2mm }
+  material art_paper = paper { caliper: 0.15mm }
+  let t = greyboard.caliper
+
+  piece board of greyboard {
+    panel top = rect(L, W)
+    panel front: wall = extend(H) on top.bottom as score
+    panel back: wall = extend(H) on top.top as score
+    panel left: wall = extend(H) on top.left as score
+    panel right: wall = extend(H) on top.right as score
+  }
+
+  # The wrap repeats every size of the board, plus allowances worked out by hand.
+  # Nothing reports an error when the board changes and the wrap does not.
+  piece cover of art_paper {
+    panel top = rect(L + 2 * t, W + 2 * t)
+    panel front: wall = extend(H + t) on top.bottom as score
+    panel back: wall = extend(H + t) on top.top as score
+    panel left: wall = extend(H + t) on top.left as score
+    panel right: wall = extend(H + t) on top.right as score
+    panel front_turn = extend(turn, taper: 45deg) on front.bottom as score
+    panel back_turn = extend(turn, taper: 45deg) on back.top as score
+    panel left_turn = extend(turn, taper: 45deg) on left.left as score
+    panel right_turn = extend(turn, taper: 45deg) on right.right as score
+  }
+
+  folding made {
+    fit cover laminated_onto board
+  }
+}
+```
+
+With this proposal:
+
+```text
+odl 0.4
+
+design rigid_lid "Rigid lid, board and wrap" {
+  param L: length = 200mm
+  param W: length = 120mm
+  param H: length = 30mm
+
+  material greyboard = solid_board { caliper: 2mm }
+  material art_paper = paper { caliper: 0.15mm }
+
+  piece board of greyboard {
+    panel top = rect(L, W)
+    panel front: wall = extend(H) on top.bottom as score
+    panel back: wall = extend(H) on top.top as score
+    panel left: wall = extend(H) on top.left as score
+    panel right: wall = extend(H) on top.right as score
+  }
+
+  wrap cover of art_paper on board {
+    face: outside
+    turn_in: 15mm
+    corner: mitre
+  }
+}
+```
+
+The wrap follows the board: change `H` and the cover, its turn-ins and its corner cuts change with it.
+
 ## Not proposed
 
 - Liners and inner wraps with their own rules (flush cut, short by a margin). A liner is

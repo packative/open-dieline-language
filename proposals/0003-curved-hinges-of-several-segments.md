@@ -34,6 +34,73 @@ No syntax changes. `along <path>` and a `path` outline already accept several se
 only the rule that rejects them is relaxed. In the resolved dieline a hinge already has
 a list of `segments`.
 
+## Example: before and after
+
+Today, in ODL 0.3:
+
+```odl
+odl 0.3
+
+design curved_front "Tray wall on a curved crease" {
+  param W: length = 120mm
+  param D: length = 80mm
+  param H: length = 30mm
+
+  # The wanted crease is flat in the middle and tighter at the ends.
+  # 0.3 allows one arc only, so the crease is moved to a single arc of the same depth.
+  panel base = path {
+    move (0mm, 0mm)
+    arc to (W, 0mm) bulge -0.2 as front_edge
+    line to (W, D)
+    line to (0mm, D)
+    close
+  }
+  panel front: wall = path {
+    move (W, 0mm)
+    line to (W, H)
+    line to (0mm, H)
+    line to (0mm, 0mm)
+  } on base.front_edge
+}
+```
+
+With this proposal:
+
+```text
+odl 0.4
+
+design curved_front "Tray wall on a curved crease" {
+  param W: length = 120mm
+  param D: length = 80mm
+  param H: length = 30mm
+
+  # the same crease as drawn: a tight arc, a flat arc, a tight arc, tangent at the joints
+  let crease = path {
+    move (0mm, 0mm)
+    arc to (25mm, -9mm) radius 40mm ccw
+    arc to (W - 25mm, -9mm) radius 260mm ccw
+    arc to (W, 0mm) radius 40mm ccw
+  }
+  panel base = path {
+    move (0mm, 0mm)
+    follow crease
+    line to (W, D)
+    line to (0mm, D)
+    close
+  }
+  panel front: wall = path {
+    move (W, 0mm)
+    follow crease reversed
+    line to (0mm, -H)
+    line to (W, -H)
+    close
+  }
+  hinge front_fold: base ~ front along crease as crease
+}
+```
+
+The three arcs are one hinge, `front_fold`, with one fold angle. In 0.3 the last line is E307.
+
 ## Not proposed
 
 - A curved hinge with an inflection (an S-shaped crease). Board does not fold along it
