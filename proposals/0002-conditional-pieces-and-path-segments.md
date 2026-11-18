@@ -4,30 +4,23 @@ Status: proposed.
 
 ## Motivation
 
-Draft 0.3 was measured a second time against a production library of 523 parametric
-templates, this time by converting every template to a parametric ODL program and
-checking the program against the template's own geometry for every option value.
+An option of a design often changes its shape, not only a dimension: a closure that is
+a tuck or a plain flap, a wall with or without a locking tab, a box sold with or without
+its lid. Draft 0.3 lets a geometry statement stand in an `if`, but two things cannot:
 
-| Result | Templates |
+| Limit in 0.3 | Effect |
 |---|---|
-| Converted to a parametric program | 495 |
-| Program confirmed against the template | 489 |
-| Every length parameter and every option live | 209 |
-
-Of the 789 options (enum and bool parameters) in the library, 483 became ODL parameters
-with `if` blocks. Two limits of the language account for 131 of the 306 that stayed
-fixed at their default:
-
-| Limit in 0.3 | Options | Templates |
-|---|---|---|
-| A `path` is one statement: an option that adds or removes a vertex changes the whole outline | 112 | 41 |
-| A `piece` cannot stand in an `if`: an option cannot add or remove a blank | 19 | 18 |
+| A `path` is one statement | An option that adds or removes a vertex replaces the whole outline |
+| A `piece` cannot stand in an `if` | An option cannot add or remove a blank |
 
 The first is the larger problem. A wall panel names every vertex of its outline, so an
-option at its top edge and an option at its bottom edge change the same statement. A
-converter must then write the outline once per combination of the two options: 16
-copies for two independent options of 4 values each. A person writing the design by
-hand meets the same wall.
+option at its top edge and an option at its bottom edge change the same statement. The
+outline must then be written once per combination of the two options: 16 copies for two
+independent options of 4 values each. The copies differ in a few segments and repeat the
+rest, which is hard to write, to review and to keep correct.
+
+The second has no workaround inside one design. Two designs must be written, one with
+the piece and one without, and everything they share is repeated.
 
 ## Proposed additions
 
