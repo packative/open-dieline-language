@@ -1,8 +1,11 @@
 <div align="center">
 
-<img src="docs/assets/favicon.svg" width="72" alt="">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/odl-logo-dark.svg">
+  <img src="docs/assets/brand/odl-logo-light.svg" width="260" alt="ODL">
+</picture>
 
-# ODL: Open Dieline Language
+# Open Dieline Language
 
 **Packaging dielines as text.** Name the panels, the folds and the cuts.
 Get an exact die drawing and a fold that can be checked.
@@ -185,4 +188,4 @@ then open an issue or add a file to [`proposals/`](proposals).
 
 ## License
 
-Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+Apache License 2.0. See [`LICENSE`](LICENSE).
