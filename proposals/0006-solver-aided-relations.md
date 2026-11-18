@@ -1,6 +1,10 @@
 # Proposal 0006: Solver-aided relations (Level 3) (target: 0.5)
 
-Status: proposed.
+Status: accepted into draft 0.4, ahead of its target. Where this text differs from the
+specification, the specification holds. Differences: a free value is written like a
+parameter, `free X: length = START in A..B`, with both ends of the range required;
+`clearance` is a function that returns a length; a free value that no relation depends
+on is a warning (W261), not an error; a processor below Level 3 reports E264.
 
 ## Motivation
 

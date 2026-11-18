@@ -165,3 +165,26 @@ design rigid_lid {
 """
     assert odl_lang.check(src) == []
     assert "wrap" in odl_lang.reserved_words()
+
+
+def test_free_values_and_relations():
+    src = """odl 0.4
+design tab_lock {
+  param L: length = 100mm
+  param tab_w: length = 20mm
+  panel base = rect(L, 60mm)
+  panel wall_a: wall = extend(40mm) on base.bottom
+  panel tab: lock = extend(8mm) on wall_a.right
+  free slot_x: length = L - 2mm in L - 10mm..L "Slot position"
+  free lean: angle = 0deg in -5deg..5deg
+  draw cut slot in base = path { move (slot_x, 10mm) line to (slot_x, 10mm + tab_w) }
+  folding erect { base: base  step { fold wall_a, tab to 90deg } }
+  relate mate(tab, slot) in erect "The tab meets the slot"
+  relate align(slot.start, tab.center, axis: y)
+  relate symmetric(wall_a, wall_a, about: axis(base.center, 90deg))
+  relate clearance(tab, base) >= 0.5mm in erect
+  relate slot_x <= L - 1mm
+}
+"""
+    assert odl_lang.check(src) == []
+    assert {"free", "relate"} <= set(odl_lang.reserved_words())

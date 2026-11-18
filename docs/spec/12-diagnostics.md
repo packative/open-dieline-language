@@ -31,6 +31,10 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E242 | Two passes of a loop declare the same name. |
 | E243 | The alternatives of a conditional `use` are not placed the same way. |
 | E250 | A `check` condition is false. |
+| E260 | The relations of a design have no common solution inside the ranges of its free values. |
+| E262 | A `relate` names an entity or a folding that does not exist, or gives a function operands of the wrong kind. |
+| E263 | The topology of a design depends on a free value. |
+| E264 | A design has `free` or `relate` and the processor is below Level 3. |
 | E301 | A panel outline is not closed, or crosses or touches itself. |
 | E302 | Two panels of a piece overlap in the flat. |
 | E303 | A shape function cannot build its shape from the given values. |
@@ -58,6 +62,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 
 | Code | Raised when |
 |---|---|
+| W261 | No relation depends on a free value; it keeps its start. |
 | W310 | Linework drawn in a panel leaves the piece. |
 | W311 | A spike of an outline, a run that encloses no area (5.9), was removed. |
 | W320 | A free outline segment has a kind other than `cut` or `untooled`. |

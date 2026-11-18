@@ -23,6 +23,8 @@ design: "design" NAME lstring? "{" design_item* "}"
             | process
             | piece
             | wrap
+            | free
+            | relate
             | folding
             | geom_stmt
 
@@ -37,6 +39,8 @@ material: "material" NAME "=" NAME attr_block?
 
 param: "param" NAME ":" type "=" expr ["in" bound ".." bound] lstring? attr_block?
 bound: expr | MUL_OP     // "*" leaves that side open: in 5mm..*
+free: "free" NAME ":" type "=" expr "in" bound ".." bound lstring?     // a value the processor solves for (8.4)
+relate: "relate" expr ["in" NAME] lstring?
 output: "output" NAME "=" expr lstring? attr_block?
 table: "table" NAME attr_block
 type: any_name ["(" enum_item ("," enum_item)* ")"]     // "panel" and "material" are also type names
@@ -149,11 +153,11 @@ lang: lang_tag ":" STRING
 !any_name: NAME
          | "about" | "along" | "arc" | "as" | "at" | "bulge" | "ccw" | "chamfer" | "check"
          | "close" | "component" | "curve" | "cw" | "design" | "dimension" | "draw" | "drawing"
-         | "export" | "fillet" | "fit" | "fold" | "folding" | "follow" | "for" | "from" | "group"
+         | "export" | "fillet" | "fit" | "fold" | "folding" | "follow" | "for" | "free" | "from" | "group"
          | "hinge" | "import" | "in" | "into" | "join" | "kind" | "large" | "let" | "line"
          | "material" | "meta" | "mirror" | "mirrored" | "move" | "nick" | "odl" | "of" | "on"
          | "output" | "panel" | "param" | "path" | "piece" | "process" | "radius" | "require"
-         | "reversed" | "rotate" | "split" | "step" | "table" | "text" | "through" | "to"
+         | "relate" | "reversed" | "rotate" | "split" | "step" | "table" | "text" | "through" | "to"
          | "use" | "via" | "wrap"
 
 // ---- paths -----------------------------------------------------------------

@@ -67,10 +67,10 @@ A string may carry translations (2.8).
 
 ```
 about along and arc as at bulge ccw chamfer check close component curve cw design
-dimension draw drawing else export false fillet fit fold folding follow for from group
-hinge if import in into join kind large let line material meta mirror mirrored move nick
-not odl of on or output panel param path piece process radius require reversed rotate
-split step table text then through to true use via wrap
+dimension draw drawing else export false fillet fit fold folding follow for free from
+group hinge if import in into join kind large let line material meta mirror mirrored move
+nick not odl of on or output panel param path piece process radius relate require reversed
+rotate split step table text then through to true use via wrap
 ```
 
 A reserved word MUST NOT be declared as a name (E100). It may be used where no
@@ -81,9 +81,9 @@ start or continue an expression are excluded from this: `and`, `or`, `not`, `if`
 
 Type names (`length`, `angle`, ...), shape functions (`rect`, `extend`, ...) and words
 (roles, line kinds, join types, fit relations) are not reserved. A program SHOULD NOT
-declare an entity with the name of a built-in function. The words `free`, `relate`,
-`mate`, `align`, `symmetric` and `clearance` are set aside for later versions (8.4) and
-SHOULD NOT be declared. `all` and `defaults` have a meaning in a folding (9.2) and MUST
+declare an entity with the name of a built-in function. The words `mate`,
+`align`, `symmetric` and `clearance` are functions of relations (8.4) and SHOULD NOT be
+declared. `all` and `defaults` have a meaning in a folding (9.2) and MUST
 NOT be declared (E200).
 
 ## 1.7 Version line

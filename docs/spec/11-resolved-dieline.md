@@ -11,17 +11,19 @@ A processor evaluates a design for a set of parameter values in this order:
 1. **Parse** the file and its imports (errors E1xx).
 2. **Bind parameters**, in declaration order: each takes the supplied value or its
    default, and its range is checked (E201).
-3. **Evaluate the body** in source order: `let`, `require`, materials, and geometry
+3. **Solve**, at Level 3, when the design has free values: find their values so that
+   every relation holds (8.4). Steps 4 and 7 are repeated as the search needs.
+4. **Evaluate the body** in source order: `let`, `require`, materials, and geometry
    statements. Loops and conditions are expanded; components are instantiated. Each
    statement takes effect where it stands, closed cuts included (7.1), so a statement
    sees exactly the geometry that the statements before it made. A value therefore
    depends on where it is computed: a `let` that reads `p.area` before a window is cut
    gets the area without the window.
-4. **Verify the built-in rules** (5.9) on the finished geometry.
-5. **Evaluate checks and outputs** (8.3, 3.3) on the finished geometry.
-6. **Evaluate foldings** (chapter 9); at Level 2, verify them.
+5. **Verify the built-in rules** (5.9) on the finished geometry.
+6. **Evaluate checks and outputs** (8.3, 3.3) on the finished geometry.
+7. **Evaluate foldings** (chapter 9); at Level 2, verify them.
 
-Steps 1 to 4 stop at the first error. Steps 5 and 6 report every failure.
+Steps 1 to 5 stop at the first error. Steps 6 and 7 report every failure.
 
 The result is the same for the same source, imports and parameter values, on every
 conforming processor, up to the drawing `precision`.
@@ -39,7 +41,7 @@ no components, only named geometry.
 
 | Part | Content |
 |---|---|
-| Design | name, title, ODL version, metadata, drawing settings, parameters (value used, label, range, attributes), outputs |
+| Design | name, title, ODL version, metadata, drawing settings, parameters (value used, label, range, attributes), free values (start, range, solved value), outputs |
 | Materials | every attribute, defaults filled in |
 | Pieces | name, material, bounding box |
 | Panels | name, role, piece, outline as segments with kinds, holes |
