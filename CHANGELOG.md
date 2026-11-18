@@ -15,10 +15,15 @@ Added:
   that bend to one side, declared with `hinge ... along` or `split` (5.6, proposal 0003).
 - Kinds `foil` (print), `braille` and `drill` (tooling) in place of custom kinds
   (6.1 to 6.3, proposal 0004).
+- `wrap NAME of MATERIAL on PIECE { ... }`: a piece derived from the board it covers,
+  with turn-ins and corner cuts (5.12, proposal 0005). Codes E314 and W314. The resolved
+  dieline gains `covers` on a piece.
 
 Changed:
 
 - Version line is `odl 0.4`.
+- `wrap` is a reserved word.
+- The schema of the resolved dieline is `urn:odl:schema:0.4:resolved`.
 - `foil`, `braille` and `drill` are kind names. A custom kind `x_foil` or `x_braille`
   still works; the standard names are preferred.
 - E307 no longer rejects a curved hinge of several segments; it reports a corner in the

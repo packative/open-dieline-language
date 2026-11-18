@@ -43,12 +43,13 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E311 | A slit leaves its panel. |
 | E312 | A part of an edge given with `from ... to` is out of range, or overlaps the part another panel is attached to. |
 | E313 | A mirrored panel has no edge to attach to: the reflection of its hinge does not lie on one edge of the same panel. |
+| E314 | A `wrap` covers a piece that is a wrap or is declared later, names an edge that is not a free edge of the covered piece, or has turn-ins that overlap. |
 | E330 | A nick is not on a `cut` line. |
 | E401 | A hinge is folded twice in one step, two runs between the same panels get different angles, or a folding has two `fold all`. |
 | E402 | A fold angle is outside `-180deg..180deg`. |
 | E403 | A folding names a base panel twice for one piece, or a base that is not a panel. |
 | E404 | `slides_into` cannot determine the slide axis and `along` is not given. |
-| E405 | A piece moves in more than one fit, or fits form a cycle. |
+| E405 | A piece moves in more than one fit, fits form a cycle, or a `fit` moves a wrap. |
 | E420 | A closing hinge does not reach its stated angle (Level 2). |
 | E421 | A join does not hold at the end of a step (Level 2). |
 | E422 | A join has operands of the wrong kind: a face with an edge, or `through` without a tab panel and a slot. A slit of a `crosses` fit is not a straight cut from the outline. |
@@ -60,6 +61,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | W310 | Linework drawn in a panel leaves the piece. |
 | W311 | A spike of an outline, a run that encloses no area (5.9), was removed. |
 | W320 | A free outline segment has a kind other than `cut` or `untooled`. |
+| W314 | A turn-in of a wrap is deeper than the panel it folds onto. |
 | W321 | A drawn line of a folding kind crosses a `cut` line. |
 | W401 | Unknown material class. |
 | W410 | A folding names a panel or hinge that does not exist for the current parameter values. |

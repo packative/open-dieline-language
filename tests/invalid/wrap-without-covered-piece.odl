@@ -1,0 +1,9 @@
+odl 0.4
+
+# a wrap names its material and the piece it covers
+design d {
+  piece board { panel top = rect(100mm, 60mm) }
+  wrap cover of art_paper {
+    turn_in: 15mm
+  }
+}

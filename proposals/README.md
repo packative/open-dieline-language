@@ -9,5 +9,5 @@ Tools, test data, libraries and converters are not proposed here. See
 | 0002 | [Conditional pieces and conditional path segments](0002-conditional-pieces-and-path-segments.md) | 0.4 | accepted |
 | 0003 | [Curved hinges of several segments](0003-curved-hinges-of-several-segments.md) | 0.4 | accepted |
 | 0004 | [Kinds for foil, braille and drilling](0004-finishing-kinds.md) | 0.4 | accepted |
-| 0005 | [Laminated constructions: turn-ins and wrapped edges](0005-laminated-constructions.md) | 0.4 | proposed |
+| 0005 | [Laminated constructions: turn-ins and wrapped edges](0005-laminated-constructions.md) | 0.4 | accepted |
 | 0006 | [Solver-aided relations (Level 3)](0006-solver-aided-relations.md) | 0.5 | proposed |

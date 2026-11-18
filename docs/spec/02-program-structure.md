@@ -100,6 +100,9 @@ Geometry statements written directly in the design body belong to an implicit pi
 `let`, `require`, `check`, `output` and `table` at design level belong to no piece and
 may stand beside `piece` blocks.
 
+A `wrap` is a piece whose panels are derived from another piece (5.12). Wherever this
+chapter says piece, a wrap is meant too.
+
 **Conditional pieces.** A `piece` may stand in an `if` block (7.4) that stands directly
 in the design, or in such a block nested in another:
 

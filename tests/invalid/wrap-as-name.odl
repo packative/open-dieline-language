@@ -1,0 +1,6 @@
+odl 0.4
+
+# `wrap` is a reserved word
+design d {
+  panel wrap = rect(100mm, 60mm)
+}

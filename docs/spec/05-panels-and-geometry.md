@@ -480,3 +480,69 @@ nested in it.
 - A hinge in the reflected group is named like its panel, as always (5.6).
 - A group may be mirrored more than once, under different names. Inside a loop, group
   and mirror names carry an index.
+
+## 5.12 Wraps
+
+```
+wrap = "wrap" NAME [ string ] "of" NAME "on" NAME "{" { NAME ":" value | geometry-statement } "}"
+```
+
+A wrap is a piece (2.5) whose panels are derived from another piece: the sheet that is
+glued onto a board, as on a rigid box. `of` names its material, `on` the **covered
+piece**, which MUST be declared earlier and MUST NOT be a wrap itself (E314).
+
+```odl
+wrap cover of art_paper on board {
+  face: outside
+  turn_in: 15mm
+  corner: mitre
+}
+```
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `face` | `inside`, `outside` | `outside` | The face of the covered piece the wrap is glued onto. |
+| `turn_in` | length | required (E204) | Depth of the turn-ins. `0mm`: none, the wrap ends at the edges of the board. |
+| `edges` | `all`, or a list of edges | `all` | The free edges of the covered piece that get a turn-in. |
+| `corner` | `mitre`, `square` | `mitre` | How two turn-ins that meet at a corner are cut. |
+| `corner_gap` | length | 1.5 × the caliper of the covered board | Distance kept between two turn-ins at a corner. |
+| `allowance` | length | the caliper of the covered board for `outside`, `0mm` for `inside` | How much further out each hinge of the wrap lies, per fold, so that the sheet reaches round the board. |
+| `hinge_kind` | kind | `score` | The kind of the wrap's hinges. |
+
+**Panels.** The wrap has one panel for every panel of the covered piece, with the same
+name, role and outline, and one hinge for every hinge, with the same name. Holes of the
+covered piece are not copied. The panels are reached as `<wrap>.<panel>`.
+
+**Allowance.** The first panel of the covered piece is the reference: its wrap panel
+has the outline of the board panel. Every hinge of the wrap lies `allowance` further
+from the reference than the hinge it covers, once for every hinge on the way from the
+reference to it. The panels between grow by that amount; their other edges move with
+them.
+
+**Turn-ins.** Every edge of a wrap panel that covers a free edge of the board and is
+listed in `edges` carries a turn-in: a panel of depth `turn_in`, hinged to that edge by
+`hinge_kind`, with role `turn_in` and the hinge attribute `angle: 180deg`. It is reached
+as `<edge>.turn_in`, for example `cover.front.bottom.turn_in`. A turn-in is as long as
+its edge.
+
+**Corners.** Where two turn-ins meet at a convex corner of the wrap, each is cut back
+from the corner point: with `mitre`, along the line at 45° to its edge, moved back by
+half of `corner_gap`; with `square`, along the line perpendicular to its edge at the
+corner point, so that the square between them is empty, and `corner_gap` is not used.
+At a concave corner the two turn-ins are cut along the bisector of the corner.
+
+**Statements in the body** are geometry statements on the wrap, after it is derived: a
+window, a thumb cut, a text. They name the wrap's panels without the wrap's name.
+
+**In a folding.** A fold of a hinge of the covered piece folds the wrap's hinge of the
+same name by the same angle. Turn-ins fold by their own angle, 180° unless a `fold`
+names them. The wrap lies on the covered piece as by `laminated_onto` (9.7); it needs no
+`fit` and MUST NOT be moved by one (E405).
+
+A processor MUST report a wrap whose turn-ins overlap after the corner rule, or an entry
+of `edges` that is not a free edge of the covered piece (E314), and SHOULD warn when a
+turn-in is deeper than the panel it folds onto (W314).
+
+In the resolved dieline a wrap is a piece with the property `covers`, the name of the
+covered piece. In the solved profile it is written as an ordinary `piece`, followed in
+each folding by `fit <wrap> laminated_onto <piece>`.
