@@ -1,0 +1,10 @@
+odl 0.4
+
+# a piece may stand in an `if` block, not in a loop
+design d {
+  for i in 1..2 {
+    piece part {
+      panel p = rect(10mm, 10mm)
+    }
+  }
+}

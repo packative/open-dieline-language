@@ -1,0 +1,14 @@
+odl 0.4
+
+# a block in a path holds segments only
+design d {
+  panel p = path {
+    move (0mm, 0mm)
+    for i in 1..3 {
+      let x = i * 10mm
+      line to (x, 0mm)
+    }
+    line to (0mm, 10mm)
+    close
+  }
+}

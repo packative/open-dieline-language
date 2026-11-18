@@ -152,6 +152,37 @@ if closure == tuck {
 }
 ```
 
+## An Option That Changes an Outline
+
+Put the segments that depend on the option in a block inside the path. The outline is
+written once.
+
+```odl
+panel front: wall = path {
+  move (0mm, 0mm)
+  line to (L, 0mm)
+  line to (L, H)
+  if closure == tuck {
+    line to (L - 3mm, H + T)
+    line to (3mm, H + T)
+  }
+  line to (0mm, H)
+  close
+}
+```
+
+## An Optional Piece
+
+```odl
+if with_lid {
+  piece lid {
+    panel top = rect(L + 2mm, W + 2mm)
+  }
+}
+```
+
+A fit that names the lid goes in an `if with_lid { ... }` inside the folding.
+
 ## A Reusable Closure
 
 A component has its own parameters and attaches to an edge. Only exported parts are

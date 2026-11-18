@@ -91,7 +91,7 @@ NOT be declared (E200).
 Every file starts with the version of the language it is written in:
 
 ```odl
-odl 0.3
+odl 0.4
 ```
 
 A processor MUST reject a file without a version line, or whose major version it does

@@ -4,7 +4,7 @@ description: "What ODL is, its goals and scope, conformance levels 0 to 3, and t
 
 # 0. Overview
 
-Status: **draft 0.3**. Nothing in this document is stable yet.
+Status: **draft 0.4**. Nothing in this document is stable yet.
 
 ## 0.1 What ODL is
 

@@ -19,8 +19,8 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E201 | A parameter value is outside its range or of the wrong type. |
 | E202 | A `require` condition is false. |
 | E203 | An operation mixes dimensions or types (3.2); a condition is not a `bool`. |
-| E204 | A required value is missing: a component argument, the `caliper` of a material, `of` on a piece when the design has several materials, the width of a nick, the lengths of a `perf` or `perf_crease`. |
-| E205 | A statement is not allowed where it stands: a `nick` when the process says `nicks: none`, a `piece` block beside geometry of the implicit piece, a `split` in a group, a `fit` of a counted piece without an index, an option given twice. |
+| E204 | A required value is missing: a component argument, the `caliper` of a material, `of` on a piece when the design has several materials, the width of a nick, the lengths of a `perf` or `perf_crease`; a design that resolves to no piece. |
+| E205 | A statement is not allowed where it stands: a `nick` when the process says `nicks: none`, a `piece` block beside geometry of the implicit piece, a `split` in a group, a `fit` of a counted piece without an index, an option given twice, a `piece` in a block that is not directly in the design, a block that mixes pieces with geometry. |
 | E210 | Division by zero, or a function argument outside its domain. |
 | E220 | A selector matches nothing. |
 | E221 | A selector matches more than one thing. |

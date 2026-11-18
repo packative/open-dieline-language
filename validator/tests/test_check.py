@@ -26,17 +26,17 @@ def test_invalid_samples_are_rejected(path):
 
 
 def test_syntax_error_has_position_and_expectations():
-    (problem,) = odl_lang.check("odl 0.3\ndesign d {\n  panel a = rect(10mm, 10mm\n}\n")
+    (problem,) = odl_lang.check("odl 0.4\ndesign d {\n  panel a = rect(10mm, 10mm\n}\n")
     assert problem.code == "E100" and problem.line == 4 and problem.expected
 
 
 def test_reserved_word_as_name_is_a_syntax_error():
-    (problem,) = odl_lang.check("odl 0.3\ndesign d { panel fold = rect(1mm, 1mm) }")
+    (problem,) = odl_lang.check("odl 0.4\ndesign d { panel fold = rect(1mm, 1mm) }")
     assert problem.code == "E100" and "fold" in problem.message
 
 
 def test_version_line():
-    assert odl_lang.check("odl 0.3\n") == []
+    assert odl_lang.check("odl 0.4\n") == []
     assert odl_lang.check("odl 0.2\n") == []                       # an earlier minor version is read
     assert odl_lang.check("odl 0.9\n")[0].code == "E101"           # a later one is not
     assert odl_lang.check("odl 1.0\n")[0].code == "E101"
@@ -52,8 +52,57 @@ def test_reserved_words_match_the_specification():
 
 def test_cli(tmp_path, capsys):
     good, bad = tmp_path / "good.odl", tmp_path / "bad.odl"
-    good.write_text("odl 0.3\ndesign d { panel a = rect(1mm, 1mm) }\n")
-    bad.write_text("odl 0.3\ndesign d { panel = }\n")
+    good.write_text("odl 0.4\ndesign d { panel a = rect(1mm, 1mm) }\n")
+    bad.write_text("odl 0.4\ndesign d { panel = }\n")
     assert main(["check", str(good)]) == 0
     assert main(["check", str(good), str(bad)]) == 1
     assert "E100" in capsys.readouterr().out
+
+
+def test_blocks_in_a_path():
+    src = """odl 0.4
+design d {
+  param tuck: bool = true
+  param n: int = 3
+  panel p = path {
+    move (0mm, 0mm)
+    line to (40mm, 0mm)
+    if tuck {
+      line to (40mm, 30mm) fillet 2mm
+    } else if n > 2 {
+      line to (42mm, 30mm)
+    } else {
+      line to (44mm, 30mm)
+    }
+    for i in 1..n {
+      line to (40mm - i * 10mm, 30mm + i * 2mm) as tread[i]
+    }
+    line to (0mm, 30mm)
+    close
+  }
+}
+"""
+    assert odl_lang.check(src) == []
+
+
+def test_a_piece_in_a_condition():
+    src = """odl 0.4
+design d {
+  param with_lid: bool = true
+  piece tray { panel base = rect(100mm, 60mm) }
+  if with_lid {
+    piece lid { panel top = rect(102mm, 62mm) }
+  } else {
+    piece band { panel strip = rect(300mm, 20mm) }
+  }
+  folding packed {
+    if with_lid { fit lid sits_on tray }
+  }
+}
+"""
+    assert odl_lang.check(src) == []
+
+
+def test_version_line_of_the_previous_draft_is_accepted():
+    assert odl_lang.check("odl 0.3\ndesign d { panel a = rect(1mm, 1mm) }\n") == []
+    assert odl_lang.check("odl 0.5\n")[0].code == "E101"

@@ -121,7 +121,7 @@ variable, or an expression of it. A `let` is local to the body and needs none.
 ## 7.4 Conditions
 
 ```
-if = "if" expr "{" { geometry-statement } "}" [ "else" ( if | "{" { geometry-statement } "}" ) ]
+if = "if" expr "{" { geometry-statement | piece } "}" [ "else" ( if | "{" { geometry-statement | piece } "}" ) ]
 ```
 
 ```odl
@@ -134,6 +134,10 @@ The condition is a `bool`. Only the taken branch is evaluated. Because the fold 
 change with a condition, a folding that names a panel which does not exist for the
 current parameter values skips that panel with a warning (W410) instead of failing. A
 folding can also choose statements itself, with `if` inside the folding or a step (9).
+
+Two more places take a condition. A block directly in a design may hold `piece` blocks,
+so that an option adds or removes a blank (2.5). A `path` may hold `if` and `for` blocks
+of segments, so that an option adds or removes part of an outline (5.5).
 
 ## 7.5 Components
 

@@ -17,7 +17,7 @@ a tear line. It takes about ten minutes to read.
 Every file starts with the language version. A `design` is one package.
 
 ```odl
-odl 0.3
+odl 0.4
 
 design sleeve "Open-ended sleeve" {
 }

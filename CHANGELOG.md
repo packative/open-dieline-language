@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.4 (draft, unreleased)
+
+Programs written for 0.3 stay valid; a processor that reads 0.4 accepts the version
+line `odl 0.3`.
+
+Added:
+
+- `if` and `for` blocks inside a `path`: segments that an option adds, drops or repeats
+  (5.5, proposal 0002). A segment name in a `for` block carries an index: `as tread[i]`.
+- A `piece` inside an `if` block directly in a design: an option adds or removes a blank
+  (2.5, proposal 0002).
+
+Changed:
+
+- Version line is `odl 0.4`.
+- E205 also covers a `piece` in a block that is not directly in the design and a block
+  that mixes pieces with geometry; E204 a design that resolves to no piece.
+
 ## 0.3 (draft, unreleased)
 
 Makes ODL able to carry an existing library of parametric templates.

@@ -159,12 +159,15 @@ The edges of an `extend` panel are named `base` (the hinge), `outer` (opposite i
 ## 5.5 Paths
 
 ```
-path     = "path" "{" "move" point { segment } [ "close" options ] "}"
+path     = "path" "{" "move" point { item } [ "close" options ] "}"
+item     = segment
+         | "if" expr "{" { item } "}" [ "else" ( if-item | "{" { item } "}" ) ]
+         | "for" NAME "in" ( expr ".." expr | list ) "{" { item } "}"
 segment  = "line" "to" point options
          | "arc" "to" point ( "radius" length | "bulge" number ) [ "cw" | "ccw" ] [ "large" ] options
          | "curve" "to" point "via" point "," point options
          | "follow" path { "reversed" | "mirrored" | "rotate" angle }
-options  = [ "as" NAME ] [ "kind" kind ] [ "fillet" length | "chamfer" length ]
+options  = [ "as" NAME [ "[" expr "]" ] ] [ "kind" kind ] [ "fillet" length | "chamfer" length ]
 ```
 
 - `move` sets the start. A path has exactly one `move`, first.
@@ -204,6 +207,37 @@ options  = [ "as" NAME ] [ "kind" kind ] [ "fillet" length | "chamfer" length ]
   kinds and any fillets written inside it. This is how a design closes an outline with a
   run of boundary that a component supplies (7.5).
 - `as` names the segment; the name is then an edge of the panel (5.8).
+- **Blocks.** A path may hold `if` and `for` blocks whose bodies are segments, so that
+  an option adds or removes part of an outline without a second copy of the path:
+
+    ```odl
+    panel front: wall = path {
+      move (0mm, 0mm)
+      line to (L, 0mm)
+      line to (L, H)
+      if closure == tuck {
+        line to (L - 3mm, H + T)
+        line to (3mm, H + T)
+      }
+      line to (0mm, H)
+      close
+    }
+    ```
+
+    - A block holds segments and blocks only. `move` and `close` stand outside every
+      block; the grammar enforces this.
+    - Conditions and loops follow 7.3 and 7.4: only the taken branch is evaluated, a
+      range is inclusive, and a loop of more than 10 000 passes MAY be refused (E240).
+      The loop variable is visible in the body. A block declares no `let`.
+    - The path is the sequence of segments that remain, in order. Every rule of this
+      section applies to that sequence: a `fillet` or `chamfer` treats the corner where
+      its segment meets whichever segment follows it there, and the limits on corners
+      are checked on the result (E303).
+    - A segment named with `as` in a block is an edge only when its block is taken. A
+      reference to it when it is not taken is E200.
+    - A name given with `as` in a `for` block MUST carry an index that differs in each
+      pass (2.7, E242): `line to p as tread[i]`.
+    - The outline that results MUST be closed and simple like any other (E301).
 - `kind` sets the line kind of that segment (chapter 6). Without it, a segment of a panel
   outline is `cut`, or takes the kind of the hinge that lies on it.
 

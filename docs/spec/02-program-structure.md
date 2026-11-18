@@ -100,6 +100,25 @@ Geometry statements written directly in the design body belong to an implicit pi
 `let`, `require`, `check`, `output` and `table` at design level belong to no piece and
 may stand beside `piece` blocks.
 
+**Conditional pieces.** A `piece` may stand in an `if` block (7.4) that stands directly
+in the design, or in such a block nested in another:
+
+```odl
+if with_lid {
+  piece lid {
+    panel top = rect(L + 2mm, W + 2mm)
+  }
+}
+```
+
+- The condition may use parameters and design-level `let` values only.
+- A block that holds a piece holds pieces and nested blocks only (E205). A piece in a
+  block inside a piece, a group, a loop or a component is E205.
+- A piece in a block exists only when the block is taken. A fit, a join or an `output`
+  that names it stands under the same condition (9, `if` in a folding); a reference to
+  it when it does not exist is E200.
+- A design MUST resolve to at least one piece (E204).
+
 Attributes of a piece, written in its body:
 
 | Key | Type | Default | Meaning |

@@ -10,7 +10,7 @@
 **Packaging dielines as text.** Name the panels, the folds and the cuts.
 Get an exact die drawing and a fold that can be checked.
 
-[![Status](https://img.shields.io/badge/status-draft%200.3-8300ff)](CHANGELOG.md)
+[![Status](https://img.shields.io/badge/status-draft%200.4-8300ff)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-8300ff)](LICENSE)
 [![Grammar](https://img.shields.io/badge/grammar-LALR(1)-14101f)](grammar/odl.lark)
 [![Schema](https://img.shields.io/badge/output-JSON%20Schema-14101f)](schema/odl-resolved.schema.json)
@@ -49,7 +49,7 @@ write, compare and review.
 ## A dieline in 30 lines
 
 ```odl
-odl 0.3
+odl 0.4
 
 design sleeve "Open-ended sleeve" {
   param L: length = 90mm in 30mm..300mm "Inner length"
