@@ -1,6 +1,10 @@
 # Proposal 0004: Kinds for foil, braille and drilling (target: 0.4)
 
-Status: proposed.
+Status: accepted into draft 0.4. Where this text differs from the specification, the
+specification holds. Differences: `drill` is drawn as a circle only, so the form
+`draw drill(diameter: ...) NAME at POINT` and the argument `diameter` do not exist and
+the grammar is unchanged; the face of `foil` is given with `face`, as for the other
+print kinds.
 
 ## Motivation
 

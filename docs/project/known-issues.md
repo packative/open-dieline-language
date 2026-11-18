@@ -80,7 +80,6 @@ of 523 templates showed what such a library uses that 0.2 could not say.
 | Verification has no board thickness | An error smaller than the tolerance, about one caliper, passes. Which glued panel is inside is recorded, not measured |
 | Curved creases have no folded shape | Joins behind a curved crease are not verified |
 | Chapter 13 is informative | The mappings to PDF processing steps and CFF2 were compiled from public descriptions and are not confirmed against the standards |
-| No foil, braille or drilling kinds | Carried as custom kinds |
 | No sheet layout, no 3D rendering | Out of scope by decision |
 | No canonical formatting of source programs | Only the solved profile has a canonical form |
 

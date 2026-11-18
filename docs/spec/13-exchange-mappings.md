@@ -41,6 +41,10 @@ unchanged.
 | `perf_crease(side: outside)` | CuttingCreasing |
 | `perf_crease(side: inside)` | ReverseCuttingCreasing |
 | `emboss` | Embossing |
+| `braille` | Braille |
+| `foil(method: hot)` | FoilStamping |
+| `foil(method: cold)` | ColdFoilStamping |
+| `drill` | Drilling |
 | `glue_area` | Gluing |
 | `bleed` | Bleed |
 | `varnish_free` | The inverse of the varnish group: the area the varnish leaves out |
