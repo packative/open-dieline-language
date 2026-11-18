@@ -91,7 +91,12 @@ nav:
       - agents/index.md
       - Spec Card: agents/spec-card.md
   - Project:
-      - Proposal for 0.4: project/proposal-0002.md
+      - Proposals:
+          - "0002 Conditional pieces and path segments": project/proposal-0002.md
+          - "0003 Curved hinges of several segments": project/proposal-0003.md
+          - "0004 Kinds for foil, braille and drilling": project/proposal-0004.md
+          - "0005 Laminated constructions: turn-ins and wrapped edges": project/proposal-0005.md
+          - "0006 Solver-aided relations (Level 3)": project/proposal-0006.md
       - Known Issues: project/known-issues.md
       - Design Rationale: project/design-rationale.md
       - FAQ: project/faq.md

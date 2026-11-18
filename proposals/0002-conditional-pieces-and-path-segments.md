@@ -99,6 +99,69 @@ Grammar sketch:
 design_if: "if" expr "{" (piece | design_if)* "}" ["else" (design_if | "{" (piece | design_if)* "}")]
 ```
 
+## Example: before and after
+
+Today, in ODL 0.3:
+
+```odl
+odl 0.3
+
+design carton_wall "Wall with an optional tuck" {
+  param L: length = 80mm
+  param H: length = 120mm
+  param T: length = 15mm
+  param closure: enum(plain "Plain", tuck "Tuck") = plain
+
+  # the whole outline is written once per value of the option
+  if closure == tuck {
+    panel front: wall = path {
+      move (0mm, 0mm)
+      line to (L, 0mm)
+      line to (L, H)
+      line to (L - 3mm, H + T)
+      line to (3mm, H + T)
+      line to (0mm, H)
+      close
+    }
+  } else {
+    panel front: wall = path {
+      move (0mm, 0mm)
+      line to (L, 0mm)
+      line to (L, H)
+      line to (0mm, H)
+      close
+    }
+  }
+}
+```
+
+With this proposal:
+
+```text
+odl 0.4
+
+design carton_wall "Wall with an optional tuck" {
+  param L: length = 80mm
+  param H: length = 120mm
+  param T: length = 15mm
+  param closure: enum(plain "Plain", tuck "Tuck") = plain
+
+  panel front: wall = path {
+    move (0mm, 0mm)
+    line to (L, 0mm)
+    line to (L, H)
+    if closure == tuck {
+      line to (L - 3mm, H + T)
+      line to (3mm, H + T)
+    }
+    line to (0mm, H)
+    close
+  }
+}
+```
+
+The outline is written once. A second option on the bottom edge adds one more block, not a second copy of everything.
+
 ## Not proposed
 
 - A conditional single vertex written inline (`line to P if cond`). The block form

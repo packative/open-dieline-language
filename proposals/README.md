@@ -1,4 +1,13 @@
 # Proposals
 
-One file per proposed change to the language: `NNNN-title.md`. See
+One file per proposed change to the syntax and meaning of the language: `NNNN-title.md`.
+Tools, test data, libraries and converters are not proposed here. See
 [`CONTRIBUTING.md`](../CONTRIBUTING.md) for what a proposal contains.
+
+| No. | Proposal | Target | Status |
+|---|---|---|---|
+| 0002 | [Conditional pieces and conditional path segments](0002-conditional-pieces-and-path-segments.md) | 0.4 | proposed |
+| 0003 | [Curved hinges of several segments](0003-curved-hinges-of-several-segments.md) | 0.4 | proposed |
+| 0004 | [Kinds for foil, braille and drilling](0004-finishing-kinds.md) | 0.4 | proposed |
+| 0005 | [Laminated constructions: turn-ins and wrapped edges](0005-laminated-constructions.md) | 0.4 | proposed |
+| 0006 | [Solver-aided relations (Level 3)](0006-solver-aided-relations.md) | 0.5 | proposed |
