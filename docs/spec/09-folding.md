@@ -288,7 +288,8 @@ whatever `open` says; joins between pieces are verified in the closed placement.
   T's base frame that no hinge of T's base panel is perpendicular to, so the open ends
   of a sleeve decide. If both axes qualify, or neither, `along` is required (E404).
 - **`laminated_onto`.** The base panels coincide and M keeps its own folding, so a wrap
-  follows the board it covers. `face` records the side; `open` has no effect.
+  follows the board it covers. A piece declared with `wrap` (5.12) is placed this way
+  without a `fit`. `face` records the side; `open` has no effect.
 - The position at `open: k` is the closed placement moved by `k × travel` in the opening
   direction.
 

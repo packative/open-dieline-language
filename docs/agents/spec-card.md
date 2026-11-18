@@ -67,6 +67,7 @@ design NAME "Title" {
 | Group, mirror | `group G { ... }` then `mirror H: G about axis(POINT, 90deg)`; entities are `G.name`, `H.name` |
 | Nick | `nick EDGE @ 50% { width: 0.4mm }` |
 | Loop | `for i in 0..3 { ... }` or `for w in [front, back] { ... }`; names in the body take an index: `flap[w]` |
+| Wrap | `wrap NAME of MATERIAL on PIECE { face: outside  turn_in: 15mm  corner: mitre }`: the sheet glued onto a board piece, derived from it, with turn-ins on its free edges. Panels are `NAME.<panel>`, turn-ins `<edge>.turn_in` |
 | Condition | `if COND { ... } else { ... }`. Directly in a design a block may hold `piece` blocks instead of geometry, so an option adds or removes a blank |
 | Component | `component NAME(p: length = 5mm) on edge { ... export a, b }` then `use INST: NAME(args) on EDGE`. Without `on`: `use INST: NAME(args) [at POINT]`. Add `mirrored` to reflect the instance. Parts are `INST.a` |
 | Checks | `require COND "msg"` (inputs), `check COND "msg"` (result) |

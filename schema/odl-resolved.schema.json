@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:odl:schema:0.3:resolved",
+  "$id": "urn:odl:schema:0.4:resolved",
   "title": "ODL resolved dieline",
   "description": "The result of evaluating an ODL design (specification chapter 11). Lengths in mm, angles in degrees, times in seconds.",
   "type": "object",
@@ -375,6 +375,10 @@
         },
         "material": {
           "$ref": "#/$defs/name"
+        },
+        "covers": {
+          "$ref": "#/$defs/name",
+          "description": "For a wrap (5.12): the piece it is glued onto."
         },
         "bbox": {
           "type": "array",

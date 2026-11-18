@@ -183,6 +183,27 @@ if with_lid {
 
 A fit that names the lid goes in an `if with_lid { ... }` inside the folding.
 
+## A Rigid Box: Board and Wrap
+
+Draw the board. The wrap is derived from it: same panels, a turn-in on every free edge,
+mitred corners.
+
+```odl
+piece board of greyboard {
+  panel top = rect(L, W)
+  panel front: wall = extend(H) on top.bottom as score
+  panel back: wall = extend(H) on top.top as score
+  panel left: wall = extend(H) on top.left as score
+  panel right: wall = extend(H) on top.right as score
+}
+
+wrap cover of art_paper on board {
+  face: outside
+  turn_in: 15mm
+  corner: mitre
+}
+```
+
 ## A Reusable Closure
 
 A component has its own parameters and attaches to an edge. Only exported parts are

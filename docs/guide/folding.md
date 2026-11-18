@@ -101,7 +101,7 @@ fit lid sits_on tray { open: 0 }
 | `sits_on` | Placed over the target; comes off by lifting |
 | `slides_into` | Slides into the target, like a drawer |
 | `inside` | Lies in the target |
-| `laminated_onto` | Glued flat onto the target |
+| `laminated_onto` | Glued flat onto the target. A piece declared with `wrap` needs no `fit` |
 | `next_to` | Shown side by side |
 
 The exact placement of each relation is defined in chapter [9.7](../spec/09-folding.md).

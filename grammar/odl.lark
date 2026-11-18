@@ -22,6 +22,7 @@ design: "design" NAME lstring? "{" design_item* "}"
             | material
             | process
             | piece
+            | wrap
             | folding
             | geom_stmt
 
@@ -42,6 +43,7 @@ type: any_name ["(" enum_item ("," enum_item)* ")"]     // "panel" and "material
 enum_item: NAME lstring?
 
 piece: "piece" NAME lstring? ["of" NAME] "{" (geom_stmt | attr)* "}"
+wrap: "wrap" NAME lstring? "of" NAME "on" NAME "{" (geom_stmt | attr)* "}"     // a piece derived from another (5.12)
 
 // ---- geometry statements ---------------------------------------------------
 
@@ -83,7 +85,7 @@ use_attach: "on" expr ["from" expr "to" expr] mirrored?
 
 for_stmt: "for" NAME "in" expr [".." expr] "{" geom_stmt* "}"   // integer range, or a list
 if_stmt: "if" expr "{" block_item* "}" ["else" (if_stmt | "{" block_item* "}")]
-?block_item: geom_stmt | piece     // a piece only in a block that stands directly in a design (2.5)
+?block_item: geom_stmt | piece | wrap     // a piece only in a block that stands directly in a design (2.5)
 
 // A declared name. Qualified forms (a.b) are for the solved profile only.
 target: NAME ("." NAME | "[" expr "]")*
@@ -152,7 +154,7 @@ lang: lang_tag ":" STRING
          | "material" | "meta" | "mirror" | "mirrored" | "move" | "nick" | "odl" | "of" | "on"
          | "output" | "panel" | "param" | "path" | "piece" | "process" | "radius" | "require"
          | "reversed" | "rotate" | "split" | "step" | "table" | "text" | "through" | "to"
-         | "use" | "via"
+         | "use" | "via" | "wrap"
 
 // ---- paths -----------------------------------------------------------------
 

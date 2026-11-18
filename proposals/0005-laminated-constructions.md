@@ -1,6 +1,11 @@
 # Proposal 0005: Laminated constructions: turn-ins and wrapped edges (target: 0.4)
 
-Status: proposed.
+Status: accepted into draft 0.4. Where this text differs from the specification, the
+specification holds. Differences: `corner` is `mitre` or `square`, there is no
+`library` corner; the outward shift of the wrap's hinges is the attribute `allowance`,
+by default one caliper of the covered board per fold, not half; a turn-in is reached as
+`<edge>.turn_in`; `turn_in` is not a reserved word. Several boards under one wrap stay
+open.
 
 ## Motivation
 

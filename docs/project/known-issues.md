@@ -75,7 +75,7 @@ of 523 templates showed what such a library uses that 0.2 could not say.
 | This repository checks syntax only | Whether a program is well-named, well-typed and geometrically sound is decided by a processor. Processors are separate projects |
 | One implementation | The rules have been exercised by one processor, written from the specification. A second, independent one has not confirmed them |
 | Words and strings in the JSON form | Both are JSON strings; a writer of the solved profile tells them apart by the key |
-| Laminated constructions are placed, not built | `laminated_onto` places a wrap; turn-ins and wrapped edges have no constructs |
+| A wrap covers one piece | A case with several boards under one sheet (front, spine, back, with gaps) is still drawn by hand and placed with `laminated_onto` |
 | No solver-aided relations | The words are reserved in chapter 8.4; a program states every coordinate by expression |
 | Verification has no board thickness | An error smaller than the tolerance, about one caliper, passes. Which glued panel is inside is recorded, not measured |
 | Curved creases have no folded shape | Joins behind a curved crease are not verified |

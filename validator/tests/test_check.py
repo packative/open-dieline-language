@@ -138,3 +138,30 @@ design d {
 }
 """
     assert odl_lang.check(src) == []
+
+
+def test_a_wrap():
+    src = """odl 0.4
+design rigid_lid {
+  param L: length = 200mm
+  param with_cover: bool = true
+  material greyboard = solid_board { caliper: 2mm }
+  material art_paper = paper { caliper: 0.15mm }
+  piece board of greyboard {
+    panel top = rect(L, 120mm)
+    panel front: wall = extend(30mm) on top.bottom as score
+  }
+  if with_cover {
+    wrap cover of art_paper on board {
+      face: outside
+      turn_in: 15mm
+      corner: mitre
+      edges: [front.bottom, top.top]
+      draw cut thumb in front = circle(18mm) at front.center
+    }
+  }
+  folding made { base: board.top  step { fold board.front to 90deg } }
+}
+"""
+    assert odl_lang.check(src) == []
+    assert "wrap" in odl_lang.reserved_words()
