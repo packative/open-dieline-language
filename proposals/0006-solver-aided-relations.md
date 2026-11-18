@@ -1,4 +1,4 @@
-# Proposal 0007: Solver-aided relations (Level 3) (target: 0.5)
+# Proposal 0006: Solver-aided relations (Level 3) (target: 0.5)
 
 Status: proposed.
 

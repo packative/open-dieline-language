@@ -6,8 +6,7 @@ Status: proposed.
 
 Folding cartons for cosmetics and pharmaceuticals carry foil areas and braille, and
 many blanks carry drilled holes (hang holes, ventilation). In 0.3 these are custom kinds
-(`x_foil`, `x_braille`, 6.5). Two programs then name the same thing differently, an
-exporter cannot map them to the processing steps of chapter 13, and a check such as
+(`x_foil`, `x_braille`, 6.5). Two programs then name the same thing differently, and a check such as
 "braille stays 8 mm clear of a crease" cannot be written against a known kind.
 
 ## Proposed additions
@@ -34,8 +33,6 @@ Rules:
   hinge may not pass through it (E304). `drill` on a shape that is not a circle is E231.
 - None of the three can fold: on a hinge they are E231.
 - `min_gap` accepts the three names, so `check min_gap(braille, fold_line) >= 8mm` works.
-- Chapter 13 gains their mappings: `foil` and `braille` to the matching processing
-  steps, `drill` to the drilling step.
 
 Grammar: three words are added to the kind names; `drill ... at <point>` uses the
 existing placement.

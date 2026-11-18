@@ -1,5 +1,5 @@
 ---
-description: "Proposal for ODL 0.4: an optional verification level above the zero-thickness reference model, with board caliper, which panel lies inside, and fit to a tenth of a millimetre."
+description: "Proposal for ODL 0.5: free values and relations (mate, align, symmetric, clearance) that a processor solves for, using the words reserved in chapter 8.4."
 ---
 
---8<-- "proposals/0006-thickness-aware-verification.md"
+--8<-- "proposals/0006-solver-aided-relations.md"
