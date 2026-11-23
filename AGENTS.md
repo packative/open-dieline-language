@@ -14,6 +14,7 @@ Read in this order, stopping when you have enough:
 3. `examples/*.odl`: seven complete programs.
 4. `docs/spec/`: the normative chapters, 00 to 13.
 5. `docs/project/known-issues.md`: confirmed defects of this draft.
+6. `NEXT_STEPS.md`: open decisions and open work.
 
 On the published site the same content is at `llms.txt` (index), `llms-full.txt`
 (everything in one file) and `<page>/index.md` (any page as Markdown).

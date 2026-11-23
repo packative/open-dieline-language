@@ -101,6 +101,7 @@ nav:
           - "0006 Solver-aided relations (Level 3)": project/proposal-0006.md
           - "0007 Materials bound from outside, print out": project/proposal-0007.md
       - Known Issues: project/known-issues.md
+      - Next Steps: project/next-steps.md
       - Design Rationale: project/design-rationale.md
       - FAQ: project/faq.md
       - Changelog: project/changelog.md
