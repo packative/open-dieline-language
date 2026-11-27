@@ -68,6 +68,14 @@ of 523 templates showed what such a library uses that 0.2 could not say.
     profile. Building it exposed about 30 defects of the text, which are fixed too, and
     three missing `require` statements in the examples, now added.
 
+!!! warning "How far draft 0.4 has been checked"
+    Draft 0.4 added blocks in paths, conditional pieces, chains as curved hinges, wraps,
+    material binding and Level 3, and removed the print and finishing kinds. One
+    processor, outside this repository, implements all of it except Level 3 and
+    evaluates the ten examples with their foldings verified. Building it corrected the
+    wrap rules and one example. Level 3 has not been exercised by any processor, and no
+    practitioner has reviewed 0.3 or 0.4.
+
 ## Still Open
 
 | Limit | Effect |

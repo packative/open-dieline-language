@@ -162,6 +162,7 @@ ODL is designed to be written by language models.
 | [Specification](docs/spec/00-overview.md) | Chapters 0 to 13, normative |
 | [Grammar](grammar/odl.lark) · [Schema](schema/odl-resolved.schema.json) | The two machine-readable definitions |
 | [Known issues](docs/project/known-issues.md) | The limits of this draft |
+| [Next steps](NEXT_STEPS.md) | Open decisions and the work before the draft is frozen |
 | [Proposals](proposals) | Changes under discussion |
 
 ## Repository layout
