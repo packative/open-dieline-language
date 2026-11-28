@@ -8,6 +8,12 @@ A regular slotted case drawn the way many template libraries draw it: one compon
 holds the lower half of the blank, and the design places it twice. The walls are not
 cut at the seam; each is one panel, merged from its two halves.
 
+<figure class="odl-figure" markdown>
+![Flat layout of the case from two halves](../assets/figures/example-10-flat.svg)
+<figcaption>Flat layout at the default parameter values. The walls show no line where the halves meet. <span class="odl-legend-cut">Red</span>: cut.
+<span class="odl-legend-crease">Blue, dashed</span>: crease. Drawn by an ODL processor from the program below.</figcaption>
+</figure>
+
 ## What It Shows
 
 - A free component placed twice, the second copy with `rotate 180deg mirrored`

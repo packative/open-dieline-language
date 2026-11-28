@@ -79,8 +79,9 @@ of 523 templates showed what such a library uses that 0.2 could not say.
 !!! warning "How far draft 0.5 has been checked"
     Draft 0.5 adds `merge`, the instance frame of a placed component and designs used as
     components (proposal 0008). They come from a check of an existing template library
-    against the components of 0.4. No processor implemented them when they were written
-    into the specification.
+    against the components of 0.4. One processor, outside this repository, implements
+    `merge` and the instance frame and evaluates example 10 with its folding verified.
+    No processor implements designs used as components yet.
 
 ## Still Open
 
