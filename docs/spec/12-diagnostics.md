@@ -20,14 +20,14 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E202 | A `require` condition is false. |
 | E203 | An operation mixes dimensions or types (3.2); a condition is not a `bool`. |
 | E204 | A required value is missing: a component argument, the `caliper` of a material, `of` on a piece when the design has several materials, the width of a nick, the lengths of a `perf` or `perf_crease`; a design that resolves to no piece. |
-| E205 | A statement is not allowed where it stands: a `nick` when the process says `nicks: none`, a `piece` block beside geometry of the implicit piece, a `split` in a group, a `fit` of a counted piece without an index, an option given twice, a `piece` in a block that is not directly in the design, a block that mixes pieces with geometry. |
+| E205 | A statement is not allowed where it stands: a `nick` when the process says `nicks: none`, a `piece` block beside geometry of the implicit piece, a `split` in a group, a `fit` of a counted piece without an index, an option given twice, a `piece` in a block that is not directly in the design, a block that mixes pieces with geometry, a design used as a component that declares a `piece`, a `wrap`, `free` or `relate`. |
 | E210 | Division by zero, or a function argument outside its domain. |
 | E220 | A selector matches nothing. |
 | E221 | A selector matches more than one thing. |
 | E230 | Unknown line kind, or an unknown argument of a kind. |
 | E231 | A kind is not allowed in its position: a kind that cannot fold on a hinge. |
 | E240 | A design exceeds a limit of the processor (11.1). |
-| E241 | A component uses itself, directly or through others. |
+| E241 | A component, or a design used as one, uses itself, directly or through others. |
 | E242 | Two passes of a loop declare the same name. |
 | E243 | The alternatives of a conditional `use` are not placed the same way. |
 | E250 | A `check` condition is false. |
@@ -48,6 +48,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E312 | A part of an edge given with `from ... to` is out of range, or overlaps the part another panel is attached to. |
 | E313 | A mirrored panel has no edge to attach to: the reflection of its hinge does not lie on one edge of the same panel. |
 | E314 | A `wrap` covers a piece that is a wrap or is declared later, names an edge that is not a free edge of the covered piece or cannot carry a turn-in, or has turn-ins that overlap. |
+| E315 | A `merge` names panels of different pieces, a panel twice, panels that are not connected through shared boundary, two panels that a hinge joins, or, in a group, a panel outside the group. |
 | E330 | A nick is not on a `cut` line. |
 | E401 | A hinge is folded twice in one step, two runs between the same panels get different angles, or a folding has two `fold all`. |
 | E402 | A fold angle is outside `-180deg..180deg`. |

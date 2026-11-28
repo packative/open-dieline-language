@@ -176,5 +176,6 @@ allowances by board grade, sizes by standard.
 ## 3.9 Component defaults
 
 `<component>.defaults.<parameter>` is the default value of a parameter of a component
-(7.5), when it has a default that uses no other parameter (E220 otherwise). A design
+(7.5), or of an imported design used as one, when it has a default that uses no other
+parameter (E220 otherwise). A design
 uses it to lay out its own panels around an instance without repeating a number.

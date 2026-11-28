@@ -24,9 +24,9 @@ FENCE = re.compile(r"```odl\n(.*?)```", re.S)
 # A fragment in the specification is tried as a whole file, then inside each wrapper.
 WRAPPERS = (
     "{}",
-    "odl 0.4\n{}",
-    "odl 0.4\ndesign _ {{\n{}\n}}",
-    "odl 0.4\ndesign _ {{ folding _ {{\n{}\n}} }}",
+    "odl 0.5\n{}",
+    "odl 0.5\ndesign _ {{\n{}\n}}",
+    "odl 0.5\ndesign _ {{ folding _ {{\n{}\n}} }}",
 )
 
 

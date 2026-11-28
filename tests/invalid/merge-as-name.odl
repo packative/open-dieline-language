@@ -1,0 +1,6 @@
+odl 0.5
+
+# `merge` is a reserved word
+design d {
+  panel merge = rect(100mm, 60mm)
+}

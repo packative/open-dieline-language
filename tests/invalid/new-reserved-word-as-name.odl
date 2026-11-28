@@ -1,2 +1,2 @@
-odl 0.4
+odl 0.5
 design d { panel text = rect(10mm, 10mm) }

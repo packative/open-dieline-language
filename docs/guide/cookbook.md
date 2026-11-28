@@ -253,6 +253,53 @@ component euro_hole(target: panel, width: length = 32mm) {
 use hang: euro_hole(header)
 ```
 
+## A Case from Two Halves
+
+A component may draw half a blank: the lower half of every wall with the flaps below it.
+Place it twice, the second copy upside down, and merge the halves of each wall into one
+panel. The seam carries no line. A case with a different top and bottom uses two
+components, one per half.
+
+```odl
+component half_case(L: length, W: length, H1: length, F: length) {
+  panel p1: wall = rect(L, H1)
+  panel p2: wall = extend(W) on p1.right
+  panel f1: flap = extend(F, inset: (0mm, 3mm)) on p1.bottom
+  panel f2: flap = extend(F, inset: 3mm) on p2.bottom
+  export p1, p2, f1, f2
+}
+```
+
+```odl
+use lower: half_case(L, W, H / 2, W / 2) at (0mm, -H / 2)
+use upper: half_case(L, W, H / 2, W / 2) at (0mm, H / 2) rotate 180deg mirrored
+merge front: wall from lower.p1, upper.p1
+merge side: wall from lower.p2, upper.p2
+```
+
+`rotate 180deg mirrored` turns the copy upside down and keeps left on the left. Inside
+each copy, `p1.right` and `p1.bottom` are the copy's own right and bottom. After the
+merges, `front ~ side` is the pair of creases `lower.p2` and `upper.p2`, on one line,
+folded as one.
+
+## A Catalogue Item Inside Another Design
+
+A design in another file can be used like a component. Its parameters, with their
+ranges and defaults, are the instance's parameters; everything it declares is exported.
+
+```odl
+odl 0.5
+import "tray.odl" as trays
+
+design telescope "Lid and base" {
+  param L: length = 300mm
+  param W: length = 200mm
+  material board = corrugated { caliper: 3mm }
+  piece base_blank { use b: trays.tray(L: L, W: W, H: 120mm) }
+  piece lid_blank { use l: trays.tray(L: L + 2 * board.caliper, W: W + 2 * board.caliper, H: 40mm) }
+}
+```
+
 ## A Special Rule from Another System
 
 A kind whose name starts with `x_` is passed through unchanged.

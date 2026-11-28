@@ -76,6 +76,12 @@ of 523 templates showed what such a library uses that 0.2 could not say.
     wrap rules and one example. Level 3 has not been exercised by any processor, and no
     practitioner has reviewed 0.3 or 0.4.
 
+!!! warning "How far draft 0.5 has been checked"
+    Draft 0.5 adds `merge`, the instance frame of a placed component and designs used as
+    components (proposal 0008). They come from a check of an existing template library
+    against the components of 0.4. No processor implemented them when they were written
+    into the specification.
+
 ## Still Open
 
 | Limit | Effect |

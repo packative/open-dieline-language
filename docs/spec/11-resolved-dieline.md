@@ -116,6 +116,7 @@ Canonical form, so that two processors write the same text for the same dieline:
    lines), then hinges, then other lines, then texts, then dimensions, then nicks, each
    in source order. `blank` is written explicitly.
 2. Every panel is a free panel with its role and a `path` outline in the piece frame,
+   a merged panel (5.13) too, under its own name and with the outline of the union,
    starting at the vertex with the smallest y, then smallest x, running
    counter-clockwise; an outline without a vertex starts at its lowest point. Its frame
    is then the piece frame. The path holds no `if` or `for` block, and only the pieces
@@ -134,7 +135,7 @@ Canonical form, so that two processors write the same text for the same dieline:
    the whole shared boundary (a `relief`, an inset flap, a part of an edge) it is
    written with `along <path>` and without a `relief` attribute. A hinge keeps its
    name; because hinges have their own namespace (2.6) it may equal the name of a panel.
-7. Groups, mirrors and `follow` are written out: every entity appears under its
+7. Groups, mirrors, merges and `follow` are written out: every entity appears under its
    qualified name, every outline with its own segments. Strings keep their translations.
 8. Metadata, drawing settings, materials and process are written with every attribute.
    The attribute block of every statement is written, extension attributes included.
