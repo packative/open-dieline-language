@@ -1,6 +1,34 @@
 # Proposal 0008: Components that build part of a panel, and frames of placed instances (target: 0.5)
 
-Status: draft.
+Status: accepted into draft 0.5. Where this text differs from the specification, the
+specification holds. The open questions are decided as follows, each by the reasoning of
+this proposal:
+
+1. `merge` does not accept panels that a hinge joins (E315). Dropping a hinge silently
+   would hide the mistake that two touching panels usually are; a converter that undoes
+   a split writes the panel whole.
+2. A design used as a component exports every entity it declares. A design has no
+   `export` statement, and adding one would make the catalogue item and the reused part
+   two texts again.
+3. A reflected instance is evaluated as if not mirrored and reflected afterwards, so the
+   order of value pairs in `extend` follows the instance as written. That is the order a
+   reflected half needs.
+
+Points this text leaves open, decided in the specification:
+
+- The body of a design used as a component includes its `table` statements, which its
+  geometry may read. A design with `free` or `relate` cannot be used as a component
+  (E205): relations are solved per design.
+- A `merge` in a group names panels of that group (E315), so that a `mirror` of the
+  group can reflect it.
+- The panels of a merge MUST NOT overlap (E302), and a union that surrounds an area it
+  does not cover is E301: the new panel has one outline.
+- A named edge keeps its name only when the whole of it lies on the new outline.
+- Angles and the frame of nested instances follow the instance frame too.
+- A design of the same file is not a component; only imported designs are.
+
+The half-case example below tapered the glue flap at the seam, so its two halves touched
+at a point only; it is corrected. The resolved dieline and its schema are unchanged.
 
 ## Motivation
 
@@ -212,9 +240,9 @@ component half_case(L: length, W: length, H1: length, F: length,
   panel p4: wall = extend(W) on p3.right
   panel g: glue = path {
     move (0mm, 0mm)
-    line to (-glue, 0mm)
-    line to (-glue, H1 - glue * tan(15deg))
     line to (0mm, H1)
+    line to (-glue, H1)
+    line to (-glue, glue * tan(15deg))
     close
   }
   hinge glue_fold: g ~ p1

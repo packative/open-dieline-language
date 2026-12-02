@@ -1,5 +1,5 @@
 ---
-description: "Frames, panels, attaching a panel to an edge or to part of one, shape functions with exact formulas, paths, hinges, splits, selectors and geometry rules."
+description: "Frames, panels, attaching a panel to an edge or to part of one, shape functions with exact formulas, paths, hinges, splits and merges, selectors and geometry rules."
 ---
 
 # 5. Panels and geometry
@@ -15,12 +15,19 @@ description: "Frames, panels, attaching a panel to an edge or to part of one, sh
     - an **attached panel**: the piece frame moved, not turned, to the lower-left corner
       of the bounding box of the panel's outline as declared. x runs to the right and y
       up, as on the blank. Later cuts do not move the frame.
-    - the parts of a `split` keep the frame of the panel that was split.
+    - the parts of a `split` keep the frame of the panel that was split, and a merged
+      panel keeps the frame of the first panel it names (5.13).
 - **Hinge frame.** Used for one thing only: the `path` outline of an attached panel (5.5).
+- **Instance frame.** The body of a free component instance is evaluated in the piece
+  frame moved to the instance's `at` point and turned by its `rotate` angle (7.5).
+  Inside the body, the instance frame takes the place of the piece frame everywhere in
+  this chapter: coordinates, angles, the directional selectors, `width` and `height`,
+  and the hinge direction. Instances inside instances compose their frames.
 - **Current frame.** A coordinate tuple `(x, y)` is read in the current frame: the
   panel's frame inside `draw ... in <panel>`, `text ... in <panel>` and the path of a
   `split` of that panel; the frame given by 5.5 inside a panel outline; the piece frame
-  everywhere else, including the `along` path of a `hinge`. A selector such as
+  everywhere else, including the `along` path of a `hinge`, or the instance frame inside
+  the body of a free component instance. A selector such as
   `front.center` denotes a fixed position on the blank and is converted into the current
   frame automatically, so `front.center + (0mm, 10mm)` means "10 mm up from the centre
   of `front`". Once evaluated, a point is a position on the blank: a `let` that holds
@@ -94,7 +101,8 @@ for i in 0..2 {
 ```
 
 **Hinge direction.** Every straight edge has a direction, fixed by how it lies on the
-blank and not by how it was built. Take the vector between its two end points: when its
+blank and not by how it was built. Inside the body of a free component instance, "left",
+"right", "bottom", "top" and the x and y extents are read in the instance frame (5.1). Take the vector between its two end points: when its
 x extent is at least its y extent, the direction runs **left to right**; otherwise it
 runs **bottom to top**. The **start** of the edge is its left end, or its lower end;
 the **end** is the other one. "First" and "second" in a pair of values (5.4),
@@ -310,6 +318,9 @@ A hinge is a fold line shared by exactly two panels. Hinges have their own names
     ends on is an error (E308), and a path that does not run from boundary to boundary
     is E304. In the example, `side` hangs from its bottom edge.
 
+The opposite of a split is a **merge** (5.13): one panel made of several that share
+boundary. The shared boundary then carries no line, and the board does not fold there.
+
 Once declared, a hinge can be referred to by its name or as `a ~ b` (5.8).
 
 **Several runs between two panels.** Two panels may be joined by more than one hinge,
@@ -393,12 +404,13 @@ than one thing, is an error (E220, E221). It is never resolved by guessing.
 
 | Selector | Edge |
 |---|---|
-| `p.top`, `p.bottom`, `p.left`, `p.right` | The one straight edge of `p` whose outward normal points along +y, −y, −x, +x of the **piece frame**, within 1°. |
+| `p.top`, `p.bottom`, `p.left`, `p.right` | The one straight edge of `p` whose outward normal points along +y, −y, −x, +x of the **piece frame**, within 1°; inside the body of a free component instance, of the instance frame (5.1). |
 | `p.base`, `p.outer`, `p.side_a`, `p.side_b` | Edges of an `extend` panel (5.4). |
 | `p.<label>` | A path segment named with `as`. |
 
 The directional selectors depend on how the panel lies on the blank, not on how it was
-built. They are the usual way to attach a panel. Edges shorter than the drawing
+built; inside a free component instance, on how it lies in the instance frame, so that
+what a component calls `top` is its own top however the instance is placed (7.5). They are the usual way to attach a panel. Edges shorter than the drawing
 `tolerance` are ignored.
 
 **An edge keeps its identity.** A notch (7.1) or a panel attached to an edge (5.3) does
@@ -413,9 +425,9 @@ edges that a cut makes have no name and are not matched by the directional selec
 | `edge.length`, `edge.start`, `edge.end`, `edge.mid` | Length along the edge and points of an edge. `start` and `end` follow the hinge direction of 5.3: left to right, or bottom to top. |
 | `edge.chord` | Straight distance between the ends of an edge; equal to `length` for a straight edge. |
 | `edge @ t` | The point at `t` along the edge from its `start`: a number or `%` is a fraction of its length, a length is a distance. |
-| `p.width`, `p.height` | Extent of the panel's outline as declared, along the x and y axes of the piece frame. |
+| `p.width`, `p.height` | Extent of the panel's outline as declared, along the x and y axes of the piece frame, or of the instance frame inside the body of a free component instance. |
 | `p.center`, `p.origin` | Centre of the bounding box of the outline as declared, in the piece frame; origin of the panel frame. |
-| `p.depth` | For an attached panel: how far its outline as declared reaches from the chord of its hinge, away from the parent. Not defined for a free panel (E220). |
+| `p.depth` | For an attached panel: how far its outline as declared reaches from the chord of its hinge, away from the parent. Not defined for a free or a merged panel (E220). |
 | `p.area` | Area of the panel as it is now, holes and notches removed. |
 | `p.inside`, `p.outside` | The two faces of the panel (9.5). |
 | `p.piece` | The piece the panel belongs to. |
@@ -464,15 +476,17 @@ mirror left_side: right_side about axis(body.center, 90deg)
 ```
 
 A `group` is a namespace (2.6): inside it, its names are used bare; outside, they are
-`<group>.<name>`, here `right_side.ear`. `split` is not allowed in a group (E205).
+`<group>.<name>`, here `right_side.ear`. `split` is not allowed in a group (E205). A
+`merge` (5.13) is: it names panels of the same group (E315) and is reflected with the
+group.
 
 `mirror` declares the reflection of a group about a line, as a new group: here
 `left_side.ear` and `left_side.slot_line`. The line is an edge, or `axis(point, angle)`.
 The source is a group, named bare or qualified.
 
 What is reflected: every panel, declared hinge, drawn line, text, dimension and nick of
-the group; every component instance in it, as `<new>.<instance>.<name>`; every group
-nested in it.
+the group, merged panels included; every component instance in it, as
+`<new>.<instance>.<name>`; every group nested in it.
 
 - A panel of the group attached to a panel **outside** the group is attached to the
   reflection of its hinge, which MUST lie on one edge of that same outside panel
@@ -568,3 +582,66 @@ covered piece; its panels and hinges carry the names `<wrap>.<name>`. So that th
 profile reads back, a piece may declare names that begin with its own name, as an
 exception to 2.7. In the solved profile it is written as an ordinary `piece`, followed in
 each folding by `fit <wrap> laminated_onto <piece>`.
+
+## 5.13 Merge
+
+```
+merge = "merge" name [ ":" role ] "from" panel "," panel { "," panel } [ attributes ]
+```
+
+`merge` declares one panel whose region is the union of the named panels. It is how a
+design joins parts that were drawn apart into one rigid panel: the lower and the upper
+half of a wall, drawn by two instances of one component (7.5), or a glue flap made of
+two halves.
+
+```odl
+component half_wall(L: length, H1: length, F: length) {
+  panel wall: wall = rect(L, H1)
+  panel flap: flap = extend(F) on wall.bottom
+  export wall, flap
+}
+```
+
+```odl
+use lower: half_wall(300mm, 100mm, 50mm) at (0mm, -100mm)
+use upper: half_wall(300mm, 100mm, 50mm) at (0mm, 100mm) rotate 180deg mirrored
+merge front: wall from lower.wall, upper.wall
+```
+
+The upper instance is reflected about the line where the two halves meet, so its flap
+hangs from the top of the wall. `front` is one panel, 300 mm by 200 mm, with a flap on
+each end.
+
+- The panels MUST be declared earlier and MUST belong to one piece. A panel MUST NOT be
+  named twice, and no hinge MAY join two of the named panels (E315). A `merge` MAY name
+  exported panels of component instances.
+- The panels MUST NOT overlap (E302) and MUST be connected: every one shares with
+  another of them a part of its boundary longer than the drawing `tolerance`, so that
+  their union is one region. Panels that touch only at points do not connect (E315).
+  The union MUST be bounded by one closed, simple outline (E301); an area that the
+  panels surround and do not cover is not a hole of the new panel.
+- The boundary the panels share disappears. It carries no line, also where an outline
+  stated a kind on it. A line drawn on it with `draw` stays a drawn line, now of the new
+  panel.
+- The role is the one given, else the role of the first panel. The frame of the new
+  panel is the frame of the first panel (5.1), as for the parts of a `split`. Its
+  `width`, `height` and `center` are those of the union. It is not an attached panel,
+  so it has no `depth` (E220).
+- The named panels stop being panels (2.6); a later reference to one is E200. Their
+  holes, drawn lines, texts and nicks belong to the new panel.
+- Their hinges to other panels keep their names and kinds and now join the new panel.
+  Two hinges that now join the same two panels are runs of one hinge (5.6) and MUST lie
+  on one straight line (E304). They fold as one.
+- **Edges.** A named edge (a path segment named with `as`, an edge of an `extend` panel)
+  keeps its name when the whole of it lies on the new outline and no other of the named
+  panels has an edge of that name. Every other name of an edge is dropped. Consecutive
+  straight segments of the new outline that lie on one line and carry no name are then
+  one edge (5.2), so the directional selectors find a whole side: `front.left` above is
+  the left edge of both halves.
+- A merge takes effect where it stands, like a cut (7.1): statements before it see the
+  separate panels, statements after it the new one.
+- In a group (5.11), a merge names panels of that group (E315) and is reflected with
+  it.
+
+The solved profile (11.5) writes a merged panel as a free panel under its own name, with
+the outline of the union; it holds no `merge`.

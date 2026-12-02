@@ -44,6 +44,7 @@ Coordinates are read in a frame.
 |---|---|
 | Directly in a piece or design | The piece frame: x right, y up, millimetres |
 | In `draw ... in <panel>` or `text ... in <panel>` | The panel frame: the same axes, measured from the lower-left corner of an attached panel, or from the `at` point of a free one |
+| In the body of a free component instance | The instance frame: the piece frame moved to the instance's `at` point and turned by its `rotate` angle |
 | In the `path` outline of an attached panel | The hinge frame of that panel |
 
 Inside a panel you write coordinates as you see the panel on the blank: x to the right,

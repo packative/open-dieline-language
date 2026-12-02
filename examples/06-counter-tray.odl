@@ -1,4 +1,4 @@
-odl 0.4
+odl 0.5
 
 # A counter display tray. One side is written once and mirrored; the locking tab is a
 # component with filleted corners on part of an edge; allowances come from a table.

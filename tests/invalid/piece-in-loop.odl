@@ -1,4 +1,4 @@
-odl 0.4
+odl 0.5
 
 # a piece may stand in an `if` block, not in a loop
 design d {

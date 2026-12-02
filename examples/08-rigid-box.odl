@@ -1,4 +1,4 @@
-odl 0.4
+odl 0.5
 
 # The base of a rigid box: a tray of greyboard, cut and half-cut so that the walls stand
 # up, and the printed sheet that is glued round it. The sheet is a `wrap`: its panels,
