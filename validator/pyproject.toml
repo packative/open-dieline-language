@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "odl-lang"
-version = "0.4.0.dev0"
+version = "0.5.0.dev0"
 description = "Syntax checker for ODL, the Open Dieline Language: the normative grammar and a parser that reports syntax errors"
 readme = "README.md"
 requires-python = ">=3.9"

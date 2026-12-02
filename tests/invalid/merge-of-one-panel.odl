@@ -1,0 +1,7 @@
+odl 0.5
+
+# `merge` takes two panels or more
+design d {
+  panel lower: wall = rect(100mm, 40mm)
+  merge front: wall from lower
+}

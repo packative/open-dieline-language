@@ -1,0 +1,72 @@
+<svg role="img" font-family="Pretendard Variable, Pretendard, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 380">
+<g id="blank" transform="translate(40 190) scale(1 -1)">
+<path d="M0 -80 L297 -80 L300 -80 L300 0 L300 80 L297 80 L0 80 L0 0 L0 -80 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M300 -80 L303 -80 L497 -80 L500 -80 L500 0 L500 80 L497 80 L303 80 L300 80 L300 0 L300 -80 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M500 -80 L503 -80 L797 -80 L800 -80 L800 0 L800 80 L797 80 L503 80 L500 80 L500 0 L500 -80 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M800 -80 L803 -80 L1000 -80 L1000 80 L803 80 L800 80 L800 0 L800 -80 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 -80 L0 0 L0 80 L-30 71.962 L-30 -71.962 L0 -80 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 -180 L297 -180 L297 -80 L0 -80 L0 -180 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M303 -180 L497 -180 L497 -80 L303 -80 L303 -180 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M503 -180 L797 -180 L797 -80 L503 -80 L503 -180 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M803 -180 L1000 -180 L1000 -80 L803 -80 L803 -180 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M0 80 L297 80 L297 180 L0 180 L0 80 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M303 80 L497 80 L497 180 L303 180 L303 80 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M503 80 L797 80 L797 180 L503 180 L503 80 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M803 80 L1000 80 L1000 180 L803 180 L803 80 Z" fill="#f5f0ff" stroke="none"/>
+<path d="M297 -80 L300 -80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M300 80 L297 80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M300 -80 L303 -80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M497 -80 L500 -80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M500 80 L497 80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M303 80 L300 80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M500 -80 L503 -80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M797 -80 L800 -80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M800 80 L797 80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M503 80 L500 80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M800 -80 L803 -80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M1000 -80 L1000 80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M803 80 L800 80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M0 80 L-30 71.962 L-30 -71.962 L0 -80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M0 -180 L297 -180 L297 -80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M0 -80 L0 -180" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M303 -180 L497 -180 L497 -80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M303 -80 L303 -180" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M503 -180 L797 -180 L797 -80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M503 -80 L503 -180" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M803 -180 L1000 -180 L1000 -80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M803 -80 L803 -180" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M297 80 L297 180 L0 180 L0 80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M497 80 L497 180 L303 180 L303 80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M797 80 L797 180 L503 180 L503 80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M1000 80 L1000 180 L803 180 L803 80" fill="none" stroke="#dc2626" stroke-width="2.02"/>
+<path d="M300 -80 L300 0" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<path d="M500 -80 L500 0" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<path d="M800 -80 L800 0" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<path d="M0 -80 L0 0" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<path d="M0 -80 L297 -80" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<path d="M303 -80 L497 -80" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<path d="M503 -80 L797 -80" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<path d="M803 -80 L1000 -80" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<path d="M300 0 L300 80" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<path d="M500 0 L500 80" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<path d="M800 0 L800 80" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<path d="M0 80 L297 80" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<path d="M303 80 L497 80" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<path d="M503 80 L797 80" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<path d="M803 80 L1000 80" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<path d="M0 0 L0 80" fill="none" stroke="#2f6bff" stroke-width="2.02" stroke-dasharray="4 2"/>
+<text transform="translate(150.00 -0.00) scale(1 -1)" font-size="25.00" text-anchor="middle" dominant-baseline="central" fill="#5b03af">front</text>
+<text transform="translate(400.00 -0.00) scale(1 -1)" font-size="25.00" text-anchor="middle" dominant-baseline="central" fill="#5b03af">right</text>
+<text transform="translate(650.00 -0.00) scale(1 -1)" font-size="25.00" text-anchor="middle" dominant-baseline="central" fill="#5b03af">back</text>
+<text transform="translate(900.00 -0.00) scale(1 -1)" font-size="25.00" text-anchor="middle" dominant-baseline="central" fill="#5b03af">left</text>
+<text transform="translate(-14.74 0.00) scale(1 -1) rotate(-90)" font-size="16.50" text-anchor="middle" dominant-baseline="central" fill="#5b03af">glue_flap</text>
+<text transform="translate(148.50 -130.00) scale(1 -1)" font-size="25.00" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lower.f1</text>
+<text transform="translate(400.00 -130.00) scale(1 -1)" font-size="25.00" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lower.f2</text>
+<text transform="translate(650.00 -130.00) scale(1 -1)" font-size="25.00" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lower.f3</text>
+<text transform="translate(901.50 -130.00) scale(1 -1)" font-size="25.00" text-anchor="middle" dominant-baseline="central" fill="#5b03af">lower.f4</text>
+<text transform="translate(148.50 130.00) scale(1 -1)" font-size="25.00" text-anchor="middle" dominant-baseline="central" fill="#5b03af">upper.f1</text>
+<text transform="translate(400.00 130.00) scale(1 -1)" font-size="25.00" text-anchor="middle" dominant-baseline="central" fill="#5b03af">upper.f2</text>
+<text transform="translate(650.00 130.00) scale(1 -1)" font-size="25.00" text-anchor="middle" dominant-baseline="central" fill="#5b03af">upper.f3</text>
+<text transform="translate(901.50 130.00) scale(1 -1)" font-size="25.00" text-anchor="middle" dominant-baseline="central" fill="#5b03af">upper.f4</text>
+</g>
+</svg>

@@ -1,5 +1,5 @@
 // ODL - Open Dieline Language
-// Normative grammar for ODL 0.4 (draft). Lark syntax, LALR.
+// Normative grammar for ODL 0.5 (draft). Lark syntax, LALR.
 // White space and line breaks are insignificant; '#' starts a comment to end of line.
 // The grammar uses no lookahead and no terminal priorities, so it can drive
 // token-level constrained decoding. Load it with a lexer that reserves keywords
@@ -57,6 +57,7 @@ wrap: "wrap" NAME lstring? ["of" NAME] "on" NAME "{" (geom_stmt | attr)* "}"    
           | panel
           | hinge
           | split
+          | merge
           | draw
           | text
           | dimension
@@ -78,6 +79,7 @@ placement: "at" expr ["rotate" expr] mirrored?
 
 hinge: "hinge" target ":" expr ["along" expr] ["as" kind_spec] attr_block?
 split: "split" target ":" expr "along" expr ["as" kind_spec] "into" target "," target attr_block?
+merge: "merge" target [":" NAME] "from" expr ("," expr)+ attr_block?     // one panel from several (5.13)
 draw: "draw" kind_spec target ["in" expr] "=" expr [placement] attr_block?
 text: "text" target ["in" expr] "=" expr [placement] attr_block?
 dimension: "dimension" target "=" expr "to" expr attr_block?
@@ -155,7 +157,7 @@ lang: lang_tag ":" STRING
          | "close" | "component" | "curve" | "cw" | "design" | "dimension" | "draw" | "drawing"
          | "export" | "fillet" | "fit" | "fold" | "folding" | "follow" | "for" | "free" | "from" | "group"
          | "hinge" | "import" | "in" | "into" | "join" | "kind" | "large" | "let" | "line"
-         | "material" | "meta" | "mirror" | "mirrored" | "move" | "nick" | "odl" | "of" | "on"
+         | "material" | "merge" | "meta" | "mirror" | "mirrored" | "move" | "nick" | "odl" | "of" | "on"
          | "output" | "panel" | "param" | "path" | "piece" | "process" | "radius" | "require"
          | "relate" | "reversed" | "rotate" | "split" | "step" | "table" | "text" | "through" | "to"
          | "use" | "via" | "wrap"

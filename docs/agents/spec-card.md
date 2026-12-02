@@ -1,16 +1,16 @@
 ---
-description: "The whole ODL 0.4 language on one page, sized to fit in a prompt: file skeleton, every statement, units, shapes, selectors, line kinds, folding and joins, and the mistakes to avoid."
+description: "The whole ODL 0.5 language on one page, sized to fit in a prompt: file skeleton, every statement, units, shapes, selectors, line kinds, folding and joins, and the mistakes to avoid."
 ---
 
 # Spec Card
 
-ODL 0.4 on one page. Sized to be pasted into a prompt. Normative detail is in the
+ODL 0.5 on one page. Sized to be pasted into a prompt. Normative detail is in the
 [Reference](../reference/index.md).
 
 ## Skeleton
 
 ```odl
-odl 0.4
+odl 0.5
 
 design NAME "Title" {
   param L: length = 100mm in 20mm..500mm "Label"
@@ -32,15 +32,15 @@ design NAME "Title" {
 
 ## Rules of Form
 
-- First line `odl 0.4`. Line breaks do not matter. `#` starts a comment.
+- First line `odl 0.5`. Line breaks do not matter. `#` starts a comment.
 - Units attach to the number: `3mm`, `90deg`, `50%`, `1.5s`. Also `cm`, `m`, `in`, `pt`, `rad`.
 - Declare a name before using it. Every entity name is declared once per design.
 - Do not declare a reserved word as a name:
   `about along and arc as at bulge ccw chamfer check close component curve cw design
   dimension draw drawing else export false fillet fit fold folding follow for free from
-  group hinge if import in into join kind large let line material meta mirror mirrored
-  move nick not odl of on or output panel param path piece process radius relate require
-  reversed rotate split step table text then through to true use via wrap`.
+  group hinge if import in into join kind large let line material merge meta mirror
+  mirrored move nick not odl of on or output panel param path piece process radius relate
+  require reversed rotate split step table text then through to true use via wrap`.
 - Roles, line kinds, join types and enum values are words, not names: a panel may be
   named `tuck` and have the role `tuck`.
 - Do not add a plain number to a length: `L + 5mm`, not `L + 5`. The literal `0` is fine.
@@ -60,6 +60,7 @@ design NAME "Title" {
 | Attached panel | `panel NAME[: ROLE] = SHAPE on EDGE [from A to B] [as KIND]` |
 | Hinge between existing panels | `hinge NAME: A ~ B [along PATH] [as KIND]`. A curved hinge is one arc, one curve, or a chain of tangent segments bending to one side |
 | Split a panel | `split NAME: PANEL along PATH [as KIND] into A, B` |
+| Merge panels | `merge NAME[: ROLE] from A, B [, C]`: one panel from panels that share boundary; the shared boundary carries no line, and `A`, `B` stop being panels |
 | Linework | `draw KIND NAME [in PANEL] = SHAPE [at POINT] [rotate ANGLE]` |
 | Text | `text NAME [in PANEL] = "string" at POINT { height: 3mm }` |
 | Dimension | `dimension NAME = POINT to POINT { offset: -10mm, label: "L" }` |
@@ -68,7 +69,7 @@ design NAME "Title" {
 | Loop | `for i in 0..3 { ... }` or `for w in [front, back] { ... }`; names in the body take an index: `flap[w]` |
 | Wrap | `wrap NAME on PIECE { face: outside  turn_in: 15mm  corner: mitre }`: the sheet glued onto a board piece, derived from it, with turn-ins on its free edges. Panels are `NAME.<panel>`, turn-ins `<edge>.turn_in` |
 | Condition | `if COND { ... } else { ... }`. Directly in a design a block may hold `piece` blocks instead of geometry, so an option adds or removes a blank |
-| Component | `component NAME(p: length = 5mm) on edge { ... export a, b }` then `use INST: NAME(args) on EDGE`. Without `on`: `use INST: NAME(args) [at POINT]`. Add `mirrored` to reflect the instance. Parts are `INST.a` |
+| Component | `component NAME(p: length = 5mm) on edge { ... export a, b }` then `use INST: NAME(args) on EDGE`. Without `on`: `use INST: NAME(args) [at POINT] [rotate ANGLE]`; its body reads `top`, `left`, `width` and coordinates in its own turned frame. Add `mirrored` to reflect the instance. Parts are `INST.a`. A design of an imported file is used the same way: `use t: lib.tray(L: 300mm)`, every entity exported |
 | Checks | `require COND "msg"` (inputs), `check COND "msg"` (result) |
 | Free value, relation (Level 3 processors only) | `free X: length = START in A..B`, then `relate mate(TAB, SLOT) in FOLDING`, `relate align(P, Q, axis: x)`, `relate symmetric(A, B, about: LINE)`, `relate clearance(A, B) >= 1mm in FOLDING`, or any comparison. The processor picks X so the relations hold |
 | Process | `process { method: flatbed_diecut  nicks: auto }` |
@@ -93,6 +94,7 @@ A pair of values in `extend` is `(left, right)` on a horizontal hinge and
 |---|---|
 | In a piece | x right, y up, mm |
 | In `draw ... in P`, `text ... in P` | Same axes. Origin: the lower-left corner of an attached panel; the `at` point of a free panel (for `rect` that is also its lower-left corner) |
+| In the body of a free component instance | Instance frame: the piece frame moved to `at` and turned by `rotate` |
 | In the `path` outline of an attached panel | Hinge frame: x along the hinge, y away from the parent; start at `(b, 0)`, end at `(0, 0)`, no `close`. Top edge: origin left, x right. Right edge: origin top, x down. Bottom edge: origin right, x left. Left edge: origin bottom, x up |
 
 Prefer selectors to numbers: `at front.center`, `at lid.outer @ 50%`.
@@ -182,5 +184,5 @@ Inside a `group`, names are bare; outside, `GROUP.name`. An `output` may be name
 5. Leaving out `cut` and `tie` on `perf` when the process gives no `perf_cut` and
    `perf_tie`: the language has no default.
 6. For a tube, stating the glue join only. Add the edge join that says it closes.
-7. Inventing statements or kinds. Only what is on this card exists in 0.4; for a special
+7. Inventing statements or kinds. Only what is on this card exists in 0.5; for a special
    rule use an `x_` kind.

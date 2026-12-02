@@ -69,6 +69,7 @@ nav:
       - Carton with Options: examples/carton-with-options.md
       - Rigid Box: examples/rigid-box.md
       - Curved-Front Tray: examples/curved-front-tray.md
+      - Case from Two Halves: examples/case-from-two-halves.md
       - Solved Profile: examples/solved-profile.md
   - Reference:
       - reference/index.md
@@ -100,6 +101,7 @@ nav:
           - "0005 Laminated constructions: turn-ins and wrapped edges": project/proposal-0005.md
           - "0006 Solver-aided relations (Level 3)": project/proposal-0006.md
           - "0007 Materials bound from outside, print out": project/proposal-0007.md
+          - "0008 Panel merge and instance frames": project/proposal-0008.md
       - Known Issues: project/known-issues.md
       - Next Steps: project/next-steps.md
       - Design Rationale: project/design-rationale.md

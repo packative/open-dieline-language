@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.5 (draft, unreleased)
+
+A processor that reads 0.5 accepts the version lines `odl 0.4` and `odl 0.3`. A program
+written for 0.4 stays valid unless it declares `merge` as a name, or places a free
+component instance with `rotate` or `mirrored` whose body uses the directional
+selectors, `width`, `height` or hinge directions (proposal 0008, part 2).
+
+Added:
+
+- `merge NAME [: role] from P, Q {, R}`: one panel whose region is the union of panels
+  that share boundary; the shared boundary carries no line (5.13, proposal 0008). The
+  merged names stop being panels; their hinges, holes, lines, texts and nicks go to the
+  new panel. A merge may name exported panels of component instances, so the halves that
+  two instances drew become one wall. Code E315.
+- A design of an imported file may be used like a free component: its parameters with
+  their ranges and defaults, its materials as parameters of type `material`, every
+  entity exported (2.1, 7.5, proposal 0008).
+- Example 10, a slotted case from two halves.
+
+Changed:
+
+- Version line is `odl 0.5`.
+- The body of a free component instance is evaluated in the instance frame: the piece
+  frame moved to `at` and turned by `rotate`. Coordinates, angles, the directional
+  selectors, `width`, `height` and the hinge direction (with `start`, `end`, `@`,
+  `from ... to` and value pairs in `extend`) are read in it, so a component reads the
+  same however it is placed (5.1, 5.3, 5.8, 7.5, proposal 0008). A mirrored instance is
+  evaluated as if not mirrored and reflected afterwards.
+- `merge` is a reserved word.
+- E205 also covers a design used as a component that declares a `piece`, a `wrap`,
+  `free` or `relate`; E241 a design used as a component that uses itself.
+- The resolved dieline and its schema are unchanged (`urn:odl:schema:0.4:resolved`). The
+  solved profile writes a merged panel as a free panel.
+
 ## 0.4 (draft, unreleased)
 
 A processor that reads 0.4 accepts the version line `odl 0.3`. A program written for 0.3

@@ -68,9 +68,9 @@ A string may carry translations (2.8).
 ```
 about along and arc as at bulge ccw chamfer check close component curve cw design
 dimension draw drawing else export false fillet fit fold folding follow for free from
-group hinge if import in into join kind large let line material meta mirror mirrored move
-nick not odl of on or output panel param path piece process radius relate require reversed
-rotate split step table text then through to true use via wrap
+group hinge if import in into join kind large let line material merge meta mirror mirrored
+move nick not odl of on or output panel param path piece process radius relate require
+reversed rotate split step table text then through to true use via wrap
 ```
 
 A reserved word MUST NOT be declared as a name (E100). It may be used where no
@@ -91,7 +91,7 @@ NOT be declared (E200).
 Every file starts with the version of the language it is written in:
 
 ```odl
-odl 0.4
+odl 0.5
 ```
 
 A processor MUST reject a file without a version line, or whose major version it does
