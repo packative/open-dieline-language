@@ -16,7 +16,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 | E101 | The version line is missing or the version is not supported. |
 | E102 | An import cannot be read, or imports form a cycle. |
 | E200 | A name is used before it is declared, or declared twice. |
-| E201 | A parameter value is outside its range or of the wrong type. |
+| E201 | A parameter value is outside its range or of the wrong type; a drawn value (3.3) is outside the parameter's range; a caliper is below `0mm` (4.2). |
 | E202 | A `require` condition is false. |
 | E203 | An operation mixes dimensions or types (3.2); a condition is not a `bool`. |
 | E204 | A required value is missing: a component argument, the `caliper` of a material, `of` on a piece when the design has several materials, the width of a nick, the lengths of a `perf` or `perf_crease`; a design that resolves to no piece. |
@@ -63,6 +63,7 @@ do not. A processor MAY add its own diagnostics; their codes start with `X`.
 
 | Code | Raised when |
 |---|---|
+| W201 | A parameter is drawn at a value other than the one it was given (3.3). The message gives both values. |
 | W261 | No relation depends on a free value; it keeps its start. |
 | W310 | Linework drawn in a panel leaves the piece. |
 | W311 | A spike of an outline, a run that encloses no area (5.9), was removed. |

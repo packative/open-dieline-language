@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:odl:schema:0.4:resolved",
+  "$id": "urn:odl:schema:0.5:resolved",
   "title": "ODL resolved dieline",
   "description": "The result of evaluating an ODL design (specification chapter 11). Lengths in mm, angles in degrees, times in seconds.",
   "type": "object",
@@ -65,7 +65,7 @@
         },
         "parameters": {
           "type": "object",
-          "description": "Every parameter with the value used for this evaluation.",
+          "description": "Every parameter with the value it was given for this evaluation and, for a parameter with drawn at, the value it was drawn at (3.3).",
           "additionalProperties": {
             "type": "object",
             "required": [
@@ -73,6 +73,15 @@
             ],
             "properties": {
               "value": {
+                "description": "The value the parameter was given: supplied, or its default.",
+                "type": [
+                  "number",
+                  "boolean",
+                  "string"
+                ]
+              },
+              "drawn": {
+                "description": "The value the design was drawn with, for a parameter with drawn at (3.3). The body, checks and outputs read this value.",
                 "type": [
                   "number",
                   "boolean",

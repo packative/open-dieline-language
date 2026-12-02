@@ -410,6 +410,33 @@ table board_data {
 let a = board_data[grade].allowance
 ```
 
+## A Value Drawn at Its Limit
+
+A flap no taller than the wall it closes. The value given stays as it is; the design is
+drawn with the limit, and the processor warns (W201) while they differ (3.3):
+
+```odl
+param H1: length = 60mm in 20mm..400mm "Wall height"
+param H2: length = 40mm in 0mm..* drawn at min(H2, H1) "Flap height"
+panel wall: wall = rect(120mm, H1)
+panel flap: flap = extend(H2) on wall.top
+```
+
+A limit that names a computed value writes it out: `drawn at min(R, W / 2 - 3mm)`.
+
+## A Drawing Without Board Thickness
+
+Allowances written as multiples of `board.caliper` vanish when the system that evaluates
+the design supplies a caliper of `0mm`: the drawing shows the nominal sizes (4.2). A
+design that cannot be drawn so says it:
+
+```odl
+material board = carton { caliper: 0.5mm }
+require board.caliper > 0mm "This tray needs the board thickness"
+panel base: base = rect(L, W)
+panel left: wall = extend(H - board.caliper) on base.left
+```
+
 ## Choose a Closure by an Option
 
 ```odl

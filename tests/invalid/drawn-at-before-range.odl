@@ -1,0 +1,8 @@
+odl 0.5
+
+# `drawn at` stands after the range
+design d {
+  param H1: length = 60mm
+  param H2: length = 40mm drawn at min(H2, H1) in 0mm..*
+  panel a = rect(100mm, H2)
+}

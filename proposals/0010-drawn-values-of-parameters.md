@@ -1,6 +1,31 @@
 # Proposal 0010: Drawn values of parameters (target: 0.5)
 
-Status: draft.
+Status: accepted into draft 0.5. Where this text differs from the specification, the
+specification holds. The open questions are decided as follows, each by the reasoning of
+this proposal:
+
+1. The drawn value is not exempt from the range check (E201). A limit that leaves the
+   range is a defect of the design, not of the input. The range is the one evaluated at
+   binding, so that every expression of the step reads the bound values and the order of
+   the parameters does not matter.
+2. W201 is reported for every parameter whose drawn value differs from the bound value.
+   The language has no notion of an automatic value. A processor reports it; a tool
+   decides how to show it, and may leave it out for a value the design reads as "choose
+   for me". The resolved dieline records both values, so a tool can tell.
+3. `drawn at` is allowed on parameters of every type. The expression has the type of the
+   parameter (E203), which is all the rule needs; an option that cannot be drawn at the
+   given sizes may be drawn as another. For a length, W201 uses the drawing `tolerance`;
+   for other types, any difference.
+
+Points this text leaves open, decided in the specification:
+
+- `drawn at` may use functions and the `if ... then ... else` expression as well as
+  literals, materials and parameters; not a `let`, a `table` or an `output` (E200).
+- A design used as a component (7.5) draws the arguments of its instances the same way;
+  W201 names the parameter as `<instance>.<parameter>`.
+- The resolved dieline writes `drawn` for every parameter with `drawn at`, also when the
+  two values are equal. Its schema becomes `urn:odl:schema:0.5:resolved`.
+- The evaluation step is step 3 of 11.1; the later steps are renumbered.
 
 ## Motivation
 

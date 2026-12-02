@@ -33,7 +33,7 @@ Arguments of each kind:
 | `perf_crease` | `cut`, `crease` | length | process value | Length of each cut and of each creased length. Required when the process gives none (E204). |
 | `perf_crease` | `side` | `inside`, `outside` | `outside` | The face the creasing rule enters. |
 | `half_cut`, `kiss_cut` | `side` | `inside`, `outside` | `outside` | The face the knife enters. |
-| `half_cut` | `depth` | number | `50%` | Cut depth as a fraction of the caliper, more than 0 and less than 1. |
+| `half_cut` | `depth` | number | `50%` | Cut depth as a fraction of the caliper, more than 0 and less than 1. On a board of caliper `0mm` the depth is 0 (4.2). |
 
 Arguments every tooling kind accepts:
 

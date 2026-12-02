@@ -264,7 +264,9 @@ use top: tuck_closure(W, tuck_depth: 14mm) on back.top
 
     - The parameters of the instance are the design's parameters, in declaration order,
       with their defaults. An argument outside a parameter's range is E201, as an override
-      of the design would be. Labels, groups and other parameter attributes do not apply.
+      of the design would be. A parameter with `drawn at` is drawn as in the design (3.3):
+      the body sees the drawn value, and W201 names the parameter as
+      `<instance>.<parameter>`. Labels, groups and other parameter attributes do not apply.
     - Each `material` of the design is a parameter of type `material` with the same name;
       its default is the material as the design declares it.
     - The body is the design's geometry statements, `let`, `table`, `require` and `check`.

@@ -217,3 +217,22 @@ design box {
 }
 """
     assert odl_lang.check(src) == []
+
+
+def test_drawn_values():
+    src = """odl 0.5
+design folder {
+  param H1: length = 60mm in 20mm..400mm "Wall height"
+  param H2: length = 40mm in 0mm..* drawn at min(H2, H1) "Flap height" { group: "Size" }
+  param R: length = 5mm drawn at min(R, H1 / 2 - 3mm)
+  param style: enum(plain, lock) = lock drawn at if H1 < 30mm then plain else style
+  material board = carton { caliper: 0mm }
+  require board.caliper >= 0mm
+  panel wall: wall = rect(120mm, H1)
+  panel flap: flap = extend(H2) on wall.top
+}
+"""
+    assert odl_lang.check(src) == []
+    assert "drawn" in odl_lang.reserved_words()
+    assert odl_lang.check("odl 0.5\ndesign d { param drawn: length = 1mm }")[0].code == "E100"
+    assert odl_lang.check("odl 0.5\ndesign d { param A: length = 1mm drawn at A in 0mm..* }")[0].code == "E100"

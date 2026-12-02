@@ -1,0 +1,7 @@
+odl 0.5
+
+# `drawn` is a reserved word
+design d {
+  param drawn: length = 10mm
+  panel a = rect(100mm, drawn)
+}
