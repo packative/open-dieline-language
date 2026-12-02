@@ -56,6 +56,7 @@ Each needs a proposal (`proposals/README.md`).
 | Exchange mappings | Chapter 13 is informative and not confirmed against ISO 19593-1, CFF2 or DDES |
 | Canonical form of source programs | Only the solved profile has one (11.5) |
 | Verification with board thickness | An error below about one caliper passes (9.6) |
+| Annotation detail | `anchor` of a `text` places it along its reading direction only; which height of the text sits at `at` is not defined (7.2). A `dimension` has no number format: decimals and unit of the shown value are left to the tool. No template of the library checked for 0.5 needs either yet |
 
 ## Housekeeping
 
