@@ -1,4 +1,4 @@
-odl 0.4
+odl 0.5
 design d {
   panel a = rect(10mm, 10mm)
   panel b = extend(5mm) on a.top

@@ -1,0 +1,86 @@
+odl 0.5
+
+# A regular slotted case (the FEFCO 0201 style) built from two halves. One component
+# draws the lower half of the blank: the lower half of every wall and of the glue flap,
+# and the flaps below them. The design places it twice, the second copy upside down,
+# and merges the two halves of each wall and of the glue flap into one panel. The seam
+# between two halves carries no line.
+
+component half_case(L: length, W: length, H1: length, F: length,
+                    slot: length = 6mm, glue: length = 30mm, lean: angle = 15deg) {
+  panel p1: wall = rect(L, H1)
+  panel p2: wall = extend(W) on p1.right
+  panel p3: wall = extend(L) on p2.right
+  panel p4: wall = extend(W) on p3.right
+
+  # half of the glue flap, tapered at the outer end only
+  panel g: glue = path {
+    move (0mm, 0mm)
+    line to (0mm, H1)
+    line to (-glue, H1)
+    line to (-glue, glue * tan(lean))
+    close
+  }
+  hinge glue_fold: g ~ p1
+
+  panel f1: flap = extend(F, inset: (0mm, slot / 2)) on p1.bottom
+  panel f2: flap = extend(F, inset: slot / 2) on p2.bottom
+  panel f3: flap = extend(F, inset: slot / 2) on p3.bottom
+  panel f4: flap = extend(F, inset: (slot / 2, 0mm)) on p4.bottom
+
+  export p1, p2, p3, p4, g, f1, f2, f3, f4
+}
+
+design rsc_halves "Regular slotted case from two halves" {
+  meta {
+    standard: "FEFCO 0201"
+    dimensions: crease
+    joint: glued
+    description: "One-piece shipping case whose blank is drawn as two halves of one component"
+  }
+
+  param L: length = 300mm in 80mm..1200mm "Length" [ko: "길이", ja: "長さ"] { role: length }
+  param W: length = 200mm in 60mm..800mm "Width" [ko: "폭", ja: "幅"] { role: width }
+  param H: length = 160mm in 40mm..800mm "Height" [ko: "높이", ja: "高さ"] { role: height }
+
+  material board = corrugated { flute: "B"  caliper: 3mm  grain: y }
+
+  require W <= L "W is the shorter side of the case"
+
+  use lower: half_case(L, W, H / 2, W / 2) at (0mm, -H / 2)
+  # the same half, upside down: reflected about the line where the halves meet
+  use upper: half_case(L, W, H / 2, W / 2) at (0mm, H / 2) rotate 180deg mirrored
+
+  merge front: wall from lower.p1, upper.p1
+  merge right: wall from lower.p2, upper.p2
+  merge back: wall from lower.p3, upper.p3
+  merge left: wall from lower.p4, upper.p4
+  merge glue_flap: glue from lower.g, upper.g
+
+  check front.height == H "Each wall is one panel"
+  output blank_length = bounds().width "Blank length"
+  output blank_width = bounds().height "Blank width"
+
+  folding erect "Erect and close" {
+    base: front
+
+    step "Form the tube" {
+      fold front ~ right, right ~ back, back ~ left, glue_flap ~ front to 90deg
+    }
+    join glue seam: glue_flap.outside to left.inside
+    join contact corner: left.right to front.left
+
+    step "Bottom inner flaps" {
+      fold lower.f2, lower.f4 to 90deg
+    }
+    step "Bottom outer flaps" {
+      fold lower.f1, lower.f3 to 90deg
+    }
+    step "Top inner flaps" {
+      fold upper.f2, upper.f4 to 90deg
+    }
+    step "Top outer flaps" {
+      fold upper.f1, upper.f3 to 90deg
+    }
+  }
+}

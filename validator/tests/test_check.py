@@ -26,17 +26,17 @@ def test_invalid_samples_are_rejected(path):
 
 
 def test_syntax_error_has_position_and_expectations():
-    (problem,) = odl_lang.check("odl 0.4\ndesign d {\n  panel a = rect(10mm, 10mm\n}\n")
+    (problem,) = odl_lang.check("odl 0.5\ndesign d {\n  panel a = rect(10mm, 10mm\n}\n")
     assert problem.code == "E100" and problem.line == 4 and problem.expected
 
 
 def test_reserved_word_as_name_is_a_syntax_error():
-    (problem,) = odl_lang.check("odl 0.4\ndesign d { panel fold = rect(1mm, 1mm) }")
+    (problem,) = odl_lang.check("odl 0.5\ndesign d { panel fold = rect(1mm, 1mm) }")
     assert problem.code == "E100" and "fold" in problem.message
 
 
 def test_version_line():
-    assert odl_lang.check("odl 0.4\n") == []
+    assert odl_lang.check("odl 0.5\n") == []
     assert odl_lang.check("odl 0.2\n") == []                       # an earlier minor version is read
     assert odl_lang.check("odl 0.9\n")[0].code == "E101"           # a later one is not
     assert odl_lang.check("odl 1.0\n")[0].code == "E101"
@@ -52,15 +52,15 @@ def test_reserved_words_match_the_specification():
 
 def test_cli(tmp_path, capsys):
     good, bad = tmp_path / "good.odl", tmp_path / "bad.odl"
-    good.write_text("odl 0.4\ndesign d { panel a = rect(1mm, 1mm) }\n")
-    bad.write_text("odl 0.4\ndesign d { panel = }\n")
+    good.write_text("odl 0.5\ndesign d { panel a = rect(1mm, 1mm) }\n")
+    bad.write_text("odl 0.5\ndesign d { panel = }\n")
     assert main(["check", str(good)]) == 0
     assert main(["check", str(good), str(bad)]) == 1
     assert "E100" in capsys.readouterr().out
 
 
 def test_blocks_in_a_path():
-    src = """odl 0.4
+    src = """odl 0.5
 design d {
   param tuck: bool = true
   param n: int = 3
@@ -86,7 +86,7 @@ design d {
 
 
 def test_a_piece_in_a_condition():
-    src = """odl 0.4
+    src = """odl 0.5
 design d {
   param with_lid: bool = true
   piece tray { panel base = rect(100mm, 60mm) }
@@ -104,12 +104,13 @@ design d {
 
 
 def test_version_line_of_the_previous_draft_is_accepted():
+    assert odl_lang.check("odl 0.4\ndesign d { panel a = rect(1mm, 1mm) }\n") == []
     assert odl_lang.check("odl 0.3\ndesign d { panel a = rect(1mm, 1mm) }\n") == []
-    assert odl_lang.check("odl 0.5\n")[0].code == "E101"
+    assert odl_lang.check("odl 0.6\n")[0].code == "E101"
 
 
 def test_a_curved_hinge_of_several_segments():
-    src = """odl 0.4
+    src = """odl 0.5
 design d {
   param W: length = 120mm
   let crease = path {
@@ -128,7 +129,7 @@ design d {
 
 
 def test_a_wrap():
-    src = """odl 0.4
+    src = """odl 0.5
 design rigid_lid {
   param L: length = 200mm
   param with_cover: bool = true
@@ -154,7 +155,7 @@ design rigid_lid {
 
 
 def test_free_values_and_relations():
-    src = """odl 0.4
+    src = """odl 0.5
 design tab_lock {
   param L: length = 100mm
   param tab_w: length = 20mm
@@ -177,11 +178,42 @@ design tab_lock {
 
 
 def test_a_wrap_needs_no_material():
-    src = """odl 0.4
+    src = """odl 0.5
 design d {
   material stock = board { caliper: 2mm }
   piece base { panel top = rect(100mm, 60mm) }
   wrap cover on base { turn_in: 15mm }
+}
+"""
+    assert odl_lang.check(src) == []
+
+
+def test_merge():
+    src = """odl 0.5
+component half(L: length, H1: length) {
+  panel wall: wall = rect(L, H1)
+  panel flap: flap = extend(20mm) on wall.bottom
+  export wall, flap
+}
+design d {
+  use lower: half(100mm, 40mm) at (0mm, -40mm)
+  use upper: half(100mm, 40mm) at (0mm, 40mm) rotate 180deg mirrored
+  merge front: wall from lower.wall, upper.wall
+  merge seam from lower.flap, upper.flap { x_note: "two" }
+  group g { merge m from a, b, c }
+}
+"""
+    assert odl_lang.check(src) == []
+    assert "merge" in odl_lang.reserved_words()
+    assert odl_lang.check("odl 0.5\ndesign d { merge m from a }")[0].code == "E100"
+
+
+def test_a_design_used_as_a_component():
+    src = """odl 0.5
+import "tray.odl" as trays
+design box {
+  piece base_blank { use b: trays.tray(L: 300mm, W: 200mm, H: 120mm) }
+  piece lid_blank { use l: trays.tray(L: trays.tray.defaults.L + 6mm, W: 206mm, H: 40mm) }
 }
 """
     assert odl_lang.check(src) == []

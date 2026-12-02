@@ -1,5 +1,5 @@
 ---
-description: "The draw statement for windows, holes, notches, slits and tear lines; text; loops; conditions; reusable components placed on an edge or at a point."
+description: "The draw statement for windows, holes, notches, slits and tear lines; text; loops; conditions; reusable components placed on an edge or at a point, the frame of a placed instance, and designs used as components."
 ---
 
 # 7. Linework, text, components and control flow
@@ -170,8 +170,7 @@ use top: tuck_closure(W, tuck_depth: 14mm) on back.top
   and `from ... to` narrows it to a part of the edge (5.3); inside the body the name
   then stands for that part, so `edge.length` is the length of the part.
 - **Free components.** A component without `on` in its header is placed with
-  `use ... at <point>`, or with neither when it only works on what it is passed. Inside
-  its body the piece frame is moved to `at` and turned by `rotate`.
+  `use ... at <point>`, or with neither when it only works on what it is passed.
 
     ```odl
     component euro_hole(target: panel, width: length = 32mm) {
@@ -185,11 +184,45 @@ use top: tuck_closure(W, tuck_depth: 14mm) on back.top
     use hang: euro_hole(header)
     ```
 
+- **The instance frame.** The body of a free instance is evaluated in the **instance
+  frame**: the piece frame moved to `at` and turned by `rotate` (5.1). Coordinates and
+  angles, the directional selectors `top`, `bottom`, `left` and `right` (5.8), `width`
+  and `height`, and the hinge direction of 5.3, and with it `start`, `end`, `@`,
+  `from ... to` and the order of value pairs in `extend`, are taken in that frame. A
+  selector that names an entity outside the body (a panel, an edge or a point passed as
+  an argument) denotes the same place on the blank and is read in the instance frame.
+  So a component reads the same however it is placed: what it calls `top` is its own
+  top.
+
+    ```odl
+    component flapped(w: length = 100mm, h: length = 50mm) {
+      panel a = rect(w, h)
+      panel b = extend(20mm) on a.top
+      export a, b
+    }
+    ```
+
+    ```odl
+    use r: flapped() at (0mm, 0mm) rotate 90deg
+    ```
+
+    `r.b` hangs from the long side of `r.a`, the instance's top, which faces left on the
+    blank. An instance inside the body of another is placed in that instance's frame.
+
+    Edge components have no instance frame: the hinge frame already makes them
+    independent of the direction of the edge, and their bodies SHOULD use the names of
+    `extend` (`base`, `outer`, `side_a`, `side_b`) rather than the directional
+    selectors.
 - **Mirrored instances.** `use ... on <edge> mirrored` reflects the instance about the
   line perpendicular to the edge through the middle of the edge, or of the part given by
   `from ... to`, so a component drawn for one end serves the other. The rules of
-  attachment (5.3) are checked on the reflected instance. `use ... at <point> mirrored` reflects it about its own
-  y axis before `rotate`. The rules for pairs and faces are those of 5.11.
+  attachment (5.3) are checked on the reflected instance. With `use ... at <point>
+  mirrored`, the body is evaluated as if the instance were not mirrored; its result is
+  reflected about its own y axis, then turned by `rotate` and moved to `at`. A reflected
+  instance therefore keeps the order of pairs its body was written with. `rotate 180deg
+  mirrored` turns the body upside down without exchanging left and right, which is how
+  the upper half of a wall is placed from the same component as the lower half (5.13).
+  The rules for pairs and faces are those of 5.11.
 - **Choosing a component.** The call may be a conditional expression:
 
     ```odl
@@ -220,6 +253,30 @@ use top: tuck_closure(W, tuck_depth: 14mm) on back.top
 - `export` lists the entities that are visible from outside, as `<instance>.<name>`:
   `top.lid`, `top.tuck`, `top.lid.outer`. Everything else is private.
 - A component MAY use other components. Use MUST NOT be recursive (E241).
-- Entities created by an instance belong to the piece of the edge or panel it works on.
+- Entities created by an instance belong to the piece of the edge or panel it works on,
+  or of the `use` statement.
+- **A design used as a component.** A design of an imported file (2.1) may be called
+  like a free component:
 
-Components are the unit of reuse for closures, locks, handles and inserts.
+    ```odl
+    use t: trays.tray(L: 300mm, W: 200mm)
+    ```
+
+    - The parameters of the instance are the design's parameters, in declaration order,
+      with their defaults. An argument outside a parameter's range is E201, as an override
+      of the design would be. Labels, groups and other parameter attributes do not apply.
+    - Each `material` of the design is a parameter of type `material` with the same name;
+      its default is the material as the design declares it.
+    - The body is the design's geometry statements, `let`, `table`, `require` and `check`.
+      `meta`, `drawing`, `process`, `output` and `folding` are not used.
+    - The design MUST NOT declare a `piece` or a `wrap` (E205): its geometry is the
+      implicit piece, which becomes part of the piece the instance stands in. A design
+      with `free` or `relate` (8.4) is not a component either (E205).
+    - Every entity the design declares is exported, as `<instance>.<name>`. A design has
+      no `export` statement.
+    - Use MUST NOT be recursive (E241), and `<design>.defaults.<parameter>` (3.9)
+      applies.
+
+Components are the unit of reuse for closures, locks, handles and inserts. A design
+used as a component is the unit for a catalogue item that other designs contain: a tray
+that is sold on its own and is also the base of a two-piece box.

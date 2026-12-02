@@ -12,11 +12,16 @@ import    = "import" STRING "as" NAME
 ```
 
 A file holds any number of designs and components. `import "closures.odl" as closures`
-makes the components of another file available as `closures.<name>`. The path is relative
-to the importing file. Imports MUST NOT form a cycle, and an import that cannot be read
-is an error (E102). A processor MUST NOT read an import from outside the directory tree
-it was told to work in, and SHOULD limit the number and size of imported files. Only components are imported;
-designs of the imported file are ignored.
+makes the components and designs of another file available as `closures.<name>`. The
+path is relative to the importing file. Imports MUST NOT form a cycle, and an import that
+cannot be read is an error (E102). A processor MUST NOT read an import from outside the
+directory tree it was told to work in, and SHOULD limit the number and size of imported
+files.
+
+An imported design may be used like a free component (7.5): a catalogue item and the
+part that other designs reuse are then one text. A design is used only when it is
+called; a file that imports another for its components is not affected by the designs
+in it. A design of the same file is not a component.
 
 ## 2.2 Designs
 
@@ -138,7 +143,8 @@ There are three kinds of name.
 
 1. **Entities.** A design has one namespace for parameters, `let` values, materials,
    pieces, panels, drawn lines, texts, dimensions, tables, outputs, groups, component
-   instances and foldings. Every name is declared once (E200).
+   instances and foldings. Every name is declared once (E200). `panel`, `split` and
+   `merge` (5.13) declare panels.
 2. **Hinges.** Hinges have their own namespace. A hinge made by attaching a panel has
    the name of that panel, and the two do not clash: `right` is a panel wherever a panel
    or an expression is expected, and a hinge where a hinge is expected (a `fold`, the
@@ -179,6 +185,9 @@ Scopes:
   component body is visible to the end of that body.
 - A name declared inside an `if` branch exists only when the branch is taken. Using it
   when it does not exist is an error (E200), except in a folding (7.4).
+- After a `split` or a `merge`, the panels it took stop being panels. A later reference
+  to one of them as a panel is E200. Their hinges keep their names in the namespace of
+  hinges.
 - A component body sees its own parameters and declarations only, never the names of the
   design that uses it (7.5).
 

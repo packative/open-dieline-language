@@ -1,6 +1,6 @@
 # Next Steps
 
-Where draft 0.4 stands and what is open. This file replaces a roadmap: it lists work,
+Where draft 0.5 stands and what is open. This file replaces a roadmap: it lists work,
 not dates. The limits of the language itself are on the
 Known Issues page (`docs/project/known-issues.md`).
 
@@ -9,15 +9,18 @@ Known Issues page (`docs/project/known-issues.md`).
 Draft 0.4 is complete as a text: specification chapters 0 to 13, the grammar, the schema
 of the resolved dieline, ten examples with figures, the syntax checker and the
 documentation site. Proposals 0002, 0003, 0005, 0006 and 0007 are accepted and written
-into the specification. No proposal is open.
+into the specification.
 
-Not done: the draft is not frozen, nothing is published, and no version is tagged.
+Draft 0.5 has begun. Proposal 0008 (`merge`, the instance frame, designs used as
+components) is accepted and written into the specification, with an eleventh example.
+
+Not done: no draft is frozen, nothing is published, and no version is tagged.
 
 ## Decisions to take
 
 | Decision | Options | Note |
 |---|---|---|
-| Freeze draft 0.4 | Tag `v0.4.0-draft` now, or after the review below | Until a tag exists, `main` is the draft |
+| Freeze draft 0.4 | Tag `v0.4.0-draft` at the commit before draft 0.5 began, or freeze 0.5 instead | Until a tag exists, `main` is the draft |
 | Publish the documentation site | Run the `docs` workflow once Pages is enabled | The workflow is manual. A site published from a private repository is public |
 | Publish the syntax checker | Release `odl-lang` to a package index, or keep it installable from the repository only | The name is not reserved anywhere yet |
 | Label of a material | Keep `material board = carton { ... }`, or drop the label: `material board { ... }` | Open question 1 of proposal 0007. Dropping it changes every existing program |

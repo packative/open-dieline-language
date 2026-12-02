@@ -1,2 +1,2 @@
-odl 0.4
+odl 0.5
 design d { let s = path { move (0mm, 0mm) move (1mm, 1mm) } }
