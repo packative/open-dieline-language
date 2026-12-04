@@ -3,8 +3,8 @@
 ## 0.5 (draft, unreleased)
 
 A processor that reads 0.5 accepts the version lines `odl 0.4` and `odl 0.3`. A program
-written for 0.4 stays valid unless it declares `merge` as a name, or places a free
-component instance with `rotate` or `mirrored` whose body uses the directional
+written for 0.4 stays valid unless it declares `merge` or `drawn` as a name, or places
+a free component instance with `rotate` or `mirrored` whose body uses the directional
 selectors, `width`, `height` or hinge directions (proposal 0008, part 2).
 
 Added:
@@ -18,6 +18,15 @@ Added:
   their ranges and defaults, its materials as parameters of type `material`, every
   entity exported (2.1, 7.5, proposal 0008).
 - Example 10, a slotted case from two halves.
+- `param ... drawn at <expr>`: the value a parameter is drawn at when it differs from the
+  value it was given, such as a flap no taller than its wall (3.3, proposal 0010). The
+  expression reads every parameter at its given value; the body, `show_when`, checks and
+  outputs read the drawn value. A new evaluation step after binding (11.1, step 3).
+  Warning W201 when the two values differ; E201 when the drawn value leaves the range.
+  The resolved dieline gains `drawn` on a parameter.
+- A board without thickness: `caliper` is a length of at least `0mm`, and `0mm` means
+  that the geometry ignores the board; the defaults derived from the caliper follow it
+  (4.2, proposal 0009). A caliper below `0mm`, stated or supplied, is E201.
 
 Changed:
 
@@ -28,11 +37,12 @@ Changed:
   `from ... to` and value pairs in `extend`) are read in it, so a component reads the
   same however it is placed (5.1, 5.3, 5.8, 7.5, proposal 0008). A mirrored instance is
   evaluated as if not mirrored and reflected afterwards.
-- `merge` is a reserved word.
+- `merge` and `drawn` are reserved words.
 - E205 also covers a design used as a component that declares a `piece`, a `wrap`,
   `free` or `relate`; E241 a design used as a component that uses itself.
-- The resolved dieline and its schema are unchanged (`urn:odl:schema:0.4:resolved`). The
-  solved profile writes a merged panel as a free panel.
+- The schema of the resolved dieline is `urn:odl:schema:0.5:resolved`: a parameter gains
+  `drawn` (proposal 0010); nothing else changes. The solved profile writes a merged panel
+  as a free panel; it has no parameters and is unchanged by `drawn at`.
 
 ## 0.4 (draft, unreleased)
 

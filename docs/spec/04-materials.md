@@ -34,7 +34,7 @@ their trade names belong to the systems that use ODL.
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
-| `caliper` | length | required | Board thickness. |
+| `caliper` | length | required | Board thickness, at least `0mm`. `0mm` is a board whose thickness the geometry ignores (below). |
 | `grain` | `x`, `y`, `none` | `none` | The direction the board is stiffer along, as an axis of the piece frame: the machine direction of paperboard, the direction of the flutes of corrugated board. |
 | `bend_radius` | length | by `walls` | Inner radius of a 90° fold (9.4). Defaults: 0.5 × caliper without `flute`; with `flute`, 1 × caliper for one wall and 1.25 × caliper for more. |
 | `flute` | string | none | Flute profile of corrugated board: `"E"`, `"B"`, `"C"`, `"BC"`, ... |
@@ -44,6 +44,15 @@ their trade names belong to the systems that use ODL.
 | `ref` | string | none | Code of this board in an external board table. |
 
 Other keys are passed through to the resolved dieline unchanged.
+
+**A caliper of 0.** A caliper below `0mm` is an error (E201). A caliper of `0mm` is
+allowed: every allowance that is a multiple of the caliper is 0, and the drawing shows
+the nominal sizes. A designer uses it for a first sketch, for a sample cut from thin card,
+or for a drawing that is compensated later. The defaults derived from the caliper follow
+it: `bend_radius` is 0, a wrap's `corner_gap` and `allowance` are 0 (5.12), and the
+default folding `tolerance` is 0.2 mm (9.1). A `half_cut` keeps its `depth` as a fraction
+of the caliper (6.1), which is 0. Nothing else in the language divides by the caliper; a
+division by it in a program is E210, as every division by zero is.
 
 ## 4.3 Using a material
 
@@ -80,10 +89,16 @@ the program states, before anything else is evaluated (11.1).
 - A supplied value has the type of the attribute (E201). A bare number is read in
   millimetres for a length and in degrees for an angle.
 - A value for a material the design does not declare is E200.
-- `caliper` MUST be known after binding: stated in the program or supplied (E204).
+- `caliper` MUST be known after binding: stated in the program or supplied (E204). A
+  supplied caliper below `0mm` is E201, as a stated one is (4.2).
 - A program SHOULD state the values it was designed with, so that it evaluates alone.
 - A `require` may limit the boards a design accepts:
-  `require board.caliper <= 3mm "Not for double-wall board"`.
+  `require board.caliper <= 3mm "Not for double-wall board"`. A design that cannot be
+  drawn without a board says so:
+
+    ```odl
+    require board.caliper > 0mm "This design needs the board thickness"
+    ```
 
 The resolved dieline records the values that were used.
 

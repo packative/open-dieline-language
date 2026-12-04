@@ -1,6 +1,17 @@
 # Proposal 0009: A board without thickness (target: 0.5)
 
-Status: draft.
+Status: accepted into draft 0.5. Where this text differs from the specification, the
+specification holds. The open questions are decided as follows, each by the reasoning of
+this proposal:
+
+1. No warning for a `half_cut` on a board of caliper 0. Its depth of 0 is what a drawing
+   that ignores the board means, and the kind of the line is kept for the drawing that is
+   compensated later.
+2. The default folding `tolerance` at a caliper of 0 stays 0.2 mm. The rule "largest
+   caliper + 0.2 mm" is unchanged, as the proposed change says; the drawing `tolerance`
+   (0.01 mm by default) is far below what a folding of real board needs.
+
+The text is written into 4.2, 4.5, 5.12, 6.1, 9.1 and 12.
 
 ## Motivation
 

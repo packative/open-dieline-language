@@ -81,7 +81,10 @@ of 523 templates showed what such a library uses that 0.2 could not say.
     components (proposal 0008). They come from a check of an existing template library
     against the components of 0.4. One processor, outside this repository, implements
     `merge` and the instance frame and evaluates example 10 with its folding verified.
-    No processor implements designs used as components yet.
+    No processor implements designs used as components yet. Drawn values of parameters
+    and a board without thickness (proposals 0009 and 0010) come from the same library,
+    which has 216 such limits and 267 thickness parameters that accept 0. The same
+    processor implements both.
 
 ## Still Open
 

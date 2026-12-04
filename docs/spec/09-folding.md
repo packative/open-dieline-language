@@ -39,7 +39,7 @@ The name `default` is taken by the implicit folding (9.2). `if`, with `else` and
 | Key | Type | Default | Meaning |
 |---|---|---|---|
 | `base` | panel, or list of panels | first panel of each piece | The panel that stays still. At most one per piece (E403). |
-| `tolerance` | length | largest caliper of the design + 0.2 mm | How far apart two things may be and still count as joined (9.6). |
+| `tolerance` | length | largest caliper of the design + 0.2 mm | How far apart two things may be and still count as joined (9.6). With a caliper of `0mm` (4.2) the default is 0.2 mm. |
 | `defaults` | block | none | A fold angle per line kind, for `fold all to defaults` (9.2). |
 | `verify` | bool | `true` | With `false`, the folding is a record, not a claim: closing hinges and joins are not verified (no E420, E421), fold direction is not checked (no W420), and every join is marked unverified. For foldings taken over from another system. |
 

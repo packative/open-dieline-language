@@ -52,7 +52,8 @@ also be of type `point`, `panel`, `edge` or `material`.
 ## 3.3 Parameters
 
 ```
-param = "param" NAME ":" type "=" expr [ "in" ( expr | "*" ) ".." ( expr | "*" ) ] [ string ] [ attributes ]
+param = "param" NAME ":" type "=" expr [ "in" ( expr | "*" ) ".." ( expr | "*" ) ]
+        [ "drawn" "at" expr ] [ string ] [ attributes ]
 ```
 
 ```odl
@@ -70,6 +71,41 @@ param opening: enum(tuck "Tuck end", tear "Tear open") = tuck
 - The string is a label for user interfaces. Each value of an `enum` may have a label of
   its own, after its name.
 - Parameters are declared in the design body only, not inside pieces, loops or branches.
+
+### Drawn values
+
+A parameter may state the value it is drawn at, when that differs from the value it was
+given. A template draws a flap no taller than the wall it closes, a radius no larger than
+half the side it rounds:
+
+```odl
+param H1: length = 60mm in 20mm..400mm "Wall height"
+param H2: length = 40mm in 0mm..* drawn at min(H2, H1) "Flap height"
+```
+
+- `drawn at <expr>` stands after the range. The expression has the type of the
+  parameter (E203). It may use literals, functions, materials and every parameter of the
+  design, declared before or after this one; nothing else (E200). A `let`, a `table` or
+  an `output` is part of the body and is not visible to it.
+- After binding (11.1, step 2) every `drawn at` expression is evaluated, each with every
+  parameter at the value it was bound to. Then each such parameter takes its drawn value.
+  Everything after this step, the body, `show_when`, checks and outputs, sees the drawn
+  value. Because every expression reads the bound values, the order of the parameters
+  does not matter, and a chain is written out: `drawn at min(A, min(B, C))`.
+- The bound value is checked against the range at binding (E201). The drawn value is
+  checked against the same range, as it was evaluated at binding (E201): a limit that
+  leaves the range is a defect of the design, not of the input.
+- When the drawn value differs from the bound value, the processor reports the warning
+  W201 with both values; for a length, only when they differ by more than the drawing
+  `tolerance` (2.4). The design stays valid. A tool decides how to show the warning, and
+  may leave it out for a value that the design reads as "choose for me".
+- A caller supplies the bound value only; there is no way to supply a drawn value. A
+  design used as a component (7.5) draws the arguments of the instance the same way.
+- `drawn at` is allowed on a parameter of every type. An `enum` option that cannot be
+  drawn at the given sizes may be drawn as another: `drawn at if L < 100mm then plain
+  else lock`.
+- The resolved dieline records, for a parameter with `drawn at`, the bound `value` and
+  the `drawn` value (11.2).
 
 Attributes of a parameter. They are hints for tools and never change evaluation: a
 parameter that is not shown still has its value.

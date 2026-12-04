@@ -12,19 +12,23 @@ A processor evaluates a design for a set of parameter values in this order:
 2. **Bind materials and parameters**: supplied material values replace the stated
    ones (4.5); then the parameters, in declaration order: each takes the supplied value or its
    default, and its range is checked (E201).
-3. **Solve**, at Level 3, when the design has free values: find their values so that
-   every relation holds (8.4). Steps 4 and 7 are repeated as the search needs.
-4. **Evaluate the body** in source order: `let`, `require`, materials, and geometry
+3. **Draw parameters**: every `drawn at` expression is evaluated with every parameter
+   at its bound value; then each such parameter takes its drawn value, which is checked
+   against its range (E201). A drawn value that differs from the bound value is W201
+   (3.3).
+4. **Solve**, at Level 3, when the design has free values: find their values so that
+   every relation holds (8.4). Steps 5 and 8 are repeated as the search needs.
+5. **Evaluate the body** in source order: `let`, `require`, materials, and geometry
    statements. Loops and conditions are expanded; components are instantiated. Each
    statement takes effect where it stands, closed cuts included (7.1), so a statement
    sees exactly the geometry that the statements before it made. A value therefore
    depends on where it is computed: a `let` that reads `p.area` before a window is cut
    gets the area without the window.
-5. **Verify the built-in rules** (5.9) on the finished geometry.
-6. **Evaluate checks and outputs** (8.3, 3.3) on the finished geometry.
-7. **Evaluate foldings** (chapter 9); at Level 2, verify them.
+6. **Verify the built-in rules** (5.9) on the finished geometry.
+7. **Evaluate checks and outputs** (8.3, 3.3) on the finished geometry.
+8. **Evaluate foldings** (chapter 9); at Level 2, verify them.
 
-Steps 1 to 5 stop at the first error. Steps 6 and 7 report every failure.
+Steps 1 to 6 stop at the first error. Steps 7 and 8 report every failure.
 
 The result is the same for the same source, imports and parameter values, on every
 conforming processor, up to the drawing `precision`.
@@ -42,7 +46,7 @@ no components, only named geometry.
 
 | Part | Content |
 |---|---|
-| Design | name, title, ODL version, metadata, drawing settings, parameters (value used, label, range, attributes), free values (start, range, solved value), outputs |
+| Design | name, title, ODL version, metadata, drawing settings, parameters (value given, drawn value, label, range, attributes), free values (start, range, solved value), outputs |
 | Materials | every attribute, defaults filled in |
 | Pieces | name, material, bounding box |
 | Panels | name, role, piece, outline as segments with kinds, holes |
@@ -80,6 +84,13 @@ millimetres, angles degrees, times seconds. Geometry is given as segments:
 
 The material attribute `name` is written as `trade_name`, since `name` is the material's
 own name. An infinite number is written as the string `"infinity"`.
+
+A parameter with `drawn at` (3.3) records the value it was given as `value` and the
+value the design was drawn with as `drawn`, also when the two are equal:
+
+```json
+"H2": {"type": "length", "value": 40, "drawn": 30, "label": "Flap height"}
+```
 
 Each fold angle carries its `source`: `authored` (written in the program), `default`
 (from a hinge `angle` attribute or flat), or `derived` (proposed by the processor, 9.2).

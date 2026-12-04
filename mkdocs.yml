@@ -102,6 +102,8 @@ nav:
           - "0006 Solver-aided relations (Level 3)": project/proposal-0006.md
           - "0007 Materials bound from outside, print out": project/proposal-0007.md
           - "0008 Panel merge and instance frames": project/proposal-0008.md
+          - "0009 A board without thickness": project/proposal-0009.md
+          - "0010 Drawn values of parameters": project/proposal-0010.md
       - Known Issues: project/known-issues.md
       - Next Steps: project/next-steps.md
       - Design Rationale: project/design-rationale.md

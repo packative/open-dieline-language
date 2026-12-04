@@ -531,6 +531,8 @@ wrap cover on board {
 | `allowance` | length | the caliper of the covered board for `outside`, `0mm` for `inside` | How much further out each hinge of the wrap lies, per fold, so that the sheet reaches round the board. |
 | `hinge_kind` | kind | `score` | The kind of the wrap's hinges. |
 
+On a board of caliper `0mm` (4.2) the defaults `corner_gap` and `allowance` are `0mm`.
+
 **Panels.** The wrap has one panel for every panel of the covered piece, with the same
 name, role and outline, and one hinge for every hinge, with the same name. Holes of the
 covered piece are not copied. The panels are reached as `<wrap>.<panel>`.

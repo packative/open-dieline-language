@@ -37,8 +37,8 @@ design NAME "Title" {
 - Declare a name before using it. Every entity name is declared once per design.
 - Do not declare a reserved word as a name:
   `about along and arc as at bulge ccw chamfer check close component curve cw design
-  dimension draw drawing else export false fillet fit fold folding follow for free from
-  group hinge if import in into join kind large let line material merge meta mirror
+  dimension draw drawing drawn else export false fillet fit fold folding follow for free
+  from group hinge if import in into join kind large let line material merge meta mirror
   mirrored move nick not odl of on or output panel param path piece process radius relate
   require reversed rotate split step table text then through to true use via wrap`.
 - Roles, line kinds, join types and enum values are words, not names: a panel may be
@@ -49,12 +49,13 @@ design NAME "Title" {
 
 | Statement | Form |
 |---|---|
-| Parameter | `param NAME: TYPE = DEFAULT [in LO..HI]` (`*` leaves a side open: `in 5mm..*`) ` ["Label"] [{ role: length, group: "Size", show_when: COND }]` |
+| Parameter | `param NAME: TYPE = DEFAULT [in LO..HI]` (`*` leaves a side open: `in 5mm..*`) `[drawn at EXPR] ["Label"] [{ role: length, group: "Size", show_when: COND }]` |
+| Drawn value | `param H2: length = 40mm in 0mm..* drawn at min(H2, H1)`: the design is drawn with `min(H2, H1)`, reads it everywhere, and reports W201 when it differs from the value given. The expression reads every parameter at its given value, and materials; no `let` |
 | Output | `output NAME = EXPR "Label"` (a value shown read-only) |
 | Table | `table NAME { key_a: { x: 1mm }  key_b: { x: 2mm } }`, read as `NAME[enum_value].x` |
 | Types | `length angle time number int bool string enum(a "Label A", b)` |
 | Value | `let NAME = EXPR` |
-| Material | `material NAME = LABEL { caliper: 3mm  grain: x }`. LABEL is any word. The values are defaults: the system that evaluates the design may supply `NAME.caliper` and the others. No print areas (bleed, safety, varnish, foil) exist in the language |
+| Material | `material NAME = LABEL { caliper: 3mm  grain: x }`. LABEL is any word. The values are defaults: the system that evaluates the design may supply `NAME.caliper` and the others. `caliper: 0mm` draws the nominal sizes (every allowance in calipers is 0); below `0mm` is an error. No print areas (bleed, safety, varnish, foil) exist in the language |
 | Piece | `piece NAME ["Title"] [of MATERIAL] { count: 1  grain_axis: y  ... }` (optional when there is one blank) |
 | Free panel | `panel NAME[: ROLE] = SHAPE [at (x, y)] [rotate ANGLE] [mirrored]` |
 | Attached panel | `panel NAME[: ROLE] = SHAPE on EDGE [from A to B] [as KIND]` |
