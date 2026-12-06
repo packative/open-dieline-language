@@ -1,6 +1,6 @@
 import { memo } from "react";
 import type { Segment } from "../odl/types";
-import { LAYERS, type Layer } from "./lineStyle";
+import { styleOf, type Layer } from "./lineStyle";
 import type { Scene } from "./scene";
 import type { ViewTransform } from "./viewTransform";
 
@@ -60,7 +60,7 @@ export const GeometryLayer = memo(function GeometryLayer({
         </g>
       )}
       {layers.map((layer) => {
-        const style = LAYERS[layer];
+        const style = styleOf(layer, scene.custom);
         const segs = scene.primitives.filter((p) => p.layer === layer && p.kind === "seg");
         return (
           <g key={layer} data-layer={layer} transform={world} stroke={style.stroke} fill="none">
@@ -88,7 +88,7 @@ export const GeometryLayer = memo(function GeometryLayer({
               key={`t${i}`}
               transform={`translate(${t.offsetX + p.at[0] * t.scale} ${t.offsetY - p.at[1] * t.scale}) rotate(${-p.rotate})`}
               fontSize={p.layer === "dimension" ? 11 : Math.max(9, p.height * t.scale)}
-              fill={LAYERS[p.layer].stroke}
+              fill={styleOf(p.layer, scene.custom).stroke}
               textAnchor={p.anchor}
               dominantBaseline="central"
             >

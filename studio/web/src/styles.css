@@ -62,6 +62,7 @@
   --line-half-cut: var(--accent-3);
   --line-kiss-cut: var(--accent-2);
   --line-untooled: var(--muted-foreground);
+  --line-custom: var(--foreground);
   --line-glue: var(--warning);
   --line-grain: var(--accent-5);
   --line-nick: var(--destructive);

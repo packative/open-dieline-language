@@ -1,8 +1,7 @@
-import { LAYERS, LAYER_ORDER, type Layer } from "./lineStyle";
+import { inLegendOrder, styleOf, type CustomStyles, type Layer, type LineStyle } from "./lineStyle";
 
 /** A line type's sample stroke, dimmed while the type is hidden. */
-export function LineSwatch({ layer, visible }: { layer: Layer; visible: boolean }) {
-  const s = LAYERS[layer];
+export function LineSwatch({ style: s, visible }: { style: LineStyle; visible: boolean }) {
   return (
     <svg width="24" height="8" aria-hidden="true" style={{ opacity: visible ? 1 : 0.4 }}>
       <path d="M0 4H24" stroke={s.stroke} strokeWidth={s.width} strokeDasharray={s.dash.join(" ")} />
@@ -18,11 +17,13 @@ export type Preset = "all" | "folds" | "cut";
  */
 export function LineTypeLegend({
   present,
+  custom,
   hidden,
   onToggle,
   onPreset,
 }: {
   present: Layer[];
+  custom: CustomStyles;
   hidden: Set<Layer>;
   onToggle(layer: Layer): void;
   onPreset(preset: Preset): void;
@@ -34,7 +35,8 @@ export function LineTypeLegend({
         <button type="button" onClick={() => onPreset("folds")}>Cut + folds</button>
         <button type="button" onClick={() => onPreset("cut")}>Cut only</button>
       </div>
-      {LAYER_ORDER.filter((l) => present.includes(l)).map((layer) => {
+      {inLegendOrder(present).map((layer) => {
+        const style = styleOf(layer, custom);
         const visible = !hidden.has(layer);
         return (
           <button
@@ -42,11 +44,11 @@ export function LineTypeLegend({
             type="button"
             className={`chip${visible ? "" : " off"}`}
             aria-pressed={visible}
-            title={`${visible ? "Hide" : "Show"} ${LAYERS[layer].label.toLowerCase()}`}
+            title={`${visible ? "Hide" : "Show"} ${style.label.toLowerCase()}`}
             onClick={() => onToggle(layer)}
           >
-            <LineSwatch layer={layer} visible={visible} />
-            {LAYERS[layer].label}
+            <LineSwatch style={style} visible={visible} />
+            {style.label}
           </button>
         );
       })}

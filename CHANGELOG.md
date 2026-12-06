@@ -36,10 +36,10 @@ Added:
   diagnostic's `file`. `free` and `relate` are not evaluated (E264); a design of an
   imported file used as a component is E240.
 - ODL Studio (`studio/`): the program on the left, the resolved dieline on the right,
-  with a toggle for every line kind, parameters, diagnostics and DXF download. A program
-  may have several files: the main file and the components it imports. The editor
-  highlights ODL, completes statements, kinds, components and their parameters, shows
-  help on hover and underlines diagnostics.
+  with a toggle for every line kind and every custom kind, parameters, diagnostics and
+  DXF download. A program may have several files: the main file and the components it
+  imports. The editor highlights ODL, completes statements, kinds, components and their
+  parameters, shows help on hover and underlines diagnostics.
 
 Changed:
 

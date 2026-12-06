@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Resolved } from "../odl/types";
 import { GeometryLayer } from "./GeometryLayer";
-import { LAYERS, type Layer } from "./lineStyle";
+import { styleOf, type Layer } from "./lineStyle";
 import { LineTypeLegend, type Preset } from "./LineTypeLegend";
 import { Rulers } from "./Rulers";
 import { buildScene } from "./scene";
@@ -31,7 +31,7 @@ export function DielineViewer({ resolved }: { resolved: Resolved }) {
       new Set(
         p === "all"
           ? []
-          : present.filter((l) => l !== "cut" && !(p === "folds" && LAYERS[l].fold)),
+          : present.filter((l) => l !== "cut" && !(p === "folds" && styleOf(l, scene.custom).fold)),
       ),
     );
 
@@ -39,7 +39,7 @@ export function DielineViewer({ resolved }: { resolved: Resolved }) {
   return (
     <div className="viewer">
       <div className="viewer-toolbar">
-        <LineTypeLegend present={present} hidden={hidden} onToggle={toggle} onPreset={preset} />
+        <LineTypeLegend present={present} custom={scene.custom} hidden={hidden} onToggle={toggle} onPreset={preset} />
         <div className="toggles">
           <label className="switch">
             <input type="checkbox" checked={fill} onChange={(e) => setFill(e.target.checked)} />

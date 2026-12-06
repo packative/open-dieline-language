@@ -10,6 +10,8 @@ export type Item = {
   kind: string;
   /** tooling | marking | annotation */
   kindClass: string;
+  /** Arguments of the kind; a custom kind is drawn by them. */
+  args?: Record<string, unknown>;
   seg: Segment;
   /** Where it came from, for tooltips and tests. */
   source: "hinge" | "outline" | "hole" | "line";
@@ -145,6 +147,7 @@ export function toolingOfPiece(piece: Piece, tol = TOL): Item[] {
       out.push({
         kind: h.kind.name,
         kindClass: kindClass(h.kind.name, h.kind.class),
+        args: h.kind.args,
         seg: s,
         source: "hinge",
         owner: h.name,
@@ -163,6 +166,7 @@ export function toolingOfPiece(piece: Piece, tol = TOL): Item[] {
       out.push({
         kind,
         kindClass: kindClass(kind, s.kind?.class),
+        args: s.kind?.args,
         seg: s,
         source: "outline",
         owner: p.name,
@@ -188,6 +192,7 @@ export function toolingOfPiece(piece: Piece, tol = TOL): Item[] {
       out.push({
         kind: ln.kind.name,
         kindClass: kindClass(ln.kind.name, ln.kind.class),
+        args: ln.kind.args,
         seg: s,
         source: "line",
         owner: ln.name,

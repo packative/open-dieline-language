@@ -1,0 +1,76 @@
+// A custom kind (6.5) has a layer of its own, as in the DXF export; it is not drawn as a cut.
+import { describe, expect, it } from "vitest";
+import type { Kind, Resolved, Segment } from "../odl/types";
+import { LAYERS, customStyle, inLegendOrder, styleOf } from "./lineStyle";
+import { buildScene } from "./scene";
+
+function rect(x0: number, y0: number, x1: number, y1: number): Segment[] {
+  const p: [number, number][] = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  return p.map((from, i) => ({ type: "line", from, to: p[(i + 1) % 4] }));
+}
+
+/** A base and a wall, hinged along y = 60 by a line of `kind`. */
+function tray(kind: Kind): Resolved {
+  return {
+    valid: true,
+    diagnostics: [],
+    pieces: [
+      {
+        name: "tray",
+        panels: [
+          { name: "base", outline: rect(0, 0, 100, 60) },
+          { name: "wall", outline: rect(0, 60, 100, 90) },
+        ],
+        hinges: [
+          {
+            name: "wall",
+            panels: ["base", "wall"],
+            kind,
+            segments: [{ type: "line", from: [0, 60], to: [100, 60] }],
+          },
+        ],
+      },
+    ],
+  };
+}
+
+describe("custom kinds in the preview", () => {
+  const scene = buildScene(tray({ name: "x_v_groove", class: "tooling", args: { action: "partial" } }));
+
+  it("draws a custom kind on a layer of its own", () => {
+    const layers = scene.primitives.map((p) => p.layer);
+    expect(layers.filter((l) => l === "x_v_groove")).toHaveLength(1);
+    expect(layers.filter((l) => l === "cut")).toHaveLength(6);
+  });
+
+  it("gives it a style that differs from the cut", () => {
+    const style = styleOf("x_v_groove", scene.custom);
+    expect(style.label).toBe("V groove");
+    expect(style.stroke).toBe("var(--line-custom)");
+    expect(style.stroke).not.toBe(LAYERS.cut.stroke);
+    expect(style.dash).not.toEqual(LAYERS.cut.dash);
+  });
+
+  it("counts a custom kind on a hinge as a folding line", () => {
+    expect(styleOf("x_v_groove", scene.custom).fold).toBe(true);
+    expect(customStyle("x_wave_rule", { action: "cutting" }).fold).toBe(false);
+    expect(customStyle("x_wave_rule", { action: "pressing", fold: true }).fold).toBe(true);
+  });
+
+  it("draws a custom kind by what its tool does", () => {
+    const dash = (action?: string) => customStyle("x_rule", { action }).dash.join(" ");
+    expect(dash("cutting")).toBe("");
+    expect(new Set([dash("cutting"), dash("partial"), dash("pressing"), dash("none")]).size).toBe(4);
+    expect(dash(undefined)).toBe(dash("none"));
+  });
+
+  it("lists custom kinds after the tooling kinds", () => {
+    expect(inLegendOrder(["glue_area", "x_v_groove", "cut", "x_a", "text"])).toEqual([
+      "cut",
+      "x_a",
+      "x_v_groove",
+      "glue_area",
+      "text",
+    ]);
+  });
+});

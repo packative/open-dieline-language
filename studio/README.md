@@ -7,6 +7,8 @@ right.
   once by the rule of 11.2, the same rule the DXF export follows.
 - Every line kind has a toggle. Quick filters show everything, the cut with every
   folding line, or the cut alone. Panel fills and panel names can be switched on.
+- A custom kind (`x_NAME`) has a toggle and a line of its own, as it has a layer of its
+  own in the DXF export. Its dash follows its `action`.
 - Pan with a drag, zoom with the wheel, fit with the zoom bar. Rulers count in
   millimetres from the top-left corner of the drawing.
 - The parameters of the design are inputs; a change resolves the design again.

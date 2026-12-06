@@ -2,7 +2,7 @@
 // screen pixels; the colours are design tokens (styles.css), so the preview follows the
 // app's palette.
 
-export type Layer =
+export type BuiltinLayer =
   | "cut"
   | "crease"
   | "score"
@@ -19,6 +19,11 @@ export type Layer =
   | "dimension"
   | "text";
 
+/** A custom kind (6.5) is a layer of its own, named like the kind, as in the DXF export. */
+export type CustomLayer = `x_${string}`;
+
+export type Layer = BuiltinLayer | CustomLayer;
+
 export type LineStyle = {
   stroke: string;
   dash: number[];
@@ -28,7 +33,7 @@ export type LineStyle = {
   fold?: boolean;
 };
 
-export const LAYERS: Record<Layer, LineStyle> = {
+export const LAYERS: Record<BuiltinLayer, LineStyle> = {
   cut: { stroke: "var(--line-cut)", dash: [], width: 1.6, label: "Cut" },
   crease: { stroke: "var(--line-crease)", dash: [7, 5], width: 1.4, label: "Crease", fold: true },
   score: { stroke: "var(--line-score)", dash: [10, 3], width: 1.4, label: "Score", fold: true },
@@ -52,12 +57,50 @@ export const LAYERS: Record<Layer, LineStyle> = {
   text: { stroke: "var(--line-annotation)", dash: [], width: 1, label: "Text" },
 };
 
-export const LAYER_ORDER = Object.keys(LAYERS) as Layer[];
+export const LAYER_ORDER = Object.keys(LAYERS) as BuiltinLayer[];
 
-/** The layer of a line kind; an unknown kind falls back by its class. */
+export const isCustom = (layer: string): layer is CustomLayer => layer.startsWith("x_");
+
+/** The layer of a line kind; a kind without a layer falls back by its class. */
 export function layerOf(kind: string, kindClass?: string): Layer {
-  if (kind in LAYERS) return kind as Layer;
+  if (kind in LAYERS) return kind as BuiltinLayer;
+  if (isCustom(kind)) return kind;
   if (kindClass === "annotation") return "annotation";
   if (kindClass === "marking") return "glue_area";
   return "cut";
+}
+
+/** Dash pattern by what the tool of a custom kind does to the board (`action`, 6.5). */
+const CUSTOM_DASH: Record<string, number[]> = {
+  cutting: [],
+  partial: [10, 3, 2, 3],
+  pressing: [6, 4],
+  none: [2, 3],
+};
+
+/** How a custom kind is drawn: one colour for all of them, the dash by its `action`. */
+export function customStyle(name: string, args: Record<string, unknown> = {}): LineStyle {
+  const action = typeof args.action === "string" && args.action in CUSTOM_DASH ? args.action : "none";
+  const words = name.slice(2).replace(/_/g, " ");
+  return {
+    stroke: "var(--line-custom)",
+    dash: CUSTOM_DASH[action],
+    width: action === "none" ? 1 : 1.4,
+    label: words ? words[0].toUpperCase() + words.slice(1) : name,
+    fold: args.fold === true,
+  };
+}
+
+/** The styles of the custom kinds a dieline uses, by layer. */
+export type CustomStyles = Partial<Record<CustomLayer, LineStyle>>;
+
+export function styleOf(layer: Layer, custom: CustomStyles = {}): LineStyle {
+  return isCustom(layer) ? (custom[layer] ?? customStyle(layer)) : LAYERS[layer];
+}
+
+/** Legend order: the tooling kinds, then the custom kinds by name, then the other layers. */
+export function inLegendOrder(present: Layer[]): Layer[] {
+  const afterTooling = LAYER_ORDER.indexOf("untooled") + 0.5;
+  const rank = (l: Layer) => (isCustom(l) ? afterTooling : LAYER_ORDER.indexOf(l));
+  return [...new Set(present)].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 }

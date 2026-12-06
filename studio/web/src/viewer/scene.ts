@@ -2,7 +2,7 @@
 // are laid out left to right with a gap, as the DXF export does.
 import { toolingOfPiece } from "../odl/tooling";
 import { textOf, type Piece, type Point, type Resolved, type Segment } from "../odl/types";
-import { layerOf, type Layer } from "./lineStyle";
+import { customStyle, isCustom, layerOf, type CustomStyles, type Layer } from "./lineStyle";
 
 export type Primitive =
   | { kind: "seg"; layer: Layer; seg: Segment; owner: string }
@@ -29,6 +29,8 @@ export type BBox = { x_min: number; y_min: number; x_max: number; y_max: number 
 
 export type Scene = {
   primitives: Primitive[];
+  /** The styles of the custom kinds (6.5) among the primitives. */
+  custom: CustomStyles;
   panels: PanelShape[];
   pieces: { name: string; offset: number; bbox: BBox }[];
   bbox: BBox;
@@ -107,6 +109,7 @@ function labelPoint(outline: Segment[]): Point {
 
 export function buildScene(resolved: Resolved): Scene {
   const primitives: Primitive[] = [];
+  const custom: CustomStyles = {};
   const panels: PanelShape[] = [];
   const pieces: Scene["pieces"] = [];
   let cursor = 0;
@@ -127,13 +130,15 @@ export function buildScene(resolved: Resolved): Scene {
         label: shift(labelPoint(p.outline), dx),
         size: sizeOf(p.outline),
       });
-    for (const item of toolingOfPiece(piece))
-      primitives.push({
-        kind: "seg",
-        layer: layerOf(item.kind, item.kindClass),
-        seg: shiftSeg(item.seg, dx),
-        owner: item.owner,
-      });
+    for (const item of toolingOfPiece(piece)) {
+      const layer = layerOf(item.kind, item.kindClass);
+      if (isCustom(layer)) {
+        const style = (custom[layer] ??= customStyle(layer, item.args));
+        // a custom kind on a hinge folds, whatever its arguments say
+        if (item.source === "hinge") style.fold = true;
+      }
+      primitives.push({ kind: "seg", layer, seg: shiftSeg(item.seg, dx), owner: item.owner });
+    }
     for (const n of piece.nicks ?? []) {
       const r = Math.max(n.width, 0.4);
       primitives.push({
@@ -170,7 +175,7 @@ export function buildScene(resolved: Resolved): Scene {
         y_max: Math.max(...all.map((b) => b.y_max)),
       }
     : { x_min: 0, y_min: 0, x_max: 100, y_max: 100 };
-  return { primitives, panels, pieces, bbox };
+  return { primitives, custom, panels, pieces, bbox };
 }
 
 /** A dimension: extension lines, the dimension line with ticks and its value. */
