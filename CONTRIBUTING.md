@@ -2,10 +2,17 @@
 
 The language is a draft. Until 1.0, any part of it may change.
 
+## Reporting a defect
+
+Open an issue with the "Defect report" form. Give the smallest program that shows the
+defect, what you expected with the section that says so, and what happens instead.
+Confirmed defects are listed in `docs/project/known-issues.md`. A wrong drawing or a
+wrong evaluation is a defect of the processor that produced it, and is reported there.
+
 ## Proposing a change
 
-1. Open an issue that states the problem with a concrete dieline that cannot be written,
-   or is awkward to write, today.
+1. Open an issue with the "Language change" form. State the problem with a concrete
+   dieline that cannot be written, or is awkward to write, today.
 2. For a change to syntax or semantics, add a proposal under `proposals/NNNN-title.md`:
    motivation, the change to the grammar and to the chapters, examples before and after,
    and what it breaks.

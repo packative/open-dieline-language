@@ -1,0 +1,50 @@
+name: Language change
+description: A dieline cannot be written, or is awkward to write, in the current draft.
+title: "Change: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is the first step of a change to the language. State the problem here.
+        A change to syntax or semantics then needs a proposal under `proposals/`; see
+        `CONTRIBUTING.md`.
+
+        Read `NEXT_STEPS.md` first. An open decision listed there needs no new issue.
+        Evaluators, renderers and converters are out of scope of this repository.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: >
+        The concrete dieline that cannot be written, or is awkward to write, today.
+        Describe the carton and the feature of it that the language does not reach.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What you write today
+      description: The closest program the current draft allows, and where it falls short.
+      render: odl
+  - type: textarea
+    id: wanted
+    attributes:
+      label: What you want to write
+      description: A sketch of the program after the change. It need not parse.
+      render: text
+  - type: textarea
+    id: breaks
+    attributes:
+      label: What it breaks
+      description: Programs, chapters or grammar rules that the change would affect, if you know them.
+  - type: dropdown
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Whether you will write the proposal.
+      options:
+        - I will write the proposal.
+        - I report the problem only.
+    validations:
+      required: true

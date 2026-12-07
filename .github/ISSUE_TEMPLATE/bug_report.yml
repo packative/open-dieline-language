@@ -1,0 +1,92 @@
+name: Defect report
+description: The specification, the grammar, the syntax checker or the documentation is wrong.
+title: "Defect: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report one defect per issue. Read `docs/project/known-issues.md` first; a defect
+        listed there needs no new issue.
+
+        This repository holds the language and its syntax checker. A wrong drawing, a wrong
+        evaluation or a failed export is a defect of the processor that produced it. Report
+        it to that processor, unless the specification itself is the cause.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Where the defect is.
+      options:
+        - Specification (docs/spec)
+        - Grammar (grammar/odl.lark)
+        - Syntax checker (validator)
+        - Schema (schema)
+        - Examples (examples)
+        - Documentation or site
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The draft of the language, and the commit or the checker version if you know it.
+      placeholder: "Draft 0.5, commit 83f8b01"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One or two sentences that state what is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: program
+    attributes:
+      label: Smallest program that shows it
+      description: >
+        The shortest ODL program that shows the defect. Leave empty for a defect in prose
+        that no program shows.
+      render: odl
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The commands you ran and their full output.
+      placeholder: |
+        pip install ./validator
+        odl-lang check file.odl
+      render: text
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: >
+        What should happen. Cite the section of the specification or the grammar rule that
+        says so, for example "chapter 4, section 4.2".
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+      description: >
+        What happens instead. For a contradiction, quote both passages with their sections.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: For a defect of the syntax checker only. Operating system and Python version.
+      placeholder: "Linux, Python 3.12"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the open issues and `docs/project/known-issues.md`.
+          required: true
+        - label: The defect is in this repository, not in a processor.
+          required: true
