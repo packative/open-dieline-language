@@ -197,7 +197,7 @@ ODL is designed to be written by language models.
 | [`grammar/odl.lark`](grammar/odl.lark) | The normative grammar |
 | [`schema/`](schema/odl-resolved.schema.json) | JSON Schema of the resolved dieline |
 | [`examples/`](examples), [`tests/invalid/`](tests/invalid) | Complete programs, and programs the grammar must reject |
-| [`validator/`](validator/README.md) | Python package `odl_lang` and command line: the syntax checker and the reference processor (evaluation, DXF) |
+| [`validator/`](validator/README.md) | Python package `open-dieline-language` (import name `odl_lang`) and command line `odl-lang`: the syntax checker and the reference processor (evaluation, DXF) |
 | [`studio/`](studio/README.md) | ODL Studio: an editor with a preview of the resolved dieline |
 | [`tools/`](tools) | The repository check, the documentation hooks and theme, the syntax highlighter |
 | [`docs/`](docs/index.md), [`mkdocs.yml`](mkdocs.yml) | The documentation site |

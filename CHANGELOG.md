@@ -28,6 +28,8 @@ Added:
   that the geometry ignores the board; the defaults derived from the caliper follow it
   (4.2, proposal 0009). A caliper below `0mm`, stated or supplied, is E201.
   The schema allows a material `caliper` of 0.
+- The Python package is published to PyPI as `open-dieline-language`; the name `odl-lang`
+  is taken there. The import name `odl_lang` and the command `odl-lang` stay.
 - The Python package `odl_lang` has a reference processor: `resolve` evaluates a design
   into the resolved dieline of chapter 11 with the diagnostics of chapter 12, and
   `to_dxf` / `odl_to_dxf` write it as DXF R12 with one layer per line kind. Command
