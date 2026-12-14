@@ -1,8 +1,9 @@
 name: release
 # Every push to master with a feat or fix since the last release is a release (vX.Y.Z),
 # and its package is published to PyPI as open-dieline-language;
-# on development a prerelease (vX.Y.Z-next.N). The version and the release notes come
-# from the Conventional Commit messages (.releaserc.json). Nothing is committed back:
+# on development a prerelease (vX.Y.Z-next.N). X.Y is the language version (VERSION in
+# validator/odl_lang/__init__.py); Z and the release notes come from the Conventional
+# Commit messages (.releaserc.json, tools/release_version.py). Nothing is committed back:
 # the version lives in the tag, the GitHub release and the built package.
 on:
   push:
