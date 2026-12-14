@@ -1,13 +1,13 @@
 ---
-description: "What drafts 0.2 and 0.3 changed after review, how far each has been checked, and the limits that remain: a partial processor, verification without board thickness, informative exchange mappings."
+description: "What each draft from 0.2 to 0.5 changed, how far each has been checked, and the limits that remain: the limits of the reference processor, verification without board thickness, informative exchange mappings."
 ---
 
 # Known Issues
 
 Draft 0.1 was reviewed by six independent reviewers: a die maker, a language-spec
 auditor, a geometry validator, an AI-agent reviewer, an exchange-format reviewer and a
-CAD-product reviewer. Draft 0.2 is the response. This page says what changed and what
-is still open.
+CAD-product reviewer. Draft 0.2 is the response; drafts 0.3 to 0.5 followed. This page
+says what each draft changed, how far it has been checked, and what is still open.
 
 !!! warning "How far draft 0.2 has been checked"
     Draft 0.2 was audited once after it was written, by an independent reviewer who
@@ -86,13 +86,19 @@ of 523 templates showed what such a library uses that 0.2 could not say.
     which has 216 such limits and 267 thickness parameters that accept 0. The same
     processor implements both.
 
+    The reference processor in this repository (`validator/`) implements draft 0.5 and
+    resolves all eleven examples to the schema of chapter 11. ODL Studio draws its
+    result. The limits it reports are listed under Still Open.
+
 ## Still Open
 
 | Limit | Effect |
 |---|---|
 | One implementation | The rules have been exercised by one processor written from the specification, and by the reference processor in `validator/`. A second, independent implementation by another team has not confirmed them |
 | `free` and `relate` | The reference processor does not solve constraints; it reports E264 |
-| Designs used as components | The reference processor imports components, not designs of imported files (7.5); it reports E240 |
+| Designs used as components | The reference processor imports components, not designs of imported files (7.5); it reports E240. No other processor implements them either |
+| Mirrored edge components | The reference processor does not place a mirrored component on an edge; it reports E240 |
+| Allowances on curves | The reference processor does not add a wrap allowance on a curved hinge or across a curved edge; it reports E240 |
 | Words and strings in the JSON form | Both are JSON strings; a writer of the solved profile tells them apart by the key |
 | A wrap covers one piece | A case with several boards under one sheet (front, spine, back, with gaps) is still drawn by hand and placed with `laminated_onto` |
 | Free values and relations are untested | Level 3 (8.4) is specified; no processor has implemented it, so its rules have not been exercised |
