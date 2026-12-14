@@ -1,5 +1,7 @@
 # Pull request titles must be Conventional Commits (pull-request.yml), so every update
 # is titled "build(deps): ..." or "ci(deps): ...". Security updates use the same prefix.
+# Minor and patch updates come grouped, one pull request per ecosystem. A major update
+# comes alone, so a breaking upgrade can be reviewed and fixed on its own.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -12,6 +14,7 @@ updates:
     groups:
       studio-web:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: pip
     directories: ["/validator", "/studio", "/tools", "/tools/pygments-odl"]
     schedule:
@@ -22,6 +25,7 @@ updates:
     groups:
       python:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -32,3 +36,4 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
