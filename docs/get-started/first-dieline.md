@@ -8,9 +8,10 @@ This page builds a complete design in six steps: an open-ended sleeve with a win
 a tear line. It takes about ten minutes to read.
 
 !!! note "What you can run today"
-    The [syntax checker](../reference/syntax-checker.md) of this repository tells you
-    whether a program is valid ODL syntax: `odl-lang check sleeve.odl`. Computing the
-    drawing is the job of an ODL processor, which is a separate project.
+    The [Python package](../reference/syntax-checker.md) of this repository checks the
+    syntax (`odl-lang check sleeve.odl`), computes the drawing
+    (`odl-lang resolve sleeve.odl`) and writes DXF (`odl-lang dxf sleeve.odl -o sleeve.dxf`).
+    [ODL Studio](../reference/studio.md) draws it next to the program.
 
 ## 1. Start a Design
 

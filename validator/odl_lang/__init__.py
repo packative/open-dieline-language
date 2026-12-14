@@ -1,12 +1,10 @@
-"""Syntax checker for ODL, the Open Dieline Language.
-
-This package holds the normative grammar and checks that a text is syntactically valid
-ODL. It does not evaluate a program: names, types, units and geometry are the business
-of a processor.
+"""ODL, the Open Dieline Language: syntax checker, reference processor and DXF export.
 
     import odl_lang
     problems = odl_lang.check(source)        # [] when the text is valid ODL syntax
     tree = odl_lang.parse(source)            # a Lark tree, or SyntaxProblem raised
+    dieline = odl_lang.resolve(source)       # the resolved dieline (11.3), as a dict
+    text = odl_lang.to_dxf(dieline)          # the resolved dieline as DXF
 """
 from __future__ import annotations
 
@@ -17,7 +15,8 @@ from pathlib import Path
 from lark import Lark, Token, Tree
 from lark.exceptions import LarkError, UnexpectedCharacters, UnexpectedEOF, UnexpectedToken
 
-__all__ = ["VERSION", "Problem", "SyntaxProblem", "check", "grammar_path", "grammar_text", "parse", "reserved_words"]
+__all__ = ["VERSION", "Problem", "SyntaxProblem", "check", "grammar_path", "grammar_text", "parse", "reserved_words",
+           "resolve", "directory_files", "to_dxf", "odl_to_dxf"]
 __version__ = "0.5.0.dev0"
 
 #: The language version this grammar defines.
@@ -127,3 +126,57 @@ def check(source: str) -> list[Problem]:
         return [err.problem]
     problem = _version_problem(tree)
     return [problem] if problem else []
+
+
+def resolve(source: str, params: dict | None = None, materials: dict | None = None,
+            design: str | None = None, *, files=None, path: str = "main.odl") -> dict:
+    """Evaluate a design into its resolved dieline (chapter 11), in the JSON form of 11.3.
+
+    ``params`` overrides parameter defaults: numbers are millimetres for lengths and
+    degrees for angles, or strings with a unit (``"120mm"``). ``materials`` overrides
+    material values: ``{"board": {"caliper": 0.5}}``. Errors are reported in
+    ``result["diagnostics"]`` and make ``result["valid"]`` false; they are not raised.
+
+    Imports (2.1) are read through ``files``: a mapping of paths to texts, or a function
+    from a path to its text (``None`` when it cannot be read). Paths are relative to the
+    working directory, use ``/``, and never leave it; ``path`` is the main file's path in
+    it. :func:`directory_files` reads them from a directory. A diagnostic in an imported
+    file names it in ``file``.
+    """
+    from .evaluate import resolve as _resolve
+    return _resolve(source, params, materials, design, files, path)
+
+
+def directory_files(root: str | Path):
+    """A ``files`` function for :func:`resolve` that reads imports from the directory ``root``."""
+    base = Path(root).resolve()
+
+    def read(path: str) -> str | None:
+        target = (base / path).resolve()
+        if base != target and base not in target.parents:
+            return None
+        try:
+            return target.read_text(encoding="utf-8")
+        except OSError:
+            return None
+    return read
+
+
+def to_dxf(resolved: dict, **options) -> str:
+    """Write a resolved dieline as DXF text (one layer per line kind)."""
+    from .dxf import to_dxf as _to_dxf
+    return _to_dxf(resolved, **options)
+
+
+def odl_to_dxf(source: str, params: dict | None = None, *, force: bool = False, files=None,
+               path: str = "main.odl", **options) -> str:
+    """Resolve an ODL program and write it as DXF.
+
+    An invalid dieline is refused with ``ValueError`` (11.4) unless ``force`` is true.
+    """
+    result = resolve(source, params, files=files, path=path)
+    if not result["valid"] and not force:
+        errors = [d for d in result["diagnostics"] if d["severity"] == "error"]
+        msg = "; ".join(f"{d['code']} {d['message']}" for d in errors) or "a check failed"
+        raise ValueError(f"the dieline is not valid: {msg}")
+    return to_dxf(result, **options)

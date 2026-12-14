@@ -206,7 +206,8 @@
           },
           "caliper": {
             "type": "number",
-            "exclusiveMinimum": 0
+            "minimum": 0,
+            "description": "Board thickness. 0 is a board whose thickness the geometry ignores (4.2)."
           },
           "grain": {
             "enum": [

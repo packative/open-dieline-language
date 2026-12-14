@@ -138,9 +138,20 @@ for problem in odl_lang.check(open("box.odl").read()):
     print(problem)
 ```
 
-The checker proves syntax. Evaluating a program (computing the geometry, verifying the
-fold, drawing it) is the work of an ODL processor. Processors are separate projects;
-this repository defines the language they implement.
+The same package holds the reference processor. It evaluates a design into the
+resolved dieline of chapter 11 and writes it as DXF:
+
+```sh
+odl-lang resolve examples/02-tuck-end-carton.odl -p L=100mm -o carton.json
+odl-lang dxf examples/02-tuck-end-carton.odl -p L=100mm -o carton.dxf
+```
+
+`make setup` creates a virtual environment `.venv` and installs into it; `make help` lists
+the common tasks: `make test`, `make check`, `make docs`,
+`make studio`, `make dxf FILE=...`.
+
+[ODL Studio](studio/README.md) is an editor for ODL: the program on the left, the
+resolved dieline on the right, with a toggle for every line kind.
 
 ## For AI agents
 
@@ -180,6 +191,14 @@ ODL is designed to be written by language models.
 ## Build and check
 
 ```sh
+make setup                          # creates .venv and installs the tools into it
+make all                            # every check below, plus the studio build
+```
+
+Or by hand, in a virtual environment:
+
+```sh
+python3 -m venv .venv && . .venv/bin/activate
 pip install -r tools/requirements.txt
 python tools/check.py               # grammar against examples and documentation
 python -m pytest validator/tests -q

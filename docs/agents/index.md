@@ -33,7 +33,7 @@ its `description`.
    the material. Let the processor compute positions.
 4. Check the syntax before returning the program. A finding gives the line, the column
    and the tokens that were expected. Repair and check again.
-5. If you have an ODL processor, evaluate the program too, and try the ends of the
+5. Evaluate the program too (`odl-lang resolve file.odl -p L=...`), and try the ends of the
    parameter ranges: a design that is valid at its defaults often fails at an extreme.
 6. Add `require` for the valid range of inputs and `check` for what must hold in the
    result, so that a processor can report a wrong design instead of drawing it.

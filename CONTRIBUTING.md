@@ -24,8 +24,9 @@ wrong evaluation is a defect of the processor that produced it, and is reported 
 ## Rules for the specification
 
 - The grammar file is normative for syntax; the chapters are normative for meaning.
-- This repository takes changes to the language, its documentation and the syntax
-  checker. Evaluators, renderers and converters are not accepted here.
+- This repository takes changes to the language, its documentation, the Python package
+  in `validator/` (syntax checker and reference processor) and ODL Studio in `studio/`.
+  Other evaluators, renderers and converters are separate projects.
 - A change to the grammar keeps `python -m pytest validator/tests -q` passing.
 - Every `odl` code block in `docs/` and `README.md` must parse. `python tools/check.py`
   verifies this and runs in CI.

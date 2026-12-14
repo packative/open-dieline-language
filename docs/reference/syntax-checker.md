@@ -1,5 +1,5 @@
 ---
-description: "The syntax checker odl-lang, the only code this repository ships: what it checks, how to install it, its Python API and its command line."
+description: "The Python package odl-lang: the syntax checker and the reference processor that resolves a design and writes DXF, with its API and command line."
 ---
 
 --8<-- "validator/README.md"
