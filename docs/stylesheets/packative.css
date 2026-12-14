@@ -121,3 +121,9 @@ body, input { font-family: var(--md-text-font); }
 .highlight .c, .highlight .c1 { color: var(--neutral-500); font-style: normal; }
 .highlight .nl { color: var(--odl-crease); }
 .odl-hero .md-button { margin: 0 0.3rem 0.4rem 0; }
+
+/* The attribution links in the footer (mkdocs.yml, copyright) look like links. */
+.md-footer-meta .md-copyright__highlight a[href*="packative"] {
+  color: var(--violet-700); text-decoration: underline; text-underline-offset: 2px;
+}
+.md-footer-meta .md-copyright__highlight a[href*="packative"]:hover { color: var(--violet-900); }
