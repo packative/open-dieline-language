@@ -1,7 +1,9 @@
 name: docs
-# Manual only for now: a Pages site of a private repository is public on most plans.
-# To publish on every push, add:  push: { branches: [main] }
+# Every push to master (a release or a hotfix) publishes the site to GitHub Pages.
+# It can also be started by hand. Pages must use the source "GitHub Actions".
 on:
+  push:
+    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -17,18 +19,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r tools/requirements.txt
       - run: python tools/check.py
       - id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - run: mkdocs build --strict
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
   deploy:
@@ -39,4 +41,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

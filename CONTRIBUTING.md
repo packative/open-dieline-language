@@ -9,6 +9,42 @@ defect, what you expected with the section that says so, and what happens instea
 Confirmed defects are listed in `docs/project/known-issues.md`. A wrong drawing or a
 wrong evaluation is a defect of the processor that produced it, and is reported there.
 
+## Branches and pull requests
+
+- `development` takes every pull request. `master` takes only `development` (a release)
+  or a `hotfix/*` branch. Both are protected: changes arrive by pull request with
+  passing checks.
+- The title of a pull request is a Conventional Commit: `type(scope): summary`, such as
+  `feat(processor): read imports` or `fix(spec): range of caliper`. Types: `feat`,
+  `fix`, `perf`, `revert`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`. A `!`
+  after the type (`feat!:`) marks a change that breaks programs or the package API.
+- A pull request into `development` is squashed, so its title becomes the commit. A
+  release (`development` into `master`) is a merge commit, so `master` keeps every commit.
+
+### Branch names
+
+A branch is named `type/summary`: the type of its Conventional Commit title, a slash,
+and a short summary in lower case with hyphens.
+
+| Branch | For |
+|---|---|
+| `feat/read-imports`, `fix/caliper-range` | A change of that type into `development` |
+| `docs/folding-guide`, `ci/release-baseline` | The same, for the types that do not release |
+| `proposal/NNNN-title` | A new proposal under `proposals/`, with its number |
+| `spec/NNNN-title` | The chapters and grammar that carry out proposal NNNN |
+| `hotfix/summary` | A fix that goes straight into `master` |
+
+Use the same type in the branch name and in the title. A pull request from
+`fix/caliper-range` is titled `fix(spec): range of caliper`.
+
+### Commit messages
+
+Commits on a branch are Conventional Commits too: `type(scope): summary`, the summary in
+the imperative and in lower case, with no full stop. Only the pull request title reaches
+`development`, but a readable history makes the review easier. The scope names the part
+of the repository: `spec`, `grammar`, `schema`, `examples`, `processor`, `studio`,
+`docs`, `ci`.
+
 ## Proposing a change
 
 1. Open an issue with the "Language change" form. State the problem with a concrete
@@ -47,5 +83,25 @@ Contributions are accepted under the Apache License 2.0, the license of this rep
 
 ## Versioning
 
-`major.minor`. Before 1.0, a minor version may break programs. From 1.0, a minor version
-only adds; a program valid in 1.x stays valid, with the same result, in every later 1.y.
+The language is versioned `major.minor` (the `odl` line of a program). Before 1.0, a
+minor version may break programs. From 1.0, a minor version only adds; a program valid
+in 1.x stays valid, with the same result, in every later 1.y.
+
+The repository is released as `vX.Y.Z` with semantic versions, computed from the commit
+titles since the last release:
+
+- `feat` raises the minor version, `fix`, `perf` and `revert` the patch version; the
+  other types do not release. Before 1.0, a breaking change raises the minor version.
+- Every push to `development` opens, or brings up to date, the release pull request
+  from `development` into `master` (`release-pr.yml`). It lists the commits it brings.
+  A maintainer releases by merging it, with a merge commit.
+- Every merge into `master` that brings a `feat` or `fix` is a release: a tag, a GitHub
+  release with notes grouped by type, and the Python package `open-dieline-language` as
+  wheel and sdist, on the GitHub release and on PyPI.
+- Every such merge into `development` is a prerelease `vX.Y.Z-next.N` on the `next`
+  channel. Its Python package is `X.Y.Z.devN`, since Python versions have no `next`,
+  and it is published to PyPI too. `pip install open-dieline-language` takes the last
+  release; `pip install --pre open-dieline-language` takes the last prerelease.
+- Nothing is committed back: the version in `validator/pyproject.toml` is set only in
+  the release build. `CHANGELOG.md` stays the hand-written record of the language; the
+  GitHub releases are the record of each version.

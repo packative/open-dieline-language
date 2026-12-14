@@ -21,7 +21,7 @@ On the published site the same content is at `llms.txt` (index), `llms-full.txt`
 
 Facts to keep in mind:
 
-- Check the syntax of what you write: `pip install ./validator`, then
+- Check the syntax of what you write: `pip install ./validator` (from PyPI: `pip install open-dieline-language`), then
   `odl-lang check file.odl`. Then evaluate it: `odl-lang resolve file.odl` prints the
   resolved dieline with its diagnostics, `odl-lang dxf file.odl -o file.dxf` writes DXF.
 - The grammar is `grammar/odl.lark` (Lark, `parser="lalr"`, `lexer="basic"`).
@@ -54,6 +54,12 @@ Facts to keep in mind:
 - Complete programs live in `examples/` and are included into pages with a snippet line,
   never copied.
 - Do not hand-edit `site/`; it is build output.
+- Pull requests go to `development`; only `development` or `hotfix/*` goes to `master`.
+  A pull request title is a Conventional Commit (`feat(processor): ...`); releases and
+  their notes are computed from these titles (`CONTRIBUTING.md`, Versioning).
+- Name a branch `type/summary` with the type of its title (`fix/caliper-range`), or
+  `proposal/NNNN-title` and `spec/NNNN-title` for a proposal and its chapters. Commits
+  on the branch are Conventional Commits too (`CONTRIBUTING.md`, Branch names).
 - This repository stands alone. Never name another product, tool or repository of any
   company in a file, a comment, a commit message or a pull request here, and do not
   link to one. Describe outside systems generically ("an existing template library",

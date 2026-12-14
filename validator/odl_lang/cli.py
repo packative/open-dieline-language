@@ -16,7 +16,7 @@ from . import VERSION, check, directory_files, grammar_path, reserved_words, res
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="odl-lang", description=f"Syntax checker for ODL {VERSION}")
+    parser = argparse.ArgumentParser(prog="odl-lang", description=f"Syntax checker and reference processor for ODL {VERSION}")
     sub = parser.add_subparsers(dest="command", required=True)
     p_check = sub.add_parser("check", help="check the syntax of ODL files")
     p_check.add_argument("files", nargs="+")

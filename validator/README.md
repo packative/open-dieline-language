@@ -1,13 +1,14 @@
-# odl-lang: syntax checker and reference processor for ODL
+# open-dieline-language: syntax checker and reference processor for ODL
 
-The Python package `odl_lang` holds the normative grammar of ODL. It checks that a text
+The Python package `open-dieline-language` (import name `odl_lang`, command `odl-lang`) holds the normative grammar of ODL. It checks that a text
 is syntactically valid, and its reference processor evaluates a design into the resolved
 dieline of chapter 11 and writes it as DXF.
 
 ## Install
 
 ```sh
-pip install ./validator
+pip install open-dieline-language     # from PyPI, from the first release on
+pip install ./validator               # from a checkout of the repository
 ```
 
 ## Check the syntax
