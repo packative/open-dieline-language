@@ -7,3 +7,14 @@ site/
 build/
 node_modules/
 studio/web/dist/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+
+# Local agent and editor state
+.omc/
+.claude/settings.local.json
+.context/
+.DS_Store
