@@ -13,7 +13,7 @@ you ask otherwise.
 
 ## Scope
 
-- The Python package `odl-lang` in `validator/`: the syntax checker, the reference
+- The Python package `open-dieline-language` in `validator/`: the syntax checker, the reference
   processor and the DXF export. For example: a program that reads files outside the
   import directory, or runs code.
 - ODL Studio in `studio/`: the server and the web app. For example: a request that

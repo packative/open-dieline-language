@@ -1,11 +1,12 @@
 name: release
-# Every push to main with a feat or fix since the last release is a release (vX.Y.Z);
+# Every push to master with a feat or fix since the last release is a release (vX.Y.Z),
+# and its package is published to PyPI as open-dieline-language;
 # on development a prerelease (vX.Y.Z-next.N). The version and the release notes come
 # from the Conventional Commit messages (.releaserc.json). Nothing is committed back:
 # the version lives in the tag, the GitHub release and the built package.
 on:
   push:
-    branches: [main, development]
+    branches: [master, development]
 
 permissions:
   contents: write
@@ -19,6 +20,8 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      built: ${{ steps.dist.outputs.built }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -47,3 +50,30 @@ jobs:
           semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - id: dist
+        # semantic-release builds dist/ only when it releases.
+        run: if ls dist/*.whl >/dev/null 2>&1; then echo "built=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.dist.outputs.built == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  pypi:
+    # A release from master goes to PyPI as X.Y.Z, a prerelease from development as
+    # X.Y.Z.devN. pip installs a .devN version only when asked (--pre or ==X.Y.Z.devN).
+    needs: release
+    if: needs.release.outputs.built == 'true'
+    runs-on: ubuntu-latest
+    # The PyPI project trusts this repository, this workflow and this environment.
+    environment:
+      name: pypi
+      url: https://pypi.org/p/open-dieline-language
+    permissions:
+      id-token: write # trusted publishing; no token is stored in the repository
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

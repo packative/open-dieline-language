@@ -1,7 +1,7 @@
 name: pull request
 # The title becomes the squash commit on development, and the release is computed from
 # those commits, so it must be a Conventional Commit. Only development (or a hotfix/*
-# branch) may be merged into main.
+# branch) may be merged into master.
 on:
   pull_request:
     types: [opened, edited, reopened, synchronize]
@@ -22,12 +22,12 @@ jobs:
   target:
     runs-on: ubuntu-latest
     steps:
-      - name: Only development or hotfix/* into main
+      - name: Only development or hotfix/* into master
         env:
           BASE: ${{ github.base_ref }}
           HEAD: ${{ github.head_ref }}
         run: |
-          if [[ "$BASE" == "main" && "$HEAD" != "development" && "$HEAD" != hotfix/* ]]; then
-            echo "::error::Open the pull request against development. Only development or a hotfix/* branch is merged into main."
+          if [[ "$BASE" == "master" && "$HEAD" != "development" && "$HEAD" != hotfix/* ]]; then
+            echo "::error::Open the pull request against development. Only development or a hotfix/* branch is merged into master."
             exit 1
           fi

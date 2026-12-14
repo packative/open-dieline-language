@@ -1,6 +1,6 @@
 {
   "branches": [
-    "main",
+    "master",
     { "name": "development", "prerelease": "next", "channel": "next" }
   ],
   "tagFormat": "v${version}",

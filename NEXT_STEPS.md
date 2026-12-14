@@ -20,9 +20,9 @@ Not done: no draft is frozen, nothing is published, and no version is tagged.
 
 | Decision | Options | Note |
 |---|---|---|
-| Freeze draft 0.4 | Tag `v0.4.0-draft` at the commit before draft 0.5 began, or freeze 0.5 instead | Until a tag exists, `main` is the draft |
+| Freeze draft 0.4 | Tag `v0.4.0-draft` at the commit before draft 0.5 began, or freeze 0.5 instead | Until a tag exists, `master` is the draft |
 | Publish the documentation site | Run the `docs` workflow once Pages is enabled | The workflow is manual. A site published from a private repository is public |
-| Publish the syntax checker | Release `odl-lang` to a package index, or keep it installable from the repository only | The name is not reserved anywhere yet |
+| Publish the syntax checker | Each release from `master` publishes `open-dieline-language` to PyPI (`release.yml`). The PyPI project and its trusted publisher must exist first | `odl-lang` is taken on PyPI by an unrelated project; the import name `odl_lang` and the command `odl-lang` stay |
 | Label of a material | Keep `material board = carton { ... }`, or drop the label: `material board { ... }` | Open question 1 of proposal 0007. Dropping it changes every existing program |
 | Governance | Company-owned until 1.0 with proposals in the open, or another model | Decide before the repository becomes public |
 | Home | A domain for the site and for the schema `$id` | The schema uses a URN until then |

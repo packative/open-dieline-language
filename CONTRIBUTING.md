@@ -11,7 +11,7 @@ wrong evaluation is a defect of the processor that produced it, and is reported 
 
 ## Branches and pull requests
 
-- `development` takes every pull request. `main` takes only `development` (a release)
+- `development` takes every pull request. `master` takes only `development` (a release)
   or a `hotfix/*` branch. Both are protected: changes arrive by pull request with
   passing checks.
 - The title of a pull request is a Conventional Commit: `type(scope): summary`, such as
@@ -19,7 +19,7 @@ wrong evaluation is a defect of the processor that produced it, and is reported 
   `fix`, `perf`, `revert`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`. A `!`
   after the type (`feat!:`) marks a change that breaks programs or the package API.
 - A pull request into `development` is squashed, so its title becomes the commit. A
-  release (`development` into `main`) is a merge commit, so `main` keeps every commit.
+  release (`development` into `master`) is a merge commit, so `master` keeps every commit.
 
 ### Branch names
 
@@ -32,7 +32,7 @@ and a short summary in lower case with hyphens.
 | `docs/folding-guide`, `ci/release-baseline` | The same, for the types that do not release |
 | `proposal/NNNN-title` | A new proposal under `proposals/`, with its number |
 | `spec/NNNN-title` | The chapters and grammar that carry out proposal NNNN |
-| `hotfix/summary` | A fix that goes straight into `main` |
+| `hotfix/summary` | A fix that goes straight into `master` |
 
 Use the same type in the branch name and in the title. A pull request from
 `fix/caliper-range` is titled `fix(spec): range of caliper`.
@@ -92,11 +92,15 @@ titles since the last release:
 
 - `feat` raises the minor version, `fix`, `perf` and `revert` the patch version; the
   other types do not release. Before 1.0, a breaking change raises the minor version.
-- Every merge into `main` that brings a `feat` or `fix` is a release: a tag, a GitHub
-  release with notes grouped by type, and the Python package `odl-lang` as wheel and
-  sdist.
+- Nothing moves from `development` to `master` by itself. A maintainer releases by
+  opening a pull request from `development` into `master` and merging it.
+- Every merge into `master` that brings a `feat` or `fix` is a release: a tag, a GitHub
+  release with notes grouped by type, and the Python package `open-dieline-language` as
+  wheel and sdist, on the GitHub release and on PyPI.
 - Every such merge into `development` is a prerelease `vX.Y.Z-next.N` on the `next`
-  channel. Its Python package is `X.Y.Z.devN`, since Python versions have no `next`.
+  channel. Its Python package is `X.Y.Z.devN`, since Python versions have no `next`,
+  and it is published to PyPI too. `pip install open-dieline-language` takes the last
+  release; `pip install --pre open-dieline-language` takes the last prerelease.
 - Nothing is committed back: the version in `validator/pyproject.toml` is set only in
   the release build. `CHANGELOG.md` stays the hand-written record of the language; the
   GitHub releases are the record of each version.

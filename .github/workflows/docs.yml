@@ -1,9 +1,9 @@
 name: docs
-# Every push to main (a release or a hotfix) publishes the site to GitHub Pages.
+# Every push to master (a release or a hotfix) publishes the site to GitHub Pages.
 # It can also be started by hand. Pages must use the source "GitHub Actions".
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
