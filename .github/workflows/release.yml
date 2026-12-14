@@ -1,12 +1,12 @@
 name: release
-# Every push to main with a feat or fix since the last release is a release (vX.Y.Z),
+# Every push to master with a feat or fix since the last release is a release (vX.Y.Z),
 # and its package is published to PyPI as open-dieline-language;
 # on development a prerelease (vX.Y.Z-next.N). The version and the release notes come
 # from the Conventional Commit messages (.releaserc.json). Nothing is committed back:
 # the version lives in the tag, the GitHub release and the built package.
 on:
   push:
-    branches: [main, development]
+    branches: [master, development]
 
 permissions:
   contents: write
@@ -60,10 +60,10 @@ jobs:
           path: dist/
 
   pypi:
-    # A release from main goes to PyPI. A prerelease from development (X.Y.Z.devN)
-    # stays on its GitHub release.
+    # A release from master goes to PyPI as X.Y.Z, a prerelease from development as
+    # X.Y.Z.devN. pip installs a .devN version only when asked (--pre or ==X.Y.Z.devN).
     needs: release
-    if: github.ref == 'refs/heads/main' && needs.release.outputs.built == 'true'
+    if: needs.release.outputs.built == 'true'
     runs-on: ubuntu-latest
     # The PyPI project trusts this repository, this workflow and this environment.
     environment:

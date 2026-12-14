@@ -54,7 +54,7 @@ Facts to keep in mind:
 - Complete programs live in `examples/` and are included into pages with a snippet line,
   never copied.
 - Do not hand-edit `site/`; it is build output.
-- Pull requests go to `development`; only `development` or `hotfix/*` goes to `main`.
+- Pull requests go to `development`; only `development` or `hotfix/*` goes to `master`.
   A pull request title is a Conventional Commit (`feat(processor): ...`); releases and
   their notes are computed from these titles (`CONTRIBUTING.md`, Versioning).
 - Name a branch `type/summary` with the type of its title (`fix/caliper-range`), or
