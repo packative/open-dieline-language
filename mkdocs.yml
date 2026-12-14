@@ -13,7 +13,7 @@ strict: true
 theme:
   name: material
   custom_dir: tools/theme
-  logo: assets/packative-logo.svg
+  logo: assets/brand/odl-mark-tile.svg
   favicon: assets/favicon.svg
   font: false
   palette:
