@@ -151,8 +151,20 @@ odl-lang dxf examples/02-tuck-end-carton.odl -p L=100mm -o carton.dxf
 the common tasks: `make test`, `make check`, `make docs`,
 `make studio`, `make dxf FILE=...`.
 
-[ODL Studio](studio/README.md) is an editor for ODL: the program on the left, the
-resolved dieline on the right, with a toggle for every line kind.
+## ODL Studio
+
+An editor for ODL: the program on the left, the resolved dieline on the right, with a
+toggle for every line kind, the parameters as inputs, diagnostics linked to their line
+and a DXF download.
+
+<img src="docs/assets/readme/studio.png" alt="ODL Studio with the tuck end carton: the program on the left, the flat blank with cuts and creases on the right, and its parameters below">
+
+```sh
+make setup-studio
+make studio                         # http://localhost:8010
+```
+
+See [`studio/README.md`](studio/README.md) for how to use it.
 
 ## For AI agents
 
