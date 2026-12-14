@@ -12,7 +12,6 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
-  id-token: write # PyPI trusted publishing; no token is stored in the repository
 
 concurrency:
   group: release-${{ github.ref }}
@@ -21,10 +20,8 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
-    # The PyPI project trusts this repository, this workflow and this environment.
-    environment:
-      name: pypi
-      url: https://pypi.org/p/open-dieline-language
+    outputs:
+      built: ${{ steps.dist.outputs.built }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -53,10 +50,30 @@ jobs:
           semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Publish to PyPI
-        # semantic-release builds dist/ only when it releases. A prerelease from
-        # development (X.Y.Z.devN) stays on its GitHub release.
-        if: github.ref == 'refs/heads/main' && hashFiles('dist/*.whl') != ''
-        uses: pypa/gh-action-pypi-publish@release/v1
+      - id: dist
+        # semantic-release builds dist/ only when it releases.
+        run: if ls dist/*.whl >/dev/null 2>&1; then echo "built=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.dist.outputs.built == 'true'
+        uses: actions/upload-artifact@v7
         with:
-          packages-dir: dist
+          name: dist
+          path: dist/
+
+  pypi:
+    # A release from main goes to PyPI. A prerelease from development (X.Y.Z.devN)
+    # stays on its GitHub release.
+    needs: release
+    if: github.ref == 'refs/heads/main' && needs.release.outputs.built == 'true'
+    runs-on: ubuntu-latest
+    # The PyPI project trusts this repository, this workflow and this environment.
+    environment:
+      name: pypi
+      url: https://pypi.org/p/open-dieline-language
+    permissions:
+      id-token: write # trusted publishing; no token is stored in the repository
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
