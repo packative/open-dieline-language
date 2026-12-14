@@ -92,8 +92,9 @@ titles since the last release:
 
 - `feat` raises the minor version, `fix`, `perf` and `revert` the patch version; the
   other types do not release. Before 1.0, a breaking change raises the minor version.
-- Nothing moves from `development` to `master` by itself. A maintainer releases by
-  opening a pull request from `development` into `master` and merging it.
+- Every push to `development` opens, or brings up to date, the release pull request
+  from `development` into `master` (`release-pr.yml`). It lists the commits it brings.
+  A maintainer releases by merging it, with a merge commit.
 - Every merge into `master` that brings a `feat` or `fix` is a release: a tag, a GitHub
   release with notes grouped by type, and the Python package `open-dieline-language` as
   wheel and sdist, on the GitHub release and on PyPI.

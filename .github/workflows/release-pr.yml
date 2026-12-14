@@ -1,0 +1,50 @@
+name: release pull request
+# Every push to development opens, or brings up to date, the pull request from
+# development into master. Merging that pull request is the release (release.yml).
+on:
+  push:
+    branches: [development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: release-pull-request
+  cancel-in-progress: true
+
+jobs:
+  target:
+    # Named like the "target" check of pull-request.yml. A pull request opened with
+    # GITHUB_TOKEN starts no pull_request workflows, so this job gives the head commit
+    # of the release pull request the "target" check that master requires. The
+    # "grammar" check comes from check.yml, which runs on every push.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Open or update the release pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git rev-list origin/master..origin/development)" ]; then
+            echo "master already has every commit of development"
+            exit 0
+          fi
+          {
+            echo "Merging this pull request releases \`development\` into \`master\`. Use a merge commit, not a squash: the release and its notes are computed from the commits (CONTRIBUTING.md, Versioning)."
+            echo
+            echo "## Commits"
+            echo
+            git log --no-merges --format='- %s' origin/master..origin/development
+          } > body.md
+          number=$(gh pr list --base master --head development --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --body-file body.md
+            echo "updated #$number"
+          else
+            gh pr create --base master --head development \
+              --title "chore(release): development into master" --body-file body.md
+          fi
