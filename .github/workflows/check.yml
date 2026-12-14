@@ -6,11 +6,34 @@ jobs:
   grammar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -r tools/requirements.txt
-      - run: python -m pytest validator/tests -q
+      - run: pip install -r tools/requirements.txt -r studio/requirements.txt "./validator[test]"
+      - run: python -m pytest validator/tests studio/tests -q
       - run: python tools/check.py
       - run: mkdocs build --strict
+  studio:
+    # The preview tests compare the web app with the Python processor.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio/web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install ../../validator
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: studio/web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
