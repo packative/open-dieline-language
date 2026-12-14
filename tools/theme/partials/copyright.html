@@ -1,0 +1,17 @@
+{#- The footer: the publisher's logo, then the copyright of mkdocs.yml. -#}
+<div class="md-copyright">
+  <a class="odl-publisher" href="https://packative.com" title="Packative">
+    <img src="{{ 'assets/packative-logo.svg' | url }}" alt="Packative">
+  </a>
+  {% if config.copyright %}
+    <div class="md-copyright__highlight">
+      {{ config.copyright }}
+    </div>
+  {% endif %}
+  {% if not config.extra.generator == false %}
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  {% endif %}
+</div>
