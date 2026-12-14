@@ -57,6 +57,9 @@ Facts to keep in mind:
 - Pull requests go to `development`; only `development` or `hotfix/*` goes to `main`.
   A pull request title is a Conventional Commit (`feat(processor): ...`); releases and
   their notes are computed from these titles (`CONTRIBUTING.md`, Versioning).
+- Name a branch `type/summary` with the type of its title (`fix/caliper-range`), or
+  `proposal/NNNN-title` and `spec/NNNN-title` for a proposal and its chapters. Commits
+  on the branch are Conventional Commits too (`CONTRIBUTING.md`, Branch names).
 - This repository stands alone. Never name another product, tool or repository of any
   company in a file, a comment, a commit message or a pull request here, and do not
   link to one. Describe outside systems generically ("an existing template library",

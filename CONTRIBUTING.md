@@ -21,6 +21,30 @@ wrong evaluation is a defect of the processor that produced it, and is reported 
 - A pull request into `development` is squashed, so its title becomes the commit. A
   release (`development` into `main`) is a merge commit, so `main` keeps every commit.
 
+### Branch names
+
+A branch is named `type/summary`: the type of its Conventional Commit title, a slash,
+and a short summary in lower case with hyphens.
+
+| Branch | For |
+|---|---|
+| `feat/read-imports`, `fix/caliper-range` | A change of that type into `development` |
+| `docs/folding-guide`, `ci/release-baseline` | The same, for the types that do not release |
+| `proposal/NNNN-title` | A new proposal under `proposals/`, with its number |
+| `spec/NNNN-title` | The chapters and grammar that carry out proposal NNNN |
+| `hotfix/summary` | A fix that goes straight into `main` |
+
+Use the same type in the branch name and in the title. A pull request from
+`fix/caliper-range` is titled `fix(spec): range of caliper`.
+
+### Commit messages
+
+Commits on a branch are Conventional Commits too: `type(scope): summary`, the summary in
+the imperative and in lower case, with no full stop. Only the pull request title reaches
+`development`, but a readable history makes the review easier. The scope names the part
+of the repository: `spec`, `grammar`, `schema`, `examples`, `processor`, `studio`,
+`docs`, `ci`.
+
 ## Proposing a change
 
 1. Open an issue with the "Language change" form. State the problem with a concrete
