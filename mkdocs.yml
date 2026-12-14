@@ -3,7 +3,10 @@ site_description: >-
   ODL, the Open Dieline Language: a text language for packaging dielines. Panels, fold
   lines, cuts, creases, perforations, material and folding, in one program.
 site_url: !ENV [SITE_URL, "http://localhost:8000/"]
-copyright: Copyright 2026 PROVOTIVE CO., LTD. Licensed under Apache-2.0.
+copyright: >-
+  Copyright 2026 PROVOTIVE CO., LTD. Licensed under Apache-2.0.
+  Published by <a href="https://packative.com">Packative</a>.
+  ODL is used in <a href="https://packative.one/platform/cad">Packative CAD</a>.
 docs_dir: docs
 strict: true
 

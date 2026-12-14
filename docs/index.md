@@ -96,4 +96,5 @@ the syntax checker and a reference processor that resolves a design and writes D
 Other processors are separate projects. The [Known Issues](project/known-issues.md) page lists the limits of
 this draft and what is proposed for the next one.
 
-ODL is published by Packative under the Apache License 2.0.
+ODL is published by [Packative](https://packative.com) under the Apache License 2.0.
+[Packative CAD](https://packative.one/platform/cad) uses ODL for its dielines.

@@ -54,7 +54,13 @@ Copyright PROVOTIVE CO., LTD.
 
 ## Who Maintains It?
 
-Packative. Changes go through proposals in the open; see [Contributing](contributing.md).
+[Packative](https://packative.com). Changes go through proposals in the open; see
+[Contributing](contributing.md).
+
+## Who Uses It?
+
+[Packative CAD](https://packative.one/platform/cad) uses ODL for its dielines. To be
+listed here, open an issue.
 
 ## Is the Name Used Elsewhere?
 

@@ -63,6 +63,9 @@ Facts to keep in mind:
 - This repository stands alone. Never name another product, tool or repository of any
   company in a file, a comment, a commit message or a pull request here, and do not
   link to one. Describe outside systems generically ("an existing template library",
-  "a CAD system").
+  "a CAD system"). One exception: the attribution to the publisher, Packative
+  (packative.com), and to Packative CAD as a user of ODL, in the site footer
+  (`mkdocs.yml`), the Status section of `docs/index.md` and the FAQ. Keep it there and
+  nowhere else.
 - Writing style: short declarative sentences, no exclamation marks, one term per concept
   (terms in `docs/spec/00-overview.md`, section 0.5).
