@@ -90,9 +90,10 @@ become programs too.
 ## Status
 
 ODL is a draft. This repository holds the language: the specification, the grammar, the
-schema of the result, the examples, and a [syntax checker](reference/syntax-checker.md).
-Programs that evaluate ODL, draw it or convert to and from it are processors; they are
-separate projects. The [Known Issues](project/known-issues.md) page lists the limits of
+schema of the result, the examples, a [Python package](reference/syntax-checker.md) with
+the syntax checker and a reference processor that resolves a design and writes DXF, and
+[ODL Studio](reference/studio.md), an editor with a preview.
+Other processors are separate projects. The [Known Issues](project/known-issues.md) page lists the limits of
 this draft and what is proposed for the next one.
 
 ODL is published by Packative under the Apache License 2.0.

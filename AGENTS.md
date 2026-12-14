@@ -22,21 +22,29 @@ On the published site the same content is at `llms.txt` (index), `llms-full.txt`
 Facts to keep in mind:
 
 - Check the syntax of what you write: `pip install ./validator`, then
-  `odl-lang check file.odl`. The checker proves syntax only; evaluating a program needs
-  an ODL processor, which is a separate project.
+  `odl-lang check file.odl`. Then evaluate it: `odl-lang resolve file.odl` prints the
+  resolved dieline with its diagnostics, `odl-lang dxf file.odl -o file.dxf` writes DXF.
 - The grammar is `grammar/odl.lark` (Lark, `parser="lalr"`, `lexer="basic"`).
 - Use only statements, kinds and functions that the Spec Card lists.
 
 ## Changing This Repository
 
+- `make all` runs every check below. `make help` lists the targets.
 - `python tools/check.py` must pass: it parses every example, rejects every file in
   `tests/invalid/`, and parses every `odl` code block in `docs/` and `README.md`.
-- `python -m pytest validator/tests -q` must pass.
+- `python -m pytest validator/tests studio/tests -q` must pass, and `pnpm test` and
+  `pnpm build` in `studio/web`.
 - **Scope of this repository:** the language (specification, grammar, schema,
-  examples, proposals), its documentation, and the syntax checker in `validator/`.
-  Nothing else. No evaluator, renderer, converter, importer or exporter is added here;
-  those are processors and live in their own repositories. The only code allowed is
-  what checks syntax and what builds the documentation.
+  examples, proposals), its documentation, the Python package in `validator/` (the
+  syntax checker and the reference processor: evaluation, DXF export) and ODL Studio in
+  `studio/` (editor, preview). Other importers, exporters and renderers are
+  separate projects.
+- The reference processor follows the specification. A change to the language updates
+  the processor in the same change, and every example must resolve as valid and match
+  `schema/odl-resolved.schema.json` (`validator/tests/test_resolve.py`).
+- ODL Studio's preview reads only the resolved dieline (11.3) and draws each line once
+  by the rule of 11.2, like the DXF export (`studio/web/src/odl/tooling.test.ts`). Its
+  colours are the tokens in `studio/web/src/styles.css`; do not hardcode others.
 - The figures in `docs/assets/figures/` are static files drawn by a processor outside
   this repository. After changing an example, have them redrawn there.
 - `mkdocs build --strict` must pass. Every page needs a `description` in its front matter.

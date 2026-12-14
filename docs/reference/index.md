@@ -11,7 +11,8 @@ reference decides.
 |---|---|
 | [Specification](../spec/00-overview.md) | The meaning of every construct, in chapters 0 to 13 |
 | [Grammar](grammar.md) | The syntax, as an LALR grammar. Normative for what parses |
-| [Syntax Checker](syntax-checker.md) | The package `odl_lang`: checks that a text is valid ODL syntax. It does not evaluate |
+| [Python Package](syntax-checker.md) | The package `odl_lang`: the syntax checker, and the reference processor that resolves a design and writes DXF |
+| [ODL Studio](studio.md) | An editor with a preview of the resolved dieline |
 | [Resolved Dieline Schema](schema.md) | The JSON form of an evaluated design |
 | [Diagnostics](../spec/12-diagnostics.md) | Every error and warning code |
 

@@ -27,6 +27,19 @@ Added:
 - A board without thickness: `caliper` is a length of at least `0mm`, and `0mm` means
   that the geometry ignores the board; the defaults derived from the caliper follow it
   (4.2, proposal 0009). A caliper below `0mm`, stated or supplied, is E201.
+  The schema allows a material `caliper` of 0.
+- The Python package `odl_lang` has a reference processor: `resolve` evaluates a design
+  into the resolved dieline of chapter 11 with the diagnostics of chapter 12, and
+  `to_dxf` / `odl_to_dxf` write it as DXF R12 with one layer per line kind. Command
+  line: `odl-lang resolve` and `odl-lang dxf`. Imports are read through `files` (a
+  mapping or a function; `directory_files` on the command line) and reported in a
+  diagnostic's `file`. `free` and `relate` are not evaluated (E264); a design of an
+  imported file used as a component is E240.
+- ODL Studio (`studio/`): the program on the left, the resolved dieline on the right,
+  with a toggle for every line kind and every custom kind, parameters, diagnostics and
+  DXF download. A program may have several files: the main file and the components it
+  imports. The editor highlights ODL, completes statements, kinds, components and their
+  parameters, shows help on hover and underlines diagnostics.
 
 Changed:
 

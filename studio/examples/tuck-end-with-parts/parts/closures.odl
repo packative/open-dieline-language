@@ -1,0 +1,10 @@
+odl 0.5
+
+# The closure of example 02, in its own file. carton.odl imports it.
+
+component tuck_closure(depth: length, tuck_depth: length = 15mm, corner: length = 3mm) on edge {
+  require tuck_depth < depth "The tuck is shorter than the lid is deep"
+  panel lid: closure = extend(depth) on edge
+  panel tuck: tuck = extend(tuck_depth, inset: 0.5mm, round: corner) on lid.outer
+  export lid, tuck
+}

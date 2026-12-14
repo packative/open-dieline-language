@@ -88,7 +88,8 @@ nav:
           - 11. Resolved Dieline: spec/11-resolved-dieline.md
           - 12. Diagnostics: spec/12-diagnostics.md
           - 13. Exchange Mappings: spec/13-exchange-mappings.md
-      - Syntax Checker: reference/syntax-checker.md
+      - Python Package: reference/syntax-checker.md
+      - ODL Studio: reference/studio.md
       - Grammar: reference/grammar.md
       - Resolved Dieline Schema: reference/schema.md
   - For AI Agents:

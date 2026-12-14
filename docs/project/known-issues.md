@@ -90,8 +90,9 @@ of 523 templates showed what such a library uses that 0.2 could not say.
 
 | Limit | Effect |
 |---|---|
-| This repository checks syntax only | Whether a program is well-named, well-typed and geometrically sound is decided by a processor. Processors are separate projects |
-| One implementation | The rules have been exercised by one processor, written from the specification. A second, independent one has not confirmed them |
+| One implementation | The rules have been exercised by one processor written from the specification, and by the reference processor in `validator/`. A second, independent implementation by another team has not confirmed them |
+| `free` and `relate` | The reference processor does not solve constraints; it reports E264 |
+| Designs used as components | The reference processor imports components, not designs of imported files (7.5); it reports E240 |
 | Words and strings in the JSON form | Both are JSON strings; a writer of the solved profile tells them apart by the key |
 | A wrap covers one piece | A case with several boards under one sheet (front, spine, back, with gaps) is still drawn by hand and placed with `laminated_onto` |
 | Free values and relations are untested | Level 3 (8.4) is specified; no processor has implemented it, so its rules have not been exercised |

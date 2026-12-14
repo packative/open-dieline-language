@@ -1,0 +1,99 @@
+odl 0.5
+
+# Example 02, the straight tuck end carton, with its closure component in its own file:
+# parts/closures.odl. Ctrl-click (Cmd-click) the import or the component to open it.
+import "parts/closures.odl" as closures
+
+design tuck_end "Straight tuck end carton" {
+  meta { standard: "ECMA A20.20.03.01"  dimensions: inner  joint: glued }
+
+  param L: length = 80mm in 20mm..400mm "Inner length"
+  param W: length = 40mm in 10mm..300mm "Inner width"
+  param H: length = 120mm in 30mm..600mm "Inner height"
+  param window: bool = true "Die-cut window in the front panel"
+  param opening: enum(tuck, tear) = tuck "How the consumer opens the pack"
+  param vents: int = 0 in 0..6 "Vent holes in the back panel"
+
+  material board = folding_boxboard { caliper: 0.45mm  grammage: 300  grain: x }
+  process { perf_cut: 3mm  perf_tie: 1mm  nick_width: 0.4mm }
+
+  let t = board.caliper
+  let dust_depth = min(W / 2, L / 2) - 1mm
+  let glue_width = clamp(W * 0.4, 10mm, 18mm)
+  let tear_height = H - 15mm
+
+  require vents == 0 or L >= vents * 12mm + 10mm "The back panel is wide enough for the vent holes"
+
+  panel front: wall = rect(L, H)
+  panel right: wall = extend(W) on front.right
+  panel back: wall = extend(L) on right.right
+  panel left: wall = extend(W - t) on back.right
+  panel glue_flap: glue = extend(glue_width, taper: 12deg) on front.left
+
+  use top: closures.tuck_closure(W, tuck_depth: 14mm) on back.top
+  use bottom: closures.tuck_closure(W, tuck_depth: 14mm) on back.bottom
+
+  # a pair of tapers is (left, right) on every horizontal edge
+  panel dust_tr: dust = extend(dust_depth, taper: (8deg, 20deg)) on right.top
+  panel dust_br: dust = extend(dust_depth, taper: (8deg, 20deg)) on right.bottom
+  panel dust_tl: dust = extend(dust_depth, taper: (20deg, 8deg)) on left.top
+  panel dust_bl: dust = extend(dust_depth, taper: (20deg, 8deg)) on left.bottom
+
+  if window {
+    draw cut window_hole in front = rect(L * 0.6, H * 0.4, round: 5mm, origin: center)
+      at front.center + (0mm, -H * 0.05)
+  }
+
+  for i in 0..vents - 1 {
+    draw cut vent[i] in back = circle(6mm)
+      at back.center + ((i - (vents - 1) / 2) * 12mm, 0mm)
+  }
+
+  if opening == tear {
+    # a perforated line round the front and both sides: the consumer tears the top away
+    for w in [front, right, left] {
+      draw perf tear[w] in w = path {
+        move (0mm, tear_height)
+        line to (w.width, tear_height)
+      }
+    }
+    # a half cut from the outside lets the back panel hinge open cleanly
+    draw half_cut(side: outside, depth: 50%) relief in back = path {
+      move (0mm, tear_height)
+      line to (L, tear_height)
+    }
+  }
+
+  nick front.bottom @ 50%
+
+  check min_gap(cut, crease) >= 1.5mm "No cut closer than 1.5 mm to a crease it does not meet"
+
+  folding erect "Erect and close" {
+    base: front
+    step "Glue the side seam" {
+      fold right, back, left, glue_flap to 90deg
+    }
+    join glue seam: glue_flap.outside to left.inside
+    join contact corner: left.right to front.left
+    step "Dust flaps" {
+      fold dust_tr, dust_tl, dust_br, dust_bl to 90deg
+    }
+    step "Tuck the closures" {
+      fold top.lid, bottom.lid to 90deg
+      fold top.tuck, bottom.tuck to 90deg
+    }
+    join tuck top_lock: top.tuck.outside to front.inside
+    join tuck bottom_lock: bottom.tuck.outside to front.inside
+  }
+
+  folding shipped "Glued and folded flat for shipping" {
+    base: front
+    step "Fold the glue flap over" {
+      fold glue_flap to 180deg
+    }
+    step "Fold the back over and glue" {
+      fold back to 180deg
+    }
+    join glue seam: glue_flap.outside to left.inside
+  }
+}

@@ -25,10 +25,9 @@ I/O, and can be checked before anything is drawn.
 
 ## Can I Use It Today?
 
-Yes, as a draft. You can write programs and check their syntax with the
-[syntax checker](../reference/syntax-checker.md) of this repository. Evaluating a
-program, drawing it or converting it needs an ODL processor, which is a separate
-project.
+Yes, as a draft. The [Python package](../reference/syntax-checker.md) of this repository
+checks the syntax of a program, evaluates it into the resolved dieline and writes DXF.
+[ODL Studio](../reference/studio.md) shows the result next to the program.
 
 ## Does ODL Do Sheet Layout or 3D Rendering?
 
