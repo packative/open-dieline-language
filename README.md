@@ -91,7 +91,7 @@ to edge, a window, a tear line, and how the blank folds and where it is glued.
 <img src="docs/assets/readme/gallery.png" alt="Six dielines written in ODL: a regular slotted container, a tuck end carton, a tray with lid, a pillow pack, a counter display tray and a folder">
 </div>
 
-Every drawing above comes from a complete program in [`examples/`](examples). There are ten.
+Every drawing above comes from a complete program in [`examples/`](examples). There are eleven.
 
 | Program | Shows |
 |---|---|
@@ -105,6 +105,7 @@ Every drawing above comes from a complete program in [`examples/`](examples). Th
 | [`07-carton-with-options.odl`](examples/07-carton-with-options.odl) | Options that change an outline; an optional second blank |
 | [`08-rigid-box.odl`](examples/08-rigid-box.odl) | A board and the sheet that wraps it, with turn-ins and mitred corners |
 | [`09-curved-front-tray.odl`](examples/09-curved-front-tray.odl) | A fold on a chain of tangent arcs |
+| [`10-case-from-two-halves.odl`](examples/10-case-from-two-halves.odl) | One component placed twice in its own frame, halves merged into one panel |
 
 ## What the language covers
 
@@ -150,8 +151,20 @@ odl-lang dxf examples/02-tuck-end-carton.odl -p L=100mm -o carton.dxf
 the common tasks: `make test`, `make check`, `make docs`,
 `make studio`, `make dxf FILE=...`.
 
-[ODL Studio](studio/README.md) is an editor for ODL: the program on the left, the
-resolved dieline on the right, with a toggle for every line kind.
+## ODL Studio
+
+An editor for ODL: the program on the left, the resolved dieline on the right, with a
+toggle for every line kind, the parameters as inputs, diagnostics linked to their line
+and a DXF download.
+
+<img src="docs/assets/readme/studio.png" alt="ODL Studio with the tuck end carton: the program on the left, the flat blank with cuts and creases on the right, and its parameters below">
+
+```sh
+make setup-studio
+make studio                         # http://localhost:8010
+```
+
+See [`studio/README.md`](studio/README.md) for how to use it.
 
 ## For AI agents
 
@@ -184,7 +197,9 @@ ODL is designed to be written by language models.
 | [`grammar/odl.lark`](grammar/odl.lark) | The normative grammar |
 | [`schema/`](schema/odl-resolved.schema.json) | JSON Schema of the resolved dieline |
 | [`examples/`](examples), [`tests/invalid/`](tests/invalid) | Complete programs, and programs the grammar must reject |
-| [`validator/`](validator/README.md) | The syntax checker: Python package `odl_lang` and command line |
+| [`validator/`](validator/README.md) | Python package `odl_lang` and command line: the syntax checker and the reference processor (evaluation, DXF) |
+| [`studio/`](studio/README.md) | ODL Studio: an editor with a preview of the resolved dieline |
+| [`tools/`](tools) | The repository check, the documentation hooks and theme, the syntax highlighter |
 | [`docs/`](docs/index.md), [`mkdocs.yml`](mkdocs.yml) | The documentation site |
 | [`proposals/`](proposals) | Proposed changes to the language |
 
@@ -201,14 +216,18 @@ Or by hand, in a virtual environment:
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r tools/requirements.txt
 python tools/check.py               # grammar against examples and documentation
-python -m pytest validator/tests -q
+pip install -e "validator[test]" -r studio/requirements.txt
+python -m pytest validator/tests studio/tests -q
+(cd studio/web && pnpm install && pnpm test && pnpm build)
 mkdocs serve                        # documentation at http://localhost:8000
 ```
 
 ## Contributing
 
 ODL is a draft and changes through proposals. Read [`CONTRIBUTING.md`](CONTRIBUTING.md),
-then open an issue or add a file to [`proposals/`](proposals).
+then open an issue or add a file to [`proposals/`](proposals). Pull requests go to
+`development` and carry a Conventional Commit title; releases are computed from those
+titles.
 
 ## License
 

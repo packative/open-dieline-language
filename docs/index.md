@@ -54,8 +54,8 @@ its place in the fold graph.
 
 <div class="odl-card" markdown>
 ### Line Kinds
-Cut, crease, perforation, cut-crease and half cut, each with its own arguments. Nicks
-and annotation kinds, and glue areas.
+Cut, crease, score, perforation, cut-crease, half cut and kiss cut, each with its own
+arguments. Nicks, bridges, glue areas, annotation kinds and custom kinds.
 </div>
 
 <div class="odl-card" markdown>

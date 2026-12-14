@@ -3,6 +3,28 @@
 A split-screen editor for ODL: the program on the left, the resolved dieline on the
 right.
 
+![ODL Studio with the tuck end carton: the program on the left, the flat blank with cuts and creases on the right, and its parameters below](../docs/assets/readme/studio.png)
+
+<!-- --8<-- [start:body] -->
+
+## Use
+
+1. Start the studio (see Run below) and open http://localhost:8010.
+2. Pick a program from **Open an example**, or write one in the editor. The preview
+   resolves the design after each change. **Valid** next to the button means the
+   dieline has no errors.
+3. Change a size in **Parameters** under the preview. The design resolves again with
+   the new value; the program does not change.
+4. Read **Diagnostics** for errors and warnings. A click on one moves the cursor to its
+   line.
+5. Choose the lines you want to see: **All**, **Cut + folds** or **Cut only**, or a
+   toggle for each line kind. **Panels** fills the panels, **Names** labels them.
+6. Pan with a drag, zoom with the wheel, and fit the drawing with the zoom bar.
+7. **Download DXF** writes the dieline with the reference processor. It is disabled
+   while the dieline is invalid.
+
+## Features
+
 - The preview reads the resolved dieline of chapter 11 directly. It draws every line
   once by the rule of 11.2, the same rule the DXF export follows.
 - Every line kind has a toggle. Quick filters show everything, the cut with every
@@ -60,3 +82,4 @@ cd studio/web && pnpm test          # the preview's line dedupe against the Pyth
 | `GET /api/examples` | | The programs in `examples/` |
 | `POST /api/resolve` | `source`, `params` | The resolved dieline (11.3) |
 | `POST /api/dxf` | `source`, `params`, `annotations`, `force` | A DXF file; 422 when the dieline is invalid |
+<!-- --8<-- [end:body] -->

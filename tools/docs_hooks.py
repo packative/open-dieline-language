@@ -42,7 +42,15 @@ def on_page_markdown(markdown, page, config, files):
 def _expand_snippets(text: str) -> str:
     def repl(match: re.Match) -> str:
         indent, rel = match.group(1), match.group(2)
-        body = (ROOT / rel).read_text(encoding="utf-8").rstrip("\n")
+        rel, _, section = rel.partition(":")
+        body = (ROOT / rel).read_text(encoding="utf-8")
+        if section:
+            # A named section, as pymdownx.snippets reads it: between the start and
+            # end markers, without the marker lines.
+            start, end = f"--8<-- [start:{section}]", f"--8<-- [end:{section}]"
+            body = body.split(start, 1)[1].split("\n", 1)[1].split(end, 1)[0]
+            body = body.rsplit("\n", 1)[0]
+        body = body.rstrip("\n")
         return "\n".join(indent + line if line else line for line in body.split("\n"))
     return SNIPPET.sub(repl, text)
 
