@@ -1,0 +1,33 @@
+name: pull request
+# The title becomes the squash commit on development, and the release is computed from
+# those commits, so it must be a Conventional Commit. Only development (or a hotfix/*
+# branch) may be merged into main.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conventional Commit title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|perf|revert|docs|refactor|test|build|ci|chore)(\([a-z0-9._/-]+\))?!?: [^ ].*$'
+          if [[ ! "$TITLE" =~ $pattern ]]; then
+            echo "::error::The title must be a Conventional Commit, such as 'feat(processor): read imports' or 'fix(studio): keep the parameter fields'. Types: feat, fix, perf, revert, docs, refactor, test, build, ci, chore; '!' after the type marks a breaking change."
+            exit 1
+          fi
+  target:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only development or hotfix/* into main
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          if [[ "$BASE" == "main" && "$HEAD" != "development" && "$HEAD" != hotfix/* ]]; then
+            echo "::error::Open the pull request against development. Only development or a hotfix/* branch is merged into main."
+            exit 1
+          fi
