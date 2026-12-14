@@ -87,11 +87,15 @@ The language is versioned `major.minor` (the `odl` line of a program). Before 1.
 minor version may break programs. From 1.0, a minor version only adds; a program valid
 in 1.x stays valid, with the same result, in every later 1.y.
 
-The repository is released as `vX.Y.Z` with semantic versions, computed from the commit
-titles since the last release:
+The repository is released as `vX.Y.Z`, and `X.Y` is the language version: `VERSION`
+in `validator/odl_lang/__init__.py`, the `odl` line of the examples. Release `v0.5.3`
+holds language 0.5. Only `Z` comes from the commit titles since the last release:
 
-- `feat` raises the minor version, `fix`, `perf` and `revert` the patch version; the
-  other types do not release. Before 1.0, a breaking change raises the minor version.
+- `feat`, `fix`, `perf` and `revert` raise the patch version, a breaking change too;
+  the other types do not release.
+- A change of the language version raises `X.Y`: the first release after it is
+  `vX.Y.0`, whatever the commit types. The release fails if its version does not start
+  with the language version (`tools/release_version.py`).
 - Every push to `development` opens, or brings up to date, the release pull request
   from `development` into `master` (`release-pr.yml`). It lists the commits it brings.
   A maintainer releases by merging it, with a merge commit.
