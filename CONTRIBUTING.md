@@ -9,6 +9,18 @@ defect, what you expected with the section that says so, and what happens instea
 Confirmed defects are listed in `docs/project/known-issues.md`. A wrong drawing or a
 wrong evaluation is a defect of the processor that produced it, and is reported there.
 
+## Branches and pull requests
+
+- `development` takes every pull request. `main` takes only `development` (a release)
+  or a `hotfix/*` branch. Both are protected: changes arrive by pull request with
+  passing checks.
+- The title of a pull request is a Conventional Commit: `type(scope): summary`, such as
+  `feat(processor): read imports` or `fix(spec): range of caliper`. Types: `feat`,
+  `fix`, `perf`, `revert`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`. A `!`
+  after the type (`feat!:`) marks a change that breaks programs or the package API.
+- A pull request into `development` is squashed, so its title becomes the commit. A
+  release (`development` into `main`) is a merge commit, so `main` keeps every commit.
+
 ## Proposing a change
 
 1. Open an issue with the "Language change" form. State the problem with a concrete
@@ -47,5 +59,20 @@ Contributions are accepted under the Apache License 2.0, the license of this rep
 
 ## Versioning
 
-`major.minor`. Before 1.0, a minor version may break programs. From 1.0, a minor version
-only adds; a program valid in 1.x stays valid, with the same result, in every later 1.y.
+The language is versioned `major.minor` (the `odl` line of a program). Before 1.0, a
+minor version may break programs. From 1.0, a minor version only adds; a program valid
+in 1.x stays valid, with the same result, in every later 1.y.
+
+The repository is released as `vX.Y.Z` with semantic versions, computed from the commit
+titles since the last release:
+
+- `feat` raises the minor version, `fix`, `perf` and `revert` the patch version; the
+  other types do not release. Before 1.0, a breaking change raises the minor version.
+- Every merge into `main` that brings a `feat` or `fix` is a release: a tag, a GitHub
+  release with notes grouped by type, and the Python package `odl-lang` as wheel and
+  sdist.
+- Every such merge into `development` is a prerelease `vX.Y.Z-next.N` on the `next`
+  channel. Its Python package is `X.Y.Z.devN`, since Python versions have no `next`.
+- Nothing is committed back: the version in `validator/pyproject.toml` is set only in
+  the release build. `CHANGELOG.md` stays the hand-written record of the language; the
+  GitHub releases are the record of each version.

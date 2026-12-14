@@ -1,0 +1,49 @@
+name: release
+# Every push to main with a feat or fix since the last release is a release (vX.Y.Z);
+# on development a prerelease (vX.Y.Z-next.N). The version and the release notes come
+# from the Conventional Commit messages (.releaserc.json). Nothing is committed back:
+# the version lives in the tag, the GitHub release and the built package.
+on:
+  push:
+    branches: [main, development]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: A release tag to count from
+        # Without any v* tag the first release would be 1.0.0. The baseline is v0.4.0.
+        run: |
+          if [ -z "$(git tag --list 'v*')" ]; then
+            echo "::error::No v* tag yet. Push the baseline once: git tag v0.4.0 0f8ef2f && git push origin v0.4.0"
+            exit 1
+          fi
+      - run: pip install -r tools/requirements.txt build
+      - run: python -m pytest validator/tests -q
+      - run: python tools/check.py
+      - run: >-
+          npx --yes
+          -p semantic-release@24
+          -p @semantic-release/exec@6
+          -p conventional-changelog-conventionalcommits@8
+          semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

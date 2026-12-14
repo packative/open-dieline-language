@@ -54,6 +54,9 @@ Facts to keep in mind:
 - Complete programs live in `examples/` and are included into pages with a snippet line,
   never copied.
 - Do not hand-edit `site/`; it is build output.
+- Pull requests go to `development`; only `development` or `hotfix/*` goes to `main`.
+  A pull request title is a Conventional Commit (`feat(processor): ...`); releases and
+  their notes are computed from these titles (`CONTRIBUTING.md`, Versioning).
 - This repository stands alone. Never name another product, tool or repository of any
   company in a file, a comment, a commit message or a pull request here, and do not
   link to one. Describe outside systems generically ("an existing template library",
