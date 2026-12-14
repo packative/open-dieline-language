@@ -128,7 +128,7 @@ does those itself.
 Check the syntax of a program:
 
 ```sh
-pip install ./validator
+pip install ./validator               # or, from the first release on: pip install open-dieline-language
 odl-lang check examples/*.odl
 ```
 

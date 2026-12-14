@@ -1,5 +1,6 @@
 name: release
-# Every push to main with a feat or fix since the last release is a release (vX.Y.Z);
+# Every push to main with a feat or fix since the last release is a release (vX.Y.Z),
+# and its package is published to PyPI as open-dieline-language;
 # on development a prerelease (vX.Y.Z-next.N). The version and the release notes come
 # from the Conventional Commit messages (.releaserc.json). Nothing is committed back:
 # the version lives in the tag, the GitHub release and the built package.
@@ -11,6 +12,7 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
+  id-token: write # PyPI trusted publishing; no token is stored in the repository
 
 concurrency:
   group: release-${{ github.ref }}
@@ -19,6 +21,10 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    # The PyPI project trusts this repository, this workflow and this environment.
+    environment:
+      name: pypi
+      url: https://pypi.org/p/open-dieline-language
     steps:
       - uses: actions/checkout@v7
         with:
@@ -47,3 +53,10 @@ jobs:
           semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish to PyPI
+        # semantic-release builds dist/ only when it releases. A prerelease from
+        # development (X.Y.Z.devN) stays on its GitHub release.
+        if: github.ref == 'refs/heads/main' && hashFiles('dist/*.whl') != ''
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist

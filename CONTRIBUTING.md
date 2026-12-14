@@ -93,7 +93,7 @@ titles since the last release:
 - `feat` raises the minor version, `fix`, `perf` and `revert` the patch version; the
   other types do not release. Before 1.0, a breaking change raises the minor version.
 - Every merge into `main` that brings a `feat` or `fix` is a release: a tag, a GitHub
-  release with notes grouped by type, and the Python package `odl-lang` as wheel and
+  release with notes grouped by type, and the Python package `open-dieline-language` as wheel and
   sdist.
 - Every such merge into `development` is a prerelease `vX.Y.Z-next.N` on the `next`
   channel. Its Python package is `X.Y.Z.devN`, since Python versions have no `next`.

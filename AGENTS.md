@@ -21,7 +21,7 @@ On the published site the same content is at `llms.txt` (index), `llms-full.txt`
 
 Facts to keep in mind:
 
-- Check the syntax of what you write: `pip install ./validator`, then
+- Check the syntax of what you write: `pip install ./validator` (from PyPI: `pip install open-dieline-language`), then
   `odl-lang check file.odl`. Then evaluate it: `odl-lang resolve file.odl` prints the
   resolved dieline with its diagnostics, `odl-lang dxf file.odl -o file.dxf` writes DXF.
 - The grammar is `grammar/odl.lark` (Lark, `parser="lalr"`, `lexer="basic"`).
