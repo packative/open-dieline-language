@@ -55,8 +55,9 @@ body, input { font-family: var(--md-text-font); }
 .md-tabs { border-bottom: 1px solid var(--neutral-200); }
 .md-tabs__link { opacity: 1; color: var(--neutral-500); }
 .md-tabs__link--active, .md-tabs__link:hover { color: var(--violet-700); }
-.md-header__button.md-logo img { height: 1.05rem; width: auto; }
+.md-header__button.md-logo img { height: 1.4rem; width: auto; }
 .md-header__title { font-weight: 600; }
+[dir=ltr] .md-header__title { margin-left: 0.1rem; }
 .md-search__form { background: var(--neutral-100); border-radius: 6px; }
 .md-search__form:hover { background: var(--neutral-200); }
 .md-footer, .md-footer-meta { border-top: 1px solid var(--neutral-200); }
@@ -121,3 +122,13 @@ body, input { font-family: var(--md-text-font); }
 .highlight .c, .highlight .c1 { color: var(--neutral-500); font-style: normal; }
 .highlight .nl { color: var(--odl-crease); }
 .odl-hero .md-button { margin: 0 0.3rem 0.4rem 0; }
+
+/* The attribution links in the footer (mkdocs.yml, copyright) look like links. */
+.md-footer-meta .md-copyright__highlight a[href*="packative"] {
+  color: var(--violet-700); text-decoration: underline; text-underline-offset: 2px;
+}
+.md-footer-meta .md-copyright__highlight a[href*="packative"]:hover { color: var(--violet-900); }
+
+/* The publisher's logo above the copyright in the footer (tools/theme/partials). */
+.odl-publisher { display: inline-block; margin-bottom: 0.5rem; }
+.odl-publisher img { height: 0.7rem; width: auto; display: block; }
