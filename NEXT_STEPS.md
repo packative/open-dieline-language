@@ -1,26 +1,22 @@
 # Next Steps
 
-Where draft 0.5 stands and what is open. This file replaces a roadmap: it lists work,
+Where 0.5 stands and what is open. This file replaces a roadmap: it lists work,
 not dates. The limits of the language itself are on the
 Known Issues page (`docs/project/known-issues.md`).
 
 ## State
 
-Draft 0.4 is complete as a text: specification chapters 0 to 13, the grammar, the schema
-of the resolved dieline, ten examples with figures, the syntax checker and the
-documentation site. Proposals 0002, 0003, 0005, 0006 and 0007 are accepted and written
-into the specification.
-
-Draft 0.5 has begun. Proposal 0008 (`merge`, the instance frame, designs used as
-components) is accepted and written into the specification, with an eleventh example.
-
-Not done: no draft is frozen, nothing is published, and no version is tagged.
+0.5 is the first released version of the language: specification chapters 0 to 13, the
+grammar, the schema of the resolved dieline, eleven examples with figures, the Python
+package (syntax checker, reference processor, DXF export) and ODL Studio. Proposals 0002,
+0003 and 0005 to 0010 are accepted and written into the specification. Earlier versions
+(0.1 to 0.4) were drafts and are not supported beyond the version lines a 0.5 processor
+accepts.
 
 ## Decisions to take
 
 | Decision | Options | Note |
 |---|---|---|
-| Freeze draft 0.4 | Tag `v0.4.0-draft` at the commit before draft 0.5 began, or freeze 0.5 instead | Until a tag exists, `master` is the draft |
 | Publish the documentation site | Run the `docs` workflow once Pages is enabled | The workflow is manual. A site published from a private repository is public |
 | Publish the syntax checker | Each release from `master` publishes `open-dieline-language` to PyPI (`release.yml`). The PyPI project and its trusted publisher must exist first | `odl-lang` is taken on PyPI by an unrelated project; the import name `odl_lang` and the command `odl-lang` stay |
 | Label of a material | Keep `material board = carton { ... }`, or drop the label: `material board { ... }` | Open question 1 of proposal 0007. Dropping it changes every existing program |
@@ -28,20 +24,18 @@ Not done: no draft is frozen, nothing is published, and no version is tagged.
 | Home | A domain for the site and for the schema `$id` | The schema uses a URN until then |
 | Repository history | Keep it, or rewrite it before going public | The history holds files that were later removed from the language repository |
 
-## Before the draft is frozen
+## Before the next version
 
 1. **Review by practitioners.** A structural designer and a die maker read chapters 5,
-   6 and 9 and the ten examples. Draft 0.1 was reviewed this way; 0.3 and 0.4 were not.
+   6 and 9 and the eleven examples. Draft 0.1 was reviewed this way; 0.3 and 0.4 were not.
 2. **Write twenty designs** across families (cases, folding cartons, crash-lock bottoms,
    trays, sleeves, mailers, displays, inserts, rigid boxes) with only the specification
    at hand. Every workaround becomes a proposal.
 3. **Exercise Level 3.** Free values and relations (8.4) are specified, and no
    processor implements them. Either a processor solves the cookbook example and the
-   rules are confirmed, or 8.4 moves back to "reserved" for 0.4.
+   rules are confirmed, or 8.4 moves back to "reserved" in the next version.
 4. **A second processor.** The rules have been exercised by one implementation. A second,
    written from the text alone, is the real test of the specification.
-5. **Bring the Known Issues page up to 0.4.** It still tells the story of drafts 0.2 and
-   0.3; the section "Still Open" is current.
 
 ## Open in the language
 

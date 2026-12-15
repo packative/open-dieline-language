@@ -1,6 +1,6 @@
 # Proposal 0008: Components that build part of a panel, and frames of placed instances (target: 0.5)
 
-Status: accepted into draft 0.5. Where this text differs from the specification, the
+Status: accepted into 0.5. Where this text differs from the specification, the
 specification holds. The open questions are decided as follows, each by the reasoning of
 this proposal:
 

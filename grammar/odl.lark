@@ -1,5 +1,5 @@
 // ODL - Open Dieline Language
-// Normative grammar for ODL 0.5 (draft). Lark syntax, LALR.
+// Normative grammar for ODL 0.5. Lark syntax, LALR.
 // White space and line breaks are insignificant; '#' starts a comment to end of line.
 // The grammar uses no lookahead and no terminal priorities, so it can drive
 // token-level constrained decoding. Load it with a lexer that reserves keywords

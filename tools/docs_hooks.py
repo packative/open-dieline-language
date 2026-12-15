@@ -118,7 +118,7 @@ def on_post_build(config):
         "",
         "> " + " ".join(config["site_description"].split()),
         "",
-        "ODL is in draft 0.5. This site holds the language and a syntax checker; programs that",
+        "The current release of ODL is 0.5. This site holds the language and a syntax checker; programs that",
         "evaluate ODL are separate projects. To write ODL, read the Spec Card first; it fits",
         "in a prompt. Every page below is plain Markdown. The whole documentation as one file:",
         f"[llms-full.txt]({site_url}llms-full.txt).",

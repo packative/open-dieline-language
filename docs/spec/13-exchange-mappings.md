@@ -8,7 +8,7 @@ ODL is the design description. Die makers, converters and artwork tools exchange
 formats. This chapter says how the kinds and classes of ODL correspond to them, so that
 exporters and importers written by different people agree.
 
-This chapter is informative in this draft. The tables were compiled from public descriptions of
+This chapter is informative in this version. The tables were compiled from public descriptions of
 the formats, not from the standards' texts, and MUST be confirmed against ISO 19593-1
 and the CFF2 and DDES specifications before they become normative.
 
@@ -47,7 +47,7 @@ unchanged.
 No confirmed counterpart: `perf` (written as Cutting after expansion into individual
 cuts), `kiss_cut`, `construction`.
 
-Processing steps with no ODL kind in this draft: Drilling, FoilStamping, ColdFoilStamping,
+Processing steps with no ODL kind in this version: Drilling, FoilStamping, ColdFoilStamping,
 Braille, Positions, White. An importer keeps them as custom kinds (6.5).
 
 ## 13.3 CFF2 line types

@@ -30,8 +30,8 @@ body:
     id: version
     attributes:
       label: Version
-      description: The draft of the language, and the commit or the checker version if you know it.
-      placeholder: "Draft 0.5, commit 83f8b01"
+      description: The version of the language, and the commit or the checker version if you know it.
+      placeholder: "0.5, commit 83f8b01"
     validations:
       required: true
   - type: textarea

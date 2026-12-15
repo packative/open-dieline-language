@@ -6,7 +6,7 @@ hide:
 
 <div class="odl-hero" markdown>
 
-<p class="odl-eyebrow">Open Dieline Language · Draft 0.5</p>
+<p class="odl-eyebrow">Open Dieline Language · 0.5</p>
 
 # Dielines as Programs
 
@@ -89,12 +89,12 @@ become programs too.
 
 ## Status
 
-ODL is a draft. This repository holds the language: the specification, the grammar, the
+ODL 0.5 is the current release. This repository holds the language: the specification, the grammar, the
 schema of the result, the examples, a [Python package](reference/syntax-checker.md) with
 the syntax checker and a reference processor that resolves a design and writes DXF, and
 [ODL Studio](reference/studio.md), an editor with a preview.
 Other processors are separate projects. The [Known Issues](project/known-issues.md) page lists the limits of
-this draft and what is proposed for the next one.
+this version and what is proposed for the next one.
 
 ODL is published by [Packative](https://packative.com) under the Apache License 2.0.
 [Packative CAD](https://packative.one/platform/cad) uses ODL for its dielines.
