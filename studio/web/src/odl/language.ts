@@ -1,4 +1,4 @@
-// What the editor knows about ODL draft 0.5: the vocabulary for highlighting and
+// What the editor knows about ODL 0.5: the vocabulary for highlighting and
 // completion, and a light scan of a file for the names it declares. The scan reads text
 // with regular expressions; the processor stays the judge of what a program means.
 

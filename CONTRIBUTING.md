@@ -1,6 +1,7 @@
 # Contributing
 
-The language is a draft. Until 1.0, any part of it may change.
+The current release of the language is 0.5. Until 1.0, a minor version may change any
+part of it.
 
 ## Reporting a defect
 
