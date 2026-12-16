@@ -6,6 +6,9 @@ Known Issues page (`docs/project/known-issues.md`).
 
 ## State
 
+0.6 is in development. Proposal 0011 adds vertical text placement,
+dimension display units and precision to the specification and tools.
+
 0.5 is the first released version of the language: specification chapters 0 to 13, the
 grammar, the schema of the resolved dieline, eleven examples with figures, the Python
 package (syntax checker, reference processor, DXF export) and ODL Studio. Proposals 0002,
@@ -50,7 +53,6 @@ Each needs a proposal (`proposals/README.md`).
 | Exchange mappings | Chapter 13 is informative and not confirmed against ISO 19593-1, CFF2 or DDES |
 | Canonical form of source programs | Only the solved profile has one (11.5) |
 | Verification with board thickness | An error below about one caliper passes (9.6) |
-| Annotation detail | `anchor` of a `text` places it along its reading direction only; which height of the text sits at `at` is not defined (7.2). A `dimension` has no number format: decimals and unit of the shown value are left to the tool. No template of the library checked for 0.5 needs either yet |
 
 ## Housekeeping
 

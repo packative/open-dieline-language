@@ -64,6 +64,8 @@ export type Text = {
   rotate?: number;
   height?: number;
   anchor?: "center" | "start" | "end";
+  valign?: "bottom" | "middle" | "top";
+  mirrored?: boolean;
 };
 
 export type Dimension = {
@@ -73,6 +75,8 @@ export type Dimension = {
   offset?: number;
   label?: LText;
   along?: "x" | "y" | "direct";
+  decimals?: number;
+  unit?: "mm" | "cm" | "m" | "in" | "pt";
 };
 
 export type Nick = { at: Point; width: number; on?: string };

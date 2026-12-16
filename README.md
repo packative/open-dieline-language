@@ -49,7 +49,7 @@ write, compare and review.
 ## A dieline in 30 lines
 
 ```odl
-odl 0.5
+odl 0.6
 
 design sleeve "Open-ended sleeve" {
   param L: length = 90mm in 30mm..300mm "Inner length"

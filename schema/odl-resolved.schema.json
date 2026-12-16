@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:odl:schema:0.5:resolved",
+  "$id": "urn:odl:schema:0.6:resolved",
   "title": "ODL resolved dieline",
   "description": "The result of evaluating an ODL design (specification chapter 11). Lengths in mm, angles in degrees, times in seconds.",
   "type": "object",
@@ -616,6 +616,8 @@
                 "type": "number",
                 "exclusiveMinimum": 0
               },
+              "valign": {"enum": ["bottom", "middle", "top"]},
+              "mirrored": {"type": "boolean"},
               "anchor": {
                 "enum": [
                   "center",
@@ -672,6 +674,8 @@
               "label": {
                 "$ref": "#/$defs/text"
               },
+              "decimals": {"type": "integer", "minimum": 0, "maximum": 9},
+              "unit": {"enum": ["mm", "cm", "m", "in", "pt"]},
               "along": {
                 "enum": [
                   "x",
