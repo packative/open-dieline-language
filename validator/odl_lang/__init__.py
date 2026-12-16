@@ -17,10 +17,10 @@ from lark.exceptions import LarkError, UnexpectedCharacters, UnexpectedEOF, Unex
 
 __all__ = ["VERSION", "Problem", "SyntaxProblem", "check", "grammar_path", "grammar_text", "parse", "reserved_words",
            "resolve", "directory_files", "to_dxf", "odl_to_dxf"]
-__version__ = "0.5.0.dev0"
+__version__ = "0.6.0.dev0"
 
 #: The language version this grammar defines.
-VERSION = "0.5"
+VERSION = "0.6"
 
 
 @dataclass

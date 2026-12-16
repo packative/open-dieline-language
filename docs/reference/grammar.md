@@ -1,5 +1,5 @@
 ---
-description: "The normative LALR(1) grammar of ODL 0.5 in Lark syntax, with notes on how to load it and what it does not check."
+description: "The normative LALR(1) grammar of ODL 0.6 in Lark syntax, with notes on how to load it and what it does not check."
 ---
 
 # Grammar

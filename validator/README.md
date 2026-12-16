@@ -71,7 +71,7 @@ odl_lang.resolve(carton_text, files=odl_lang.directory_files("designs"), path="c
 
 The command line reads imports from the file's directory, or from `--root DIR`.
 
-The processor evaluates every statement of ODL 0.5 except `free` and `relate`
+The processor evaluates every statement of ODL 0.6 except `free` and `relate`
 (constraint solving, E264) and designs of imported files used as components (E240).
 Foldings are recorded as data (chapter 9), not simulated.
 

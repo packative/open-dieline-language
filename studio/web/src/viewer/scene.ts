@@ -1,7 +1,8 @@
 // A resolved dieline as drawable primitives in world millimetres (y up). Several pieces
 // are laid out left to right with a gap, as the DXF export does.
+import { dimensionLabel } from "./dimensionLabel";
 import { toolingOfPiece } from "../odl/tooling";
-import { textOf, type Piece, type Point, type Resolved, type Segment } from "../odl/types";
+import { textOf, type Piece, type Text, type Point, type Resolved, type Segment } from "../odl/types";
 import { customStyle, isCustom, layerOf, type CustomStyles, type Layer } from "./lineStyle";
 
 export type Primitive =
@@ -14,6 +15,8 @@ export type Primitive =
       height: number;
       rotate: number;
       anchor: "start" | "middle" | "end";
+      valign?: Text["valign"];
+      mirrored?: boolean;
     };
 
 export type PanelShape = {
@@ -154,7 +157,7 @@ export function buildScene(resolved: Resolved): Scene {
         owner: n.on ?? "nick",
       });
     }
-    for (const d of piece.dimensions ?? []) dimension(primitives, d, dx);
+    for (const d of piece.dimensions ?? []) dimension(primitives, d, dx, resolved.odl === "0.6");
     for (const t of piece.texts ?? [])
       primitives.push({
         kind: "text",
@@ -163,6 +166,8 @@ export function buildScene(resolved: Resolved): Scene {
         text: textOf(t.string),
         height: t.height ?? 5,
         rotate: t.rotate ?? 0,
+        valign: t.valign,
+        mirrored: t.mirrored,
         anchor: t.anchor === "start" ? "start" : t.anchor === "end" ? "end" : "middle",
       });
   });
@@ -179,7 +184,7 @@ export function buildScene(resolved: Resolved): Scene {
 }
 
 /** A dimension: extension lines, the dimension line with ticks and its value. */
-function dimension(out: Primitive[], d: NonNullable<Piece["dimensions"]>[number], dx: number) {
+function dimension(out: Primitive[], d: NonNullable<Piece["dimensions"]>[number], dx: number, styled: boolean) {
   const a = shift(d.from, dx);
   const b = shift(d.to, dx);
   const along = d.along ?? "direct";
@@ -211,12 +216,11 @@ function dimension(out: Primitive[], d: NonNullable<Piece["dimensions"]>[number]
   out.push(seg(a, p), seg(b, q), seg(p, q));
   const angle = (Math.atan2(dir[1], dir[0]) * 180) / Math.PI;
   const upright = angle > 90 || angle <= -90 ? angle + 180 : angle;
-  const label = textOf(d.label);
   out.push({
     kind: "text",
     layer: "dimension",
     at: [(p[0] + q[0]) / 2 + normal[0] * 2 * Math.sign(off || 1), (p[1] + q[1]) / 2 + normal[1] * 2 * Math.sign(off || 1)],
-    text: `${label ? label + " " : ""}${Math.round(value * 100) / 100}`,
+    text: dimensionLabel(d, value, styled),
     height: 3.5,
     rotate: upright,
     anchor: "middle",

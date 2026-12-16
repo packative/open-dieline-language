@@ -1,6 +1,6 @@
 # Proposal 0011 · Text placement and dimension precision
 
-Proposed for the next language version after 0.5.
+Accepted for 0.6. The specification in chapters 7, 11 and 12 governs the result.
 
 ## Motivation
 

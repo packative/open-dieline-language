@@ -64,8 +64,34 @@ is of class `annotation` (6.3) and is never tooled.
 | Key | Type | Default | Meaning |
 |---|---|---|---|
 | `height` | length | `3mm` | Height of the capital letters. |
-| `anchor` | `center`, `start`, `end` | `center` | Which point of the text sits at `at`. |
+| `anchor` | `center`, `start`, `end` | `center` | Position of the anchor along the reading direction. |
+| `valign` | `bottom`, `middle`, `top` | by tool | Height of the anchor in the text frame. |
 | `face` | `inside`, `outside` | the drawn side | The face the note belongs to. |
+
+The vertical anchor is measured in the text frame from the baseline to
+the top of a capital letter. `bottom` places the baseline at the given
+point, `middle` places half the capital height there and `top` places the
+full capital height there. Accents and descenders do not move the anchor.
+The processor MUST apply both anchors before reflecting, rotating or
+placing the text. With no `valign`, the tool chooses the vertical placement.
+
+A note can stay centred across an 8 mm flap while the flap length changes.
+
+```odl
+odl 0.6
+design tab {
+  param W: length = 25.4mm
+  panel flap = rect(8mm, W)
+  text note = "GLUE" at (4mm, W / 2) rotate 90deg {
+    height: 3mm, anchor: center, valign: middle
+  }
+  dimension span = (0mm, 0mm) to (0mm, W) {
+    offset: 5mm, unit: "in", decimals: 2
+  }
+}
+```
+
+The dimension reads `1.00 in` at the default and `1.50 in` at `W = 38.1mm`.
 
 ```
 dimension = "dimension" name "=" point "to" point [ attributes ]
@@ -82,8 +108,28 @@ tool, and so is automatic dimensioning of a whole drawing.
 | Key | Type | Default | Meaning |
 |---|---|---|---|
 | `offset` | length | by tool | Distance of the dimension line from the measured line, positive to its left. |
-| `label` | string | the measured value | Text shown with the dimension, for example the name of a parameter. |
+| `label` | string | the measured value | The complete label, including any translations. |
 | `along` | `x`, `y`, `direct` | `direct` | Measure along one axis of the piece frame, or point to point. |
+| `unit` | string | by tool | Display in `"mm"`, `"cm"`, `"m"`, `"in"` or `"pt"` (1.3). |
+| `decimals` | integer in `0..9` | by tool | Exact number of fractional digits. |
+
+A tool MUST use a supplied `label` as the complete text, even when the
+label is empty. It MUST still validate the other attributes. For automatic
+labels, measure the distance between the resolved endpoints according to
+`along`. Convert it to the requested unit before rounding. A supplied
+`unit` adds a space and the unit to the number. With `decimals` alone,
+display only the number in millimetres.
+
+When `decimals` is present, round once to the nearest value at that
+decimal place, rounding exact halves up. Use a decimal point and retain
+trailing zeros. At zero places omit the point. Without `decimals` the tool
+chooses the number format. With neither setting the tool chooses the whole
+presentation. The formatting MUST leave all geometry and measured values
+unchanged.
+
+Invalid types, vertical alignment words and unit strings are E203. A
+digit count outside the allowed range is E210. An untranslated unit string
+is required because the same scale applies in every language.
 
 ## 7.3 Loops
 

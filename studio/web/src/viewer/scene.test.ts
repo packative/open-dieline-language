@@ -1,4 +1,7 @@
 // A custom kind (6.5) has a layer of its own, as in the DXF export; it is not drawn as a cut.
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { GeometryLayer } from "./GeometryLayer";
 import { describe, expect, it } from "vitest";
 import type { Kind, Resolved, Segment } from "../odl/types";
 import { LAYERS, customStyle, inLegendOrder, styleOf } from "./lineStyle";
@@ -72,5 +75,52 @@ describe("custom kinds in the preview", () => {
       "glue_area",
       "text",
     ]);
+  });
+});
+
+describe("0.6 annotations", () => {
+  it("keeps the anchor in the rotated and mirrored note's own frame", () => {
+    const r = tray({ name: "crease" });
+    r.odl = "0.6";
+    r.pieces[0].texts = [
+      { name: "note", at: [4, 19], string: "GLUE", rotate: 90, mirrored: true, valign: "top", anchor: "end" },
+    ];
+    const note = buildScene(r).primitives.find((p) => p.kind === "text");
+    expect(note).toMatchObject({ at: [4, 19], anchor: "end", rotate: 90, mirrored: true, valign: "top" });
+  });
+
+  it.each([["bottom", "0"], ["middle", "0.5em"], ["top", "1em"]] as const)(
+    "positions the %s anchor on the SVG baseline before transforming it",
+    (valign, y) => {
+      const r = tray({ name: "crease" });
+      r.odl = "0.6";
+      r.pieces[0].texts = [
+        { name: "note", at: [4, 19], string: "GLUE", rotate: 90, mirrored: true, height: 3, valign },
+      ];
+      const markup = renderToStaticMarkup(createElement(GeometryLayer, {
+        scene: buildScene(r), transform: { scale: 4, offsetX: 0, offsetY: 100 },
+        hidden: new Set(), fill: false, names: false,
+      }));
+      expect(markup).toContain('transform="translate(16 24) rotate(-90) scale(-1 1)"');
+      expect(markup).toContain('dominant-baseline="alphabetic"');
+      expect(markup).toContain('font-size-adjust:cap-height 1');
+      expect(markup).toContain(` y="${y}"`);
+    },
+  );
+
+  it("formats the measurement once and leaves a literal label alone", () => {
+    const r = tray({ name: "crease" });
+    r.odl = "0.6";
+    r.pieces[0].dimensions = [
+      { name: "span", from: [0, 0], to: [25.4, 8], along: "x", unit: "in", decimals: 2 },
+      { name: "half", from: [1, 0], to: [2.005, 0], decimals: 2 },
+      { name: "height", from: [7, 0], to: [10, 12.5], along: "y", decimals: 0 },
+      { name: "points", from: [0, 0], to: [25.4, 0], unit: "pt", decimals: 9 },
+      { name: "literal", from: [0, 0], to: [3, 4], label: "L", decimals: 1 },
+    ];
+    const labels = () => buildScene(r).primitives.flatMap((p) => p.kind === "text" ? [p.text] : []);
+    expect(labels()).toEqual(["1.00 in", "1.01", "13", "72.000000000 pt", "L"]);
+    r.odl = "0.5";
+    expect(labels().at(-1)).toBe("L 5");
   });
 });

@@ -43,7 +43,7 @@ CARTON = (ROOT / "examples" / "02-tuck-end-carton.odl").read_text(encoding="utf-
 CLOSURE = CARTON[CARTON.index("component tuck_closure"):CARTON.index("design tuck_end")]
 WORKSPACE = {
     "carton.odl": CARTON.replace(CLOSURE, "")
-    .replace("odl 0.5\n", 'odl 0.5\nimport "parts/closures.odl" as closures\n', 1)
+    .replace("\n", '\nimport "parts/closures.odl" as closures\n', 1)
     .replace("tuck_closure(", "closures.tuck_closure("),
     "parts/closures.odl": "odl 0.5\n" + CLOSURE,
 }

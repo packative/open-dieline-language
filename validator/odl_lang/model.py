@@ -204,6 +204,8 @@ class Text:
     rotate: float = 0.0
     height: float = 3.0
     anchor: str = "center"
+    valign: Optional[str] = None
+    mirrored: bool = False
     face: Optional[str] = None
     attrs: dict = field(default_factory=dict)
 
@@ -217,6 +219,8 @@ class Dimension:
     offset: Optional[float] = None
     label: object = None
     along: Optional[str] = None
+    decimals: Optional[int] = None
+    unit: Optional[str] = None
     attrs: dict = field(default_factory=dict)
 
 

@@ -106,7 +106,9 @@ design d {
 def test_version_line_of_the_previous_draft_is_accepted():
     assert odl_lang.check("odl 0.4\ndesign d { panel a = rect(1mm, 1mm) }\n") == []
     assert odl_lang.check("odl 0.3\ndesign d { panel a = rect(1mm, 1mm) }\n") == []
-    assert odl_lang.check("odl 0.6\n")[0].code == "E101"
+    assert odl_lang.check("odl 0.5\n") == []
+    assert odl_lang.check("odl 0.6\n") == []
+    assert odl_lang.check("odl 0.7\n")[0].code == "E101"
 
 
 def test_a_curved_hinge_of_several_segments():

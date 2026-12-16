@@ -4,7 +4,7 @@ description: "What ODL is, its goals and scope, conformance levels 0 to 3, and t
 
 # 0. Overview
 
-Status: **0.5**, released. Until 1.0, a minor version may change any part of the language;
+Status: **0.6**, in development. Until 1.0, a minor version may change any part of the language;
 the version line of a program (2.1) says which version it was written for.
 
 ## 0.1 What ODL is

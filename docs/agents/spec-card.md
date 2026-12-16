@@ -1,16 +1,16 @@
 ---
-description: "The whole ODL 0.5 language on one page, sized to fit in a prompt: file skeleton, every statement, units, shapes, selectors, line kinds, folding and joins, and the mistakes to avoid."
+description: "The whole ODL 0.6 language on one page, sized to fit in a prompt: file skeleton, every statement, units, shapes, selectors, line kinds, folding and joins, and the mistakes to avoid."
 ---
 
 # Spec Card
 
-ODL 0.5 on one page. Sized to be pasted into a prompt. Normative detail is in the
+ODL 0.6 on one page. Sized to be pasted into a prompt. Normative detail is in the
 [Reference](../reference/index.md).
 
 ## Skeleton
 
 ```odl
-odl 0.5
+odl 0.6
 
 design NAME "Title" {
   param L: length = 100mm in 20mm..500mm "Label"
@@ -32,7 +32,7 @@ design NAME "Title" {
 
 ## Rules of Form
 
-- First line `odl 0.5`. Line breaks do not matter. `#` starts a comment.
+- First line `odl 0.6`. Line breaks do not matter. `#` starts a comment.
 - Units attach to the number: `3mm`, `90deg`, `50%`, `1.5s`. Also `cm`, `m`, `in`, `pt`, `rad`.
 - Declare a name before using it. Every entity name is declared once per design.
 - Do not declare a reserved word as a name:
@@ -63,8 +63,8 @@ design NAME "Title" {
 | Split a panel | `split NAME: PANEL along PATH [as KIND] into A, B` |
 | Merge panels | `merge NAME[: ROLE] from A, B [, C]`: one panel from panels that share boundary; the shared boundary carries no line, and `A`, `B` stop being panels |
 | Linework | `draw KIND NAME [in PANEL] = SHAPE [at POINT] [rotate ANGLE]` |
-| Text | `text NAME [in PANEL] = "string" at POINT { height: 3mm }` |
-| Dimension | `dimension NAME = POINT to POINT { offset: -10mm, label: "L" }` |
+| Text | `text NAME [in PANEL] = "string" at POINT { height: 3mm, anchor: center, valign: middle }`. Vertical alignment is `bottom`, `middle` or `top` of the capital height. |
+| Dimension | `dimension NAME = POINT to POINT { offset: -10mm, unit: "mm", decimals: 2 }`. Use 0–9 places. A supplied `label` replaces the number. |
 | Group, mirror | `group G { ... }` then `mirror H: G about axis(POINT, 90deg)`; entities are `G.name`, `H.name` |
 | Nick | `nick EDGE @ 50% { width: 0.4mm }` |
 | Loop | `for i in 0..3 { ... }` or `for w in [front, back] { ... }`; names in the body take an index: `flap[w]` |
@@ -185,5 +185,5 @@ Inside a `group`, names are bare; outside, `GROUP.name`. An `output` may be name
 5. Leaving out `cut` and `tie` on `perf` when the process gives no `perf_cut` and
    `perf_tie`: the language has no default.
 6. For a tube, stating the glue join only. Add the edge join that says it closes.
-7. Inventing statements or kinds. Only what is on this card exists in 0.5; for a special
+7. Inventing statements or kinds. Only what is on this card exists in 0.6; for a special
    rule use an `x_` kind.
