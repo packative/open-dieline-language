@@ -76,8 +76,8 @@ of 523 templates showed what such a library uses that 0.2 could not say.
     wrap rules and one example. Level 3 has not been exercised by any processor, and no
     practitioner has reviewed 0.3 or 0.4.
 
-!!! warning "How far draft 0.5 has been checked"
-    Draft 0.5 adds `merge`, the instance frame of a placed component and designs used as
+!!! warning "How far 0.5 has been checked"
+    Version 0.5, the first release, adds `merge`, the instance frame of a placed component and designs used as
     components (proposal 0008). They come from a check of an existing template library
     against the components of 0.4. One processor, outside this repository, implements
     `merge` and the instance frame and evaluates example 10 with its folding verified.
@@ -86,7 +86,7 @@ of 523 templates showed what such a library uses that 0.2 could not say.
     which has 216 such limits and 267 thickness parameters that accept 0. The same
     processor implements both.
 
-    The reference processor in this repository (`validator/`) implements draft 0.5 and
+    The reference processor in this repository (`validator/`) implements 0.5 and
     resolves all eleven examples to the schema of chapter 11. ODL Studio draws its
     result. The limits it reports are listed under Still Open.
 

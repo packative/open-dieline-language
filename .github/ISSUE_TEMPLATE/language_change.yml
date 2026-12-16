@@ -1,5 +1,5 @@
 name: Language change
-description: A dieline cannot be written, or is awkward to write, in the current draft.
+description: A dieline cannot be written, or is awkward to write, in the current version.
 title: "Change: "
 labels: ["enhancement"]
 body:
@@ -25,7 +25,7 @@ body:
     id: today
     attributes:
       label: What you write today
-      description: The closest program the current draft allows, and where it falls short.
+      description: The closest program the current version allows, and where it falls short.
       render: odl
   - type: textarea
     id: wanted

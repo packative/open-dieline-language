@@ -10,7 +10,7 @@
 **Packaging dielines as text.** Name the panels, the folds and the cuts.
 Get an exact die drawing and a fold that can be checked.
 
-[![Status](https://img.shields.io/badge/status-draft%200.5-8300ff)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-0.5-8300ff)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-8300ff)](LICENSE)
 [![Grammar](https://img.shields.io/badge/grammar-LALR(1)-14101f)](grammar/odl.lark)
 [![Schema](https://img.shields.io/badge/output-JSON%20Schema-14101f)](schema/odl-resolved.schema.json)
@@ -185,8 +185,8 @@ ODL is designed to be written by language models.
 | [Folding guide](docs/guide/folding.md) | Steps, angles, joins and fits |
 | [Specification](docs/spec/00-overview.md) | Chapters 0 to 13, normative |
 | [Grammar](grammar/odl.lark) · [Schema](schema/odl-resolved.schema.json) | The two machine-readable definitions |
-| [Known issues](docs/project/known-issues.md) | The limits of this draft |
-| [Next steps](NEXT_STEPS.md) | Open decisions and the work before the draft is frozen |
+| [Known issues](docs/project/known-issues.md) | The limits of this version |
+| [Next steps](NEXT_STEPS.md) | Open decisions and the work before the next version |
 | [Proposals](proposals) | Changes under discussion |
 
 ## Repository layout
@@ -224,7 +224,8 @@ mkdocs serve                        # documentation at http://localhost:8000
 
 ## Contributing
 
-ODL is a draft and changes through proposals. Read [`CONTRIBUTING.md`](CONTRIBUTING.md),
+ODL changes through proposals. Until 1.0, a minor version may change any part of
+the language. Read [`CONTRIBUTING.md`](CONTRIBUTING.md),
 then open an issue or add a file to [`proposals/`](proposals). Pull requests go to
 `development` and carry a Conventional Commit title; releases are computed from those
 titles.

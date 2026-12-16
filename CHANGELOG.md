@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.5 (draft, unreleased)
+## 0.5 (2026-12-15)
+
+The first released version of the language. Earlier versions were drafts.
 
 A processor that reads 0.5 accepts the version lines `odl 0.4` and `odl 0.3`. A program
 written for 0.4 stays valid unless it declares `merge` or `drawn` as a name, or places
