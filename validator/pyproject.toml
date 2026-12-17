@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "open-dieline-language"
-version = "0.5.0.dev0"
+version = "0.6.0.dev0"
 description = "ODL, the Open Dieline Language: the normative grammar, a syntax checker, a reference processor and a DXF exporter"
 readme = "README.md"
 requires-python = ">=3.9"

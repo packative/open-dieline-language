@@ -10,6 +10,7 @@ straight lines. Several pieces are laid out left to right with a gap between the
 from __future__ import annotations
 
 import math
+from decimal import Decimal, ROUND_HALF_UP
 from typing import Iterable
 
 from . import geometry as g
@@ -92,7 +93,8 @@ def _seg_entities(w: _Writer, s: Seg, layer: str, dx: float) -> None:
         _seg_entities(w, g.line(pts[i], pts[i + 1]), layer, dx)
 
 
-def _text(w: _Writer, x: float, y: float, h: float, s: str, layer: str, rot: float = 0.0, align: int = 1) -> None:
+def _text(w: _Writer, x: float, y: float, h: float, s: str, layer: str, rot: float = 0.0,
+          align: int = 1, vertical: int = 2, mirrored: bool = False) -> None:
     w.pair(0, "TEXT")
     w.pair(8, layer)
     w.pair(10, x); w.pair(20, y); w.pair(30, 0.0)
@@ -100,9 +102,11 @@ def _text(w: _Writer, x: float, y: float, h: float, s: str, layer: str, rot: flo
     w.pair(1, s.replace("\n", " "))
     if rot:
         w.pair(50, rot)
-    if align:
-        w.pair(72, align)   # 1 = centre
-        w.pair(73, 2)       # 2 = middle
+    if mirrored:
+        w.pair(71, 2)       # backwards in the local text frame
+    if align or vertical:
+        w.pair(72, align)
+        w.pair(73, vertical)
         w.pair(11, x); w.pair(21, y); w.pair(31, 0.0)
 
 
@@ -186,13 +190,16 @@ def to_dxf(resolved: dict, *, annotations: bool = True, gap: float = 20.0,
     w.pair(0, "SECTION"); w.pair(2, "ENTITIES")
     for layer, s, dx in items:
         _seg_entities(w, s, layer, dx)
+    styled = resolved.get("odl") == "0.6"
     for kind, e, dx in extras:
         if kind == "text":
             h = float(e.get("height", 3.0))
             _text(w, e["at"][0] + dx, e["at"][1], h, _string(e.get("string")), LAYERS["text"][0],
-                  float(e.get("rotate", 0.0)))
+                  float(e.get("rotate", 0.0)),
+                  {"start": 0, "end": 2}.get(e.get("anchor"), 1) if styled else 1,
+                  {"bottom": 0, "top": 3}.get(e.get("valign"), 2), e.get("mirrored", False))
         elif kind == "dim":
-            _dimension(w, e, dx)
+            _dimension(w, e, dx, styled)
         elif kind == "nick":
             x, y = e["at"]
             r = float(e.get("width", 0.4)) / 2
@@ -203,7 +210,25 @@ def to_dxf(resolved: dict, *, annotations: bool = True, gap: float = 20.0,
     return w.text()
 
 
-def _dimension(w: _Writer, d: dict, dx: float) -> None:
+def _measurement(d: dict) -> str:
+    """Measure the resolved endpoints before layout. Round only in the display unit."""
+    unit = d.get("unit")
+    x, y = (Decimal(str(b)) - Decimal(str(a)) for a, b in zip(d["from"], d["to"]))
+    along = d.get("along")
+    length = abs(x) if along == "x" else abs(y) if along == "y" else (x * x + y * y).sqrt()
+    if unit in ("pt", "in"):
+        length = length * (72 if unit == "pt" else 1) / Decimal("25.4")
+    elif unit in ("cm", "m"):
+        length /= 10 if unit == "cm" else 1000
+    digits = d.get("decimals")
+    if digits is None:
+        number = f"{length:.1f}".rstrip("0").rstrip(".")
+    else:
+        number = format(length.quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP), "f")
+    return f"{number} {unit}" if unit else number
+
+
+def _dimension(w: _Writer, d: dict, dx: float, styled: bool) -> None:
     """A dimension as plain lines and a text: extension lines, the dimension line, the value."""
     layer = LAYERS["dimension"][0]
     p0 = (d["from"][0] + dx, d["from"][1])
@@ -225,8 +250,11 @@ def _dimension(w: _Writer, d: dict, dx: float) -> None:
     for s in (g.line(p0, a), g.line(p1, b), g.line(a, b)):
         _seg_entities(w, s, layer, 0.0)
     label = d.get("label")
-    value = f"{L:.1f}".rstrip("0").rstrip(".")
-    txt = f"{_string(label)} {value}" if label else value
+    if styled:
+        txt = _string(label) if label is not None else _measurement(d)
+    else:
+        value = f"{L:.1f}".rstrip("0").rstrip(".")
+        txt = f"{_string(label)} {value}" if label else value
     m = g.lerp(a, b, 0.5)
     ang = math.degrees(math.atan2(v[1], v[0]))
     if ang > 90 or ang < -90:

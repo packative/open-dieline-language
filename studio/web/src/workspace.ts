@@ -34,7 +34,7 @@ export function single(text: string, path = "main.odl"): Workspace {
   return { files: { [path]: text }, main: path, active: path };
 }
 
-const COMPONENT_TEMPLATE = (name: string) => `odl 0.5
+const COMPONENT_TEMPLATE = (name: string) => `odl 0.6
 
 # Components for other files: import this file with
 #   import "${name}" as parts

@@ -66,7 +66,7 @@ for others.
 
 ## What You Can Rely On
 
-- **The grammar.** A program that parses is syntactically valid ODL 0.5.
+- **The grammar.** A program that parses is syntactically valid ODL 0.6.
 - **Determinism.** A program has one meaning. There is no hidden state and no I/O.
 - **Termination.** No recursion, bounded loops. Every program evaluates in finite time.
 - **Stable names.** Entities are addressed by declared names, never by position.
@@ -89,12 +89,12 @@ well-named or well-typed.
 ## A Prompt to Start From
 
 ```text
-You write packaging dielines in ODL 0.5 (Open Dieline Language).
+You write packaging dielines in ODL 0.6 (Open Dieline Language).
 Follow the Spec Card exactly. Use only statements, kinds and functions listed there.
 State parameters with units, ranges and defaults. Attach panels by edge; do not compute
 coordinates that an expression or a selector can state. Name panels front, right, back,
 left, glue_flap unless the design needs others. Add require and check statements.
-Return one complete program starting with "odl 0.5". Say whether its syntax was checked
+Return one complete program starting with "odl 0.6". Say whether its syntax was checked
 and whether a processor evaluated it, and with which parameter values.
 
 <spec card>

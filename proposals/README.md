@@ -14,3 +14,4 @@ Tools, test data, libraries and converters are not proposed here. See
 | 0008 | [Components that build part of a panel, and frames of placed instances](0008-panel-merge-and-instance-frames.md) | 0.5 | accepted |
 | 0009 | [A board without thickness](0009-board-without-thickness.md) | 0.5 | accepted |
 | 0010 | [Drawn values of parameters](0010-drawn-values-of-parameters.md) | 0.5 | accepted |
+| 0011 | [Text placement and dimension precision](0011-annotation-placement-and-precision.md) | 0.6 | accepted |

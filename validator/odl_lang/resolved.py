@@ -112,6 +112,10 @@ def piece_json(ev: "Evaluator", piece: "Piece", rounding: bool = True) -> dict:
                 tj["rotate"] = _r(t.rotate, prec, rounding)
             if t.anchor:
                 tj["anchor"] = t.anchor
+            if t.valign is not None:
+                tj["valign"] = t.valign
+            if t.mirrored:
+                tj["mirrored"] = True
             if t.face:
                 tj["face"] = t.face
             if t.attrs:
@@ -129,6 +133,12 @@ def piece_json(ev: "Evaluator", piece: "Piece", rounding: bool = True) -> dict:
                 dj["label"] = d.label
             if d.along:
                 dj["along"] = d.along
+            if d.decimals is not None:
+                dj["decimals"] = d.decimals
+            if d.unit is not None:
+                dj["unit"] = d.unit
+            if d.attrs and ev.annotation_format:
+                dj["attributes"] = {k: json_value(v) for k, v in d.attrs.items()}
             dims.append(dj)
         out["dimensions"] = dims
     if "count" in piece.attrs:

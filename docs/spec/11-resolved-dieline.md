@@ -92,6 +92,14 @@ value the design was drawn with as `drawn`, also when the two are equal:
 "H2": {"type": "length", "value": 40, "drawn": 30, "label": "Flap height"}
 ```
 
+For annotations (7.2), preserve `valign` on a text and `unit` and
+`decimals` on a dimension as optional fields. Omit settings the author
+left out. Write `mirrored: true` on reflected text. The local x axis is
+reversed before the rotation at the anchor point. Preserve both dimension
+endpoints in millimetres and any literal label. A generated number MUST
+NOT replace the measurement with a literal label, including in the solved
+profile (11.5).
+
 Each fold angle carries its `source`: `authored` (written in the program), `default`
 (from a hinge `angle` attribute or flat), or `derived` (proposed by the processor, 9.2).
 

@@ -288,7 +288,7 @@ A design in another file can be used like a component. Its parameters, with thei
 ranges and defaults, are the instance's parameters; everything it declares is exported.
 
 ```odl
-odl 0.5
+odl 0.6
 import "tray.odl" as trays
 
 design telescope "Lid and base" {

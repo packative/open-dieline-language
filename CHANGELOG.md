@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6 (unreleased)
+
+- A text can place its baseline, centre or capital top at its anchor with
+  `valign`, including in rotated and mirrored frames (7.2, proposal 0011).
+- A dimension can display a length in a chosen `unit` with `decimals`
+  from 0 to 9. An explicit `label` gives the complete text. Files declaring
+  0.5 or earlier retain the previous presentation in the reference tools.
+- The resolved schema `urn:odl:schema:0.6:resolved` carries the optional settings.
+  Studio and the DXF exporter format measurements from the endpoints. The
+  existing grammar accepts these attributes without new reserved words.
+
 ## 0.5 (2026-12-15)
 
 The first released version of the language. Earlier versions were drafts.

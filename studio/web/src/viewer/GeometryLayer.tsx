@@ -86,11 +86,13 @@ export const GeometryLayer = memo(function GeometryLayer({
           !hidden.has(p.layer) && (
             <text
               key={`t${i}`}
-              transform={`translate(${t.offsetX + p.at[0] * t.scale} ${t.offsetY - p.at[1] * t.scale}) rotate(${-p.rotate})`}
-              fontSize={p.layer === "dimension" ? 11 : Math.max(9, p.height * t.scale)}
+              transform={`translate(${t.offsetX + p.at[0] * t.scale} ${t.offsetY - p.at[1] * t.scale}) rotate(${-p.rotate})${p.mirrored ? " scale(-1 1)" : ""}`}
+              fontSize={p.valign ? p.height * t.scale : p.layer === "dimension" ? 11 : Math.max(9, p.height * t.scale)}
+              style={p.valign ? { fontSizeAdjust: "cap-height 1" } : undefined}
+              y={p.valign === "middle" ? "0.5em" : p.valign === "top" ? "1em" : 0}
               fill={styleOf(p.layer, scene.custom).stroke}
               textAnchor={p.anchor}
-              dominantBaseline="central"
+              dominantBaseline={p.valign ? "alphabetic" : "central"}
             >
               {p.text}
             </text>

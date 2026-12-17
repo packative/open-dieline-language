@@ -157,7 +157,7 @@ There are three kinds of name.
 
 1. Where the language itself defines the position as taking one of a fixed set of words
    (a role, a line kind, a join type, a fit relation; attributes and arguments such as
-   `role`, `grain`, `side`, `method`, `pattern`), the bare name is that word, whatever
+   `role`, `grain`, `side`, `method`, `pattern`, `anchor`, `valign`, `along`), the bare name is that word, whatever
    is declared. `role: width` is the role even in a design with a parameter `width`.
 2. Otherwise, a bare name that is declared is an entity.
 3. Otherwise, it is read as a word where a value of a user-declared enumeration is

@@ -161,7 +161,7 @@ class Evaluator:
         self.passes = 0
         self.design_name = ""
         self.design_title = None
-        self.version = "0.5"
+        self.version = "0.6"
         self.failed = False
         self.walls_cuts: list = []
 
@@ -546,11 +546,16 @@ class Evaluator:
         scope.set(name, rows)
 
     # ---- attributes and strings -----------------------------------------------------
-    def attrs(self, block: Tree, scope: Scope) -> dict:
+    def attrs(self, block: Tree, scope: Scope, fixed=()) -> dict:
         out = {}
         for a in nodes(block):
             ch = nodes(a)
-            out[tok(ch[0])] = self.attr_value(ch[1], scope)
+            key, value = tok(ch[0]), ch[1]
+            # A fixed word wins over a declaration of the same name (2.6).
+            if key in fixed and isinstance(value, Token) and value.type == "NAME":
+                out[key] = Word(str(value))
+            else:
+                out[key] = self.attr_value(value, scope)
         return out
 
     def attr_value(self, t, scope: Scope):
@@ -2077,6 +2082,10 @@ class Evaluator:
         p.outline = g.make_ccw(loops[0])
         return True
 
+    @property
+    def annotation_format(self) -> bool:
+        return int(self.version.split(".")[1]) >= 6
+
     def eval_text(self, t: Tree, scope: Scope) -> None:
         ch = nodes(t)
         name = self.target(ch[0], scope)
@@ -2090,7 +2099,12 @@ class Evaluator:
             raise OdlError("E203", "a text needs a string", t)
         placement = next((c for c in rest[1:] if is_tree(c, "placement")), None)
         attrs_t = next((c for c in rest[1:] if is_tree(c, "attr_block")), None)
-        attrs = self.attrs(attrs_t, scope.child(words=True)) if attrs_t is not None else {}
+        modern = self.annotation_format
+        fixed = ("anchor", "valign") if modern else ()
+        attrs = self.attrs(attrs_t, scope.child(words=True), fixed) if attrs_t is not None else {}
+        valign = attrs.pop("valign", None) if modern else None
+        if valign is not None and (not isinstance(valign, Word) or valign.name not in ("bottom", "middle", "top")):
+            raise OdlError("E203", "`valign` must be bottom, middle or top", t)
         base = panel.frame if isinstance(panel, Panel) else scope.frame
         fr = self.placement_frame(placement, scope, base) if placement is not None else base
         piece = panel.piece if isinstance(panel, Panel) else self.current_piece(scope, t)
@@ -2098,6 +2112,7 @@ class Evaluator:
         tx = Text(name, s, fr.origin, piece, panel.name if isinstance(panel, Panel) else None, rotate=rot,
                   height=self.length(attrs.pop("height"), t) if "height" in attrs else 3.0,
                   anchor=json_value(attrs.pop("anchor", Word("center"))),
+                  valign=valign.name if valign else None, mirrored=modern and fr.mirrored,
                   face=json_value(attrs.pop("face")) if "face" in attrs else None, attrs=attrs)
         self.declare_check(name, t)
         self.texts[name] = tx
@@ -2108,9 +2123,22 @@ class Evaluator:
         name = self.target(ch[0], scope)
         p0 = self.point(self.ev(ch[1], scope), scope.tframe, t)
         p1 = self.point(self.ev(ch[2], scope), scope.tframe, t)
-        attrs = self.attrs(ch[3], scope.child(words=True)) if len(ch) > 3 else {}
+        modern = self.annotation_format
+        fixed = ("along",) if modern else ()
+        attrs = self.attrs(ch[3], scope.child(words=True), fixed) if len(ch) > 3 else {}
+        unit = attrs.pop("unit", None) if modern else None
+        digits = attrs.pop("decimals", None) if modern else None
+        if unit is not None and (not isinstance(unit, LStr) or unit.text not in UNITS or UNITS[unit.text][1] != LEN
+                                 or unit.translations):
+            raise OdlError("E203", "`unit` must be a length unit string", t)
+        if digits is not None:
+            if not isinstance(digits, Q) or digits.d != NUM or not float(digits.v).is_integer():
+                raise OdlError("E203", "`decimals` must be an integer", t)
+            if not 0 <= digits.v <= 9:
+                raise OdlError("E210", "`decimals` must be between 0 and 9", t)
         piece = self.current_piece(scope, t)
         dm = Dimension(name, p0, p1, piece,
+                       decimals=int(digits.v) if digits is not None else None, unit=unit.text if unit else None,
                        offset=self.length(attrs.pop("offset"), t) if "offset" in attrs else None,
                        label=json_value(attrs.pop("label")) if "label" in attrs else None,
                        along=json_value(attrs.pop("along")) if "along" in attrs else None, attrs=attrs)
@@ -2213,6 +2241,11 @@ class Evaluator:
         for tn in [n for n in list(self.texts) if n.startswith(pre)]:
             tx = self.texts[tn]
             nt = replace(tx, name=ren(tn), at=refl.pt(tx.at), panel=ren(tx.panel) if tx.panel else None)
+            if self.annotation_format:
+                frame = refl @ Frame.rotate(tx.rotate)
+                if tx.mirrored:
+                    frame = frame @ Frame.mirror_y()
+                nt.rotate, nt.mirrored = frame.rotation, frame.mirrored
             self.texts[nt.name] = nt
             tx.piece.texts.append(nt)
         for dn in [n for n in list(self.dims) if n.startswith(pre)]:

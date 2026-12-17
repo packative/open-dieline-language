@@ -5,13 +5,13 @@ import subprocess
 import sys
 from pathlib import Path
 
-from odl_lang import directory_files, resolve
+from odl_lang import VERSION, directory_files, resolve
 
 ROOT = Path(__file__).resolve().parents[2]
 CARTON = (ROOT / "examples" / "02-tuck-end-carton.odl").read_text(encoding="utf-8")
 CLOSURE = re.search(r"component tuck_closure.*?\n}\n", CARTON, re.S).group(0)
 MAIN = (CARTON.replace(CLOSURE, "")
-        .replace("odl 0.5\n", 'odl 0.5\nimport "parts/closures.odl" as closures\n', 1)
+        .replace(f"odl {VERSION}\n", f'odl {VERSION}\nimport "parts/closures.odl" as closures\n', 1)
         .replace("tuck_closure(", "closures.tuck_closure("))
 FILES = {"parts/closures.odl": "odl 0.5\n" + CLOSURE}
 
