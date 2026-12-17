@@ -1,5 +1,5 @@
 ---
-description: "How an AI agent finds, reads and uses the ODL documentation: llms.txt, the single-file documentation, Markdown copies of pages, raw grammar and schema, a generation workflow, and current limits."
+description: "How an AI agent uses ODL: the installable skill, the local MCP server and its tools, llms.txt, the single-file documentation, Markdown copies of pages, raw grammar and schema, a generation workflow, and current limits."
 ---
 
 # For AI Agents
@@ -49,23 +49,39 @@ the checkout location. On Windows use the interpreter in `.venv/Scripts/`.
 }
 ```
 
-| Tool | Result |
-|---|---|
-| `odl_get_spec` | Current spec card |
-| `odl_list_templates` | Names of the bundled examples |
-| `odl_get_template` | Source for a listed name |
-| `odl_validate` | Validity and diagnostics for the supplied source |
-| `odl_resolve` | Resolved geometry and diagnostics |
-| `odl_update_parameters` | A new evaluation with the given overrides |
-| `odl_render` | SVG preview of tooling with sampled curves |
-| `odl_export_dxf` | DXF text for a valid design |
+Every tool takes plain arguments and returns text or a JSON object. `source` is the
+complete text of one `.odl` file. `params` is an optional object of parameter overrides,
+such as `{"L": "120mm"}`; a value is a number, a string or a boolean.
 
-Pass `source` as a string and `params` as an object such as `{"L":"120mm"}`.
-Each call stands alone. Pass the overrides again for export.
+| Tool | Arguments | Result |
+|---|---|---|
+| `odl_get_spec` | none | The spec card as Markdown |
+| `odl_list_templates` | none | The names of the bundled examples, such as `00-sleeve` |
+| `odl_get_template` | `name` | The source of one listed example. An unknown name is an error |
+| `odl_validate` | `source`, `params` | `{"valid": ..., "diagnostics": [...]}` |
+| `odl_resolve` | `source`, `params` | The resolved dieline of chapter 11, with `valid` and `diagnostics` |
+| `odl_update_parameters` | `source`, `params` (required) | `{"params": ..., "resolved": ...}`: the overrides and the resolved dieline |
+| `odl_render` | `source`, `params` | An SVG preview of the tooling lines |
+| `odl_export_dxf` | `source`, `params` | DXF R12 text, the same as `odl-lang dxf` |
+
+An invalid design is not an error for `odl_validate`, `odl_resolve` and
+`odl_update_parameters`: they return `valid: false` with the diagnostics of chapter 12.
+`odl_render` and `odl_export_dxf` refuse an invalid design with an error; run
+`odl_validate` and fix its diagnostics first.
+
+`odl_render` draws each tooling line once, in the colours of ODL Studio. Curves are
+sampled. It omits construction lines, annotations, grain marks and glue areas, like
+`odl-lang dxf` with annotations off. It is a preview, not a drawing for manufacture.
+
+Each call stands alone; the server keeps no state. Pass the overrides again for each
+call, for example for the export of a variant you resolved before.
 The server reads bundled examples by name and accepts single-file designs up to
 one million bytes. It cannot read imports from your disk or save the result.
 Use the command line for multi-file work. Run it locally on trusted inputs.
 Large designs can consume significant CPU and memory.
+
+To try a design without installing anything, open the browser playground from the
+site menu. It runs the same processor in the browser.
 
 ## Where the Documentation Is
 
