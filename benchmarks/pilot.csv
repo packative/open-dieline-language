@@ -1,0 +1,41 @@
+id,format,attempt,grade,input,output,seconds
+edit-00-0,odl,1,wrong geometry,161,65,1.962
+edit-00-0,odl,2,invalid:ValueError,129,96,3.202
+edit-00-0,python,1,wrong geometry,127,41,1.164
+edit-00-0,python,2,correct,95,76,3.209
+edit-00-0,svg,1,wrong geometry,237,145,4.995
+edit-00-0,svg,2,wrong geometry,205,159,5.365
+edit-00-0,dxf,1,wrong geometry,341,243,7.65
+edit-00-0,dxf,2,invalid:DXFStructureError,309,208,7.751
+edit-00-1,odl,1,wrong geometry,175,78,2.109
+edit-00-1,odl,2,invalid:ValueError,142,111,3.379
+edit-00-1,python,1,wrong geometry,136,58,1.547
+edit-00-1,python,2,correct,103,109,3.378
+edit-00-1,svg,1,wrong geometry,276,179,5.323
+edit-00-1,svg,2,wrong geometry,243,187,5.764
+edit-00-1,dxf,1,wrong geometry,442,309,9.854
+edit-00-1,dxf,2,wrong geometry,409,290,11.81
+edit-00-2,odl,1,wrong geometry,175,77,2.071
+edit-00-2,odl,2,invalid:ValueError,142,105,4.529
+edit-00-2,python,1,wrong geometry,136,57,1.532
+edit-00-2,python,2,correct,103,108,3.592
+edit-00-2,svg,1,wrong geometry,272,175,4.839
+edit-00-2,svg,2,wrong geometry,239,205,7.401
+edit-00-2,dxf,1,wrong geometry,442,278,9.652
+edit-00-2,dxf,2,invalid:ValueError,409,768,28.832
+edit-00-3,odl,1,wrong geometry,189,91,2.667
+edit-00-3,odl,2,invalid:ValueError,155,122,4.303
+edit-00-3,python,1,wrong geometry,144,70,1.995
+edit-00-3,python,2,correct,110,119,3.927
+edit-00-3,svg,1,wrong geometry,313,219,6.708
+edit-00-3,svg,2,wrong geometry,279,198,6.196
+edit-00-3,dxf,1,wrong geometry,541,441,18.235
+edit-00-3,dxf,2,wrong geometry,507,341,20.404
+edit-00-4,odl,1,wrong geometry,203,103,3.971
+edit-00-4,odl,2,invalid:ValueError,168,137,5.999
+edit-00-4,python,1,wrong geometry,153,86,2.828
+edit-00-4,python,2,correct,118,129,4.938
+edit-00-4,svg,1,wrong geometry,348,249,9.059
+edit-00-4,svg,2,wrong geometry,313,276,11.079
+edit-00-4,dxf,1,wrong geometry,642,511,24.056
+edit-00-4,dxf,2,invalid:DXFStructureError,607,217,7.811

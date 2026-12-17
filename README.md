@@ -44,7 +44,10 @@ write, compare and review.
 | Material | A note | Caliper, grain and allowances, usable in expressions |
 | Mistakes | Found on the sample table | `require`, `check` and geometry rules, with error codes |
 | Review | Overlay two drawings | A text diff |
-| Written by an AI model | Thousands of coordinates | About 30 lines, against a grammar a decoder can enforce |
+
+[ODL-Bench](benchmarks/README.md) compares ten designs at ten sizes each. Complete ODL source used
+61% fewer tokens than the reference DXF export with `o200k_base`. Compact SVG was smaller than
+both for flat geometry. The benchmark includes a separate model test for parameter edits.
 
 ## A dieline in 30 lines
 
