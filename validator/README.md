@@ -7,7 +7,7 @@ dieline of chapter 11 and writes it as DXF.
 ## Install
 
 ```sh
-pip install open-dieline-language     # from PyPI, from the first release on
+pip install open-dieline-language     # stable release
 pip install ./validator               # from a checkout of the repository
 ```
 

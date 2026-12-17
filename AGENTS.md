@@ -5,7 +5,7 @@ this repository.
 
 ## Writing or Reading ODL
 
-ODL (Open Dieline Language) is a text language for packaging dielines. Version 0.5, released.
+ODL (Open Dieline Language) is a text language for packaging dielines. Version 0.6, released.
 
 Read in this order, stopping when you have enough:
 

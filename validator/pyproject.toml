@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "Apache-2.0" }
 authors = [{ name = "PROVOTIVE CO., LTD." }]
-keywords = ["odl", "dieline", "packaging", "die-cutting", "cad", "dxf", "grammar", "llm"]
+keywords = ["odl", "dieline", "packaging", "die-cutting", "cad", "dxf", "grammar", "llm", "parametric-design", "folding-cartons", "text-to-cad"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",
@@ -24,6 +24,8 @@ classifiers = [
 dependencies = ["lark>=1.1"]
 
 [project.urls]
+Homepage = "https://opendieline.com/"
+Documentation = "https://opendieline.com/reference/"
 Repository = "https://github.com/packative/open-dieline-language"
 Issues = "https://github.com/packative/open-dieline-language/issues"
 Changelog = "https://github.com/packative/open-dieline-language/releases"

@@ -14,6 +14,7 @@ from __future__ import annotations
 import posixpath
 import re
 import shutil
+import odl_lang
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -118,8 +119,8 @@ def on_post_build(config):
         "",
         "> " + " ".join(config["site_description"].split()),
         "",
-        "The current release of ODL is 0.5. This site holds the language and a syntax checker; programs that",
-        "evaluate ODL are separate projects. To write ODL, read the Spec Card first; it fits",
+        f"ODL {odl_lang.VERSION}. The reference processor checks syntax, resolves geometry and writes DXF.",
+        "To write ODL, read the Spec Card first. It fits",
         "in a prompt. Every page below is plain Markdown. The whole documentation as one file:",
         f"[llms-full.txt]({site_url}llms-full.txt).",
         "",
