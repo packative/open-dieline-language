@@ -6,6 +6,67 @@ description: "How an AI agent finds, reads and uses the ODL documentation: llms.
 
 This page is for AI agents that write or read ODL, and for people who build them.
 
+## Install the ODL skill
+
+<a href="../odl-skill.zip" download>Download the ODL skill</a> and extract its
+`odl/` folder into your agent's skills directory. It includes the spec card,
+the eleven editable examples and the license. Install the processor with
+`python -m pip install open-dieline-language` in the environment your agent uses.
+
+From a checkout, build the same folder directly. Replace the last argument
+with the directory your agent reads. Installation leaves existing folders intact.
+
+```sh
+python tools/agents/install.py /path/to/skills
+```
+
+Try this request with the skill enabled.
+
+> Make a sleeve with a 120 mm front, 30 mm sides and a 60 mm depth.
+> Keep the window centred at half the front width. Check it at 120 and
+> 140 mm. Return the source and the DXF for 120 mm.
+
+## Connect a local MCP server
+
+From the repository root use Python 3.12 to create an isolated environment.
+
+```sh
+python -m venv .venv
+.venv/bin/python -m pip install ./validator -r tools/agents/requirements.txt
+```
+
+Register this stdio command in your client. Replace both absolute paths with
+the checkout location. On Windows use the interpreter in `.venv/Scripts/`.
+
+```json
+{
+  "mcpServers": {
+    "odl": {
+      "command": "/path/to/checkout/.venv/bin/python",
+      "args": ["/path/to/checkout/tools/agents/server.py"]
+    }
+  }
+}
+```
+
+| Tool | Result |
+|---|---|
+| `odl_get_spec` | Current spec card |
+| `odl_list_templates` | Names of the bundled examples |
+| `odl_get_template` | Source for a listed name |
+| `odl_validate` | Validity and diagnostics for the supplied source |
+| `odl_resolve` | Resolved geometry and diagnostics |
+| `odl_update_parameters` | A new evaluation with the given overrides |
+| `odl_render` | SVG preview of tooling with sampled curves |
+| `odl_export_dxf` | DXF text for a valid design |
+
+Pass `source` as a string and `params` as an object such as `{"L":"120mm"}`.
+Each call stands alone. Pass the overrides again for export.
+The server reads bundled examples by name and accepts single-file designs up to
+one million bytes. It cannot read imports from your disk or save the result.
+Use the command line for multi-file work. Run it locally on trusted inputs.
+Large designs can consume significant CPU and memory.
+
 ## Where the Documentation Is
 
 Everything on this site is also published as plain text. All paths are relative to the

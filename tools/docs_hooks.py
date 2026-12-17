@@ -14,6 +14,9 @@ from __future__ import annotations
 import posixpath
 import re
 import shutil
+import subprocess
+import sys
+import tempfile
 import odl_lang
 from pathlib import Path
 
@@ -98,6 +101,11 @@ def on_post_build(config):
         text = _expand_snippets(_pages[page.file.src_uri]["markdown"])
         return _absolute_links(text, page.file.src_uri, site_url, urls).strip() + "\n"
 
+    # Bundle the same references as the local installer without duplicating examples.
+    with tempfile.TemporaryDirectory() as folder:
+        subprocess.run([sys.executable, str(ROOT / "tools/agents/install.py"), folder], check=True)
+        shutil.make_archive(str(site / "odl-skill"), "zip", folder, "odl")
+
     # raw files
     for rel in ["grammar/odl.lark", "schema/odl-resolved.schema.json"]:
         (site / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -123,6 +131,7 @@ def on_post_build(config):
         "To write ODL, read the Spec Card first. It fits",
         "in a prompt. Every page below is plain Markdown. The whole documentation as one file:",
         f"[llms-full.txt]({site_url}llms-full.txt).",
+        f"[Installable ODL skill]({site_url}odl-skill.zip).",
         "",
     ]
     optional = []
