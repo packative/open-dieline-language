@@ -6,7 +6,7 @@ hide:
 
 <div class="odl-hero" markdown>
 
-<p class="odl-eyebrow">Open Dieline Language · 0.5</p>
+<p class="odl-eyebrow">Open Dieline Language · 0.6</p>
 
 # Dielines as Programs
 
@@ -89,7 +89,7 @@ become programs too.
 
 ## Status
 
-ODL 0.5 is the current release. This repository holds the language: the specification, the grammar, the
+ODL 0.6 is the current release. This repository holds the language: the specification, the grammar, the
 schema of the result, the examples, a [Python package](reference/syntax-checker.md) with
 the syntax checker and a reference processor that resolves a design and writes DXF, and
 [ODL Studio](reference/studio.md), an editor with a preview.

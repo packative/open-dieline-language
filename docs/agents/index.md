@@ -19,7 +19,7 @@ site root.
 | `<page>/index.md` | Any page as Markdown, code included, links absolute | You need one topic in full |
 | `grammar/odl.lark` | The normative grammar | You parse or constrain output |
 | `schema/odl-resolved.schema.json` | JSON Schema of the resolved dieline | You read or write evaluation results |
-| `examples/*.odl` | Seven complete programs | You need a pattern to follow |
+| `examples/*.odl` | Eleven complete programs | You need a pattern to follow |
 
 Every HTML page links to its Markdown copy with
 `<link rel="alternate" type="text/markdown">`, and every page states what it answers in
