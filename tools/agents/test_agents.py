@@ -8,7 +8,7 @@ from mcp.client.stdio import stdio_client
 
 from tools.agents.install import install
 from tools.agents.server import (
-    ROOT, odl_export_dxf, odl_get_template, odl_list_templates, odl_render,
+    COLORS, ROOT, odl_export_dxf, odl_get_template, odl_list_templates, odl_render,
     odl_update_parameters, odl_validate,
 )
 
@@ -21,7 +21,7 @@ def test_bundle(tmp_path):
         install(tmp_path)
     for name in odl_list_templates():
         source = odl_get_template(name)
-        assert (target / "references/examples" / (name + ".odl")).read_text() == source
+        assert (target / "references/examples" / (name + ".odl")).read_text(encoding="utf-8") == source
         assert odl_validate(source)["valid"]
         assert "ENTITIES" in odl_export_dxf(source)
         assert len(ElementTree.fromstring(odl_render(source))) > 0
@@ -60,3 +60,12 @@ async def round_trip():
 
 def test_stdio():
     asyncio.run(round_trip())
+
+
+def test_render_uses_tooling_tokens():
+    tokens = {COLORS[kind] for kind in ("glue", "grain", "annotation")}
+    for name in odl_list_templates():
+        svg = ElementTree.fromstring(odl_render(odl_get_template(name)))
+        strokes = {line.get("stroke") for line in svg}
+        assert strokes <= set(COLORS.values())
+        assert not strokes & tokens

@@ -36,15 +36,17 @@ Facts to keep in mind:
   `pnpm build` in `studio/web`.
 - **Scope of this repository:** the language (specification, grammar, schema,
   examples, proposals), its documentation, the Python package in `validator/` (the
-  syntax checker and the reference processor: evaluation, DXF export) and ODL Studio in
-  `studio/` (editor, preview). Other importers, exporters and renderers are
-  separate projects.
+  syntax checker and the reference processor: evaluation, DXF export), ODL Studio in
+  `studio/` (editor, preview), and the agent skill and local MCP server in
+  `tools/agents/`, which call the reference processor. Other importers, exporters and
+  renderers are separate projects.
 - The reference processor follows the specification. A change to the language updates
   the processor in the same change, and every example must resolve as valid and match
   `schema/odl-resolved.schema.json` (`validator/tests/test_resolve.py`).
 - ODL Studio's preview reads only the resolved dieline (11.3) and draws each line once
   by the rule of 11.2, like the DXF export (`studio/web/src/odl/tooling.test.ts`). Its
-  colours are the tokens in `studio/web/src/styles.css`; do not hardcode others.
+  colours are the tokens in `studio/web/src/styles.css`; do not hardcode others. The
+  SVG preview of the MCP server reads the same tokens.
 - The figures in `docs/assets/figures/` are static files drawn by a processor outside
   this repository. After changing an example, have them redrawn there.
 - `mkdocs build --strict` must pass. Every page needs a `description` in its front matter.

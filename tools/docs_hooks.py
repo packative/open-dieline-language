@@ -23,6 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SNIPPET = re.compile(r'^([ \t]*)--8<-- "([^"]+)"[ \t]*$', re.M)
 LINK = re.compile(r"\]\((?!https?://|mailto:|#)([^)#\s]+\.md)(#[^)\s]*)?\)")
+# Files written into the site by on_post_build, linked from pages with raw HTML.
+GENERATED = re.compile(r'href="((?:\.\./)*)(odl-skill\.zip)"')
 OPTIONAL_SECTIONS = {"Project"}
 
 _pages: dict[str, dict] = {}
@@ -67,7 +69,8 @@ def _absolute_links(text: str, src_uri: str, site_url: str, urls: dict[str, str]
         if target not in urls:
             return match.group(0)
         return f"]({site_url}{urls[target]}{match.group(2) or ''})"
-    return LINK.sub(repl, text)
+    text = LINK.sub(repl, text)
+    return GENERATED.sub(lambda m: f'href="{site_url}{m.group(2)}"', text)
 
 
 def _sections(items, title="Documentation"):

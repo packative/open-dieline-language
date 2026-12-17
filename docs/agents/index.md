@@ -138,7 +138,7 @@ for others.
   the grammar. It cannot tell whether names are declared, units agree, selectors resolve
   or panels overlap. Only a processor can. Say which of the two you ran when you return
   ODL.
-- **0.5 is the first release.** Read [Known Issues](../project/known-issues.md).
+- **0.6 is the current release.** Read [Known Issues](../project/known-issues.md) for its limits.
 
 ## Constrained Decoding
 
