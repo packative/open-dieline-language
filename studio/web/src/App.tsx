@@ -52,7 +52,7 @@ export function App() {
           return ex ? single(ex.source) : w;
         });
       })
-      .catch(() => setNotice("The studio server is not reachable."));
+      .catch(() => setNotice("Could not load the examples. Reload to retry."));
   }, []);
 
   useEffect(() => {
@@ -104,8 +104,8 @@ export function App() {
     <div className="app" style={{ gridTemplateColumns: `${left}% 6px 1fr` }}>
       <header className="appbar">
         <div className="brand">
-          <img src="/favicon.svg" alt="" width={20} height={20} />
-          <span>ODL Studio</span>
+          <img src={import.meta.env.BASE_URL + "favicon.svg"} alt="" width={20} height={20} />
+          {import.meta.env.MODE === "playground" ? <a href="../">ODL Docs</a> : <span>ODL Studio</span>}
         </div>
         <select
           aria-label="Open an example"
@@ -129,7 +129,7 @@ export function App() {
         <div className="title">{design ? textOf(design.title) || design.name : ""}</div>
         <div className="status">
           {resolved === null ? (
-            <span className="badge">Resolving…</span>
+            <span className="badge">{import.meta.env.MODE === "playground" ? "Running locally…" : "Resolving…"}</span>
           ) : resolved.valid ? (
             <span className="badge success">Valid</span>
           ) : (

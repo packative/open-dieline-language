@@ -6,18 +6,21 @@ hide:
 
 <div class="odl-hero" markdown>
 
-<p class="odl-eyebrow">Open Dieline Language · 0.5</p>
+<p class="odl-eyebrow">Open Dieline Language · 0.6</p>
 
-# Dielines as Programs
+# Packaging dielines as code
 
-<p class="odl-lead">ODL is an open text language for packaging dielines. A program names
-the panels of a package, the fold lines between them, the cuts, creases and perforations
-in the board, the material, and how the flat blank folds into its shape.</p>
+<p class="odl-lead">Write a parametric carton by hand or with an AI agent. Change a dimension,
+inspect the cuts and folds, and download the drawing as DXF.</p>
 
-[Write Your First Dieline](get-started/first-dieline.md){ .md-button .md-button--primary }
-[Read the Specification](reference/index.md){ .md-button }
+<a class="md-button md-button--primary" href="./playground/">Open playground</a>
+[First dieline](get-started/first-dieline.md){ .md-button }
 [For AI Agents](agents/index.md){ .md-button }
 
+The playground runs in your browser. Your files stay on this device.
+The first visit downloads the processor.
+
+[Specification](reference/index.md) · [Install the processor](reference/syntax-checker.md) · [Examples](examples/index.md)
 </div>
 
 ## A Complete Design
@@ -89,7 +92,7 @@ become programs too.
 
 ## Status
 
-ODL 0.5 is the current release. This repository holds the language: the specification, the grammar, the
+ODL 0.6 is the current release. This repository holds the language: the specification, the grammar, the
 schema of the result, the examples, a [Python package](reference/syntax-checker.md) with
 the syntax checker and a reference processor that resolves a design and writes DXF, and
 [ODL Studio](reference/studio.md), an editor with a preview.

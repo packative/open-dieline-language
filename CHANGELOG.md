@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6 (unreleased)
+## 0.6 (2026-12-17)
 
 - A text can place its baseline, centre or capital top at its anchor with
   `valign`, including in rotated and mirrored frames (7.2, proposal 0011).

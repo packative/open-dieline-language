@@ -9,7 +9,7 @@ a tear line. It takes about ten minutes to read.
 
 !!! note "What you can run today"
     The [Python package](../reference/syntax-checker.md) of this repository
-    (`pip install open-dieline-language` from the first release on, or
+    (`pip install open-dieline-language`, or
     `pip install ./validator` from a checkout) checks the syntax
     (`odl-lang check sleeve.odl`), computes the drawing (`odl-lang resolve sleeve.odl`)
     and writes DXF (`odl-lang dxf sleeve.odl -o sleeve.dxf`).

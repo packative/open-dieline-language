@@ -7,10 +7,10 @@
 
 # Open Dieline Language
 
-**Packaging dielines as text.** Name the panels, the folds and the cuts.
-Get an exact die drawing and a fold that can be checked.
+**Parametric packaging dielines for people and AI agents.** Define panels, folds and cuts.
+Check geometry, preview folding cartons and corrugated boxes, and export DXF.
 
-[![Release](https://img.shields.io/badge/release-0.5-8300ff)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-0.6-8300ff)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-8300ff)](LICENSE)
 [![Grammar](https://img.shields.io/badge/grammar-LALR(1)-14101f)](grammar/odl.lark)
 [![Schema](https://img.shields.io/badge/output-JSON%20Schema-14101f)](schema/odl-resolved.schema.json)
@@ -125,10 +125,14 @@ does those itself.
 
 ## Quick start
 
-Check the syntax of a program:
+[Package](https://pypi.org/project/open-dieline-language/) · [Release notes](https://github.com/packative/open-dieline-language/releases/latest)
+
+Use `python -m pip install ./validator` instead when working on the language.
+
+Install the latest stable processor. From a repository checkout, check all eleven examples:
 
 ```sh
-pip install ./validator               # or, from the first release on: pip install open-dieline-language
+python -m pip install open-dieline-language
 odl-lang check examples/*.odl
 ```
 
@@ -152,6 +156,8 @@ the common tasks: `make test`, `make check`, `make docs`,
 `make studio`, `make dxf FILE=...`.
 
 ## ODL Studio
+
+[Open the browser playground](https://opendieline.com/playground/) to edit a design and export DXF locally.
 
 An editor for ODL: the program on the left, the resolved dieline on the right, with a
 toggle for every line kind, the parameters as inputs, diagnostics linked to their line
