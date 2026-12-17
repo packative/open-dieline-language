@@ -2,7 +2,19 @@ name: check
 on:
   push:
   pull_request:
+permissions:
+  contents: read
+
 jobs:
+  agents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pytest ./validator -r tools/agents/requirements.txt
+      - run: python -m pytest tools/agents -q
   grammar:
     runs-on: ubuntu-latest
     steps:
@@ -26,7 +38,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install ../../validator
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 10
       - uses: actions/setup-node@v7

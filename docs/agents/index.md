@@ -1,10 +1,87 @@
 ---
-description: "How an AI agent finds, reads and uses the ODL documentation: llms.txt, the single-file documentation, Markdown copies of pages, raw grammar and schema, a generation workflow, and current limits."
+description: "How an AI agent uses ODL: the installable skill, the local MCP server and its tools, llms.txt, the single-file documentation, Markdown copies of pages, raw grammar and schema, a generation workflow, and current limits."
 ---
 
 # For AI Agents
 
 This page is for AI agents that write or read ODL, and for people who build them.
+
+## Install the ODL skill
+
+<a href="../odl-skill.zip" download>Download the ODL skill</a> and extract its
+`odl/` folder into your agent's skills directory. It includes the spec card,
+the eleven editable examples and the license. Install the processor with
+`python -m pip install open-dieline-language` in the environment your agent uses.
+
+From a checkout, build the same folder directly. Replace the last argument
+with the directory your agent reads. Installation leaves existing folders intact.
+
+```sh
+python tools/agents/install.py /path/to/skills
+```
+
+Try this request with the skill enabled.
+
+> Make a sleeve with a 120 mm front, 30 mm sides and a 60 mm depth.
+> Keep the window centred at half the front width. Check it at 120 and
+> 140 mm. Return the source and the DXF for 120 mm.
+
+## Connect a local MCP server
+
+From the repository root use Python 3.12 to create an isolated environment.
+
+```sh
+python -m venv .venv
+.venv/bin/python -m pip install ./validator -r tools/agents/requirements.txt
+```
+
+Register this stdio command in your client. Replace both absolute paths with
+the checkout location. On Windows use the interpreter in `.venv/Scripts/`.
+
+```json
+{
+  "mcpServers": {
+    "odl": {
+      "command": "/path/to/checkout/.venv/bin/python",
+      "args": ["/path/to/checkout/tools/agents/server.py"]
+    }
+  }
+}
+```
+
+Every tool takes plain arguments and returns text or a JSON object. `source` is the
+complete text of one `.odl` file. `params` is an optional object of parameter overrides,
+such as `{"L": "120mm"}`; a value is a number, a string or a boolean.
+
+| Tool | Arguments | Result |
+|---|---|---|
+| `odl_get_spec` | none | The spec card as Markdown |
+| `odl_list_templates` | none | The names of the bundled examples, such as `00-sleeve` |
+| `odl_get_template` | `name` | The source of one listed example. An unknown name is an error |
+| `odl_validate` | `source`, `params` | `{"valid": ..., "diagnostics": [...]}` |
+| `odl_resolve` | `source`, `params` | The resolved dieline of chapter 11, with `valid` and `diagnostics` |
+| `odl_update_parameters` | `source`, `params` (required) | `{"params": ..., "resolved": ...}`: the overrides and the resolved dieline |
+| `odl_render` | `source`, `params` | An SVG preview of the tooling lines |
+| `odl_export_dxf` | `source`, `params` | DXF R12 text, the same as `odl-lang dxf` |
+
+An invalid design is not an error for `odl_validate`, `odl_resolve` and
+`odl_update_parameters`: they return `valid: false` with the diagnostics of chapter 12.
+`odl_render` and `odl_export_dxf` refuse an invalid design with an error; run
+`odl_validate` and fix its diagnostics first.
+
+`odl_render` draws each tooling line once, in the colours of ODL Studio. Curves are
+sampled. It omits construction lines, annotations, grain marks and glue areas, like
+`odl-lang dxf` with annotations off. It is a preview, not a drawing for manufacture.
+
+Each call stands alone; the server keeps no state. Pass the overrides again for each
+call, for example for the export of a variant you resolved before.
+The server reads bundled examples by name and accepts single-file designs up to
+one million bytes. It cannot read imports from your disk or save the result.
+Use the command line for multi-file work. Run it locally on trusted inputs.
+Large designs can consume significant CPU and memory.
+
+To try a design without installing anything, open the browser playground from the
+site menu. It runs the same processor in the browser.
 
 ## Where the Documentation Is
 
@@ -77,7 +154,7 @@ for others.
   the grammar. It cannot tell whether names are declared, units agree, selectors resolve
   or panels overlap. Only a processor can. Say which of the two you ran when you return
   ODL.
-- **0.5 is the first release.** Read [Known Issues](../project/known-issues.md).
+- **0.6 is the current release.** Read [Known Issues](../project/known-issues.md) for its limits.
 
 ## Constrained Decoding
 
