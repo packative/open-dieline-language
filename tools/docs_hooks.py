@@ -32,7 +32,12 @@ _nav = None
 
 
 def on_nav(nav, config, files):
+    """Add the browser playground after Home. The docs workflow builds it into site/playground/.
+
+    It is added here, after mkdocs has validated the nav, because it is not a page."""
     global _nav
+    from mkdocs.structure.nav import Link
+    nav.items.insert(1, Link("Playground", "playground/"))
     _nav = nav
     return nav
 
