@@ -1,19 +1,19 @@
 ---
-description: "What each draft from 0.2 to 0.5 changed, how far each has been checked, and the limits that remain: the limits of the reference processor, verification without board thickness, informative exchange mappings."
+description: "The limits of ODL 0.6 and its reference processor: what the processor does not evaluate, verification without board thickness, informative exchange mappings, and what the drafts 0.2 and 0.3 changed."
 ---
 
 # Known Issues
 
+Still Open lists the limits of version 0.6. The reference processor in this repository
+(`validator/`) implements 0.6 and resolves all eleven examples to the schema of chapter
+11. ODL Studio draws its result. The diagnostics the processor reports for what it does
+not evaluate are listed there too.
+
 Draft 0.1 was reviewed by six independent reviewers: a die maker, a language-spec
 auditor, a geometry validator, an AI-agent reviewer, an exchange-format reviewer and a
-CAD-product reviewer. Draft 0.2 is the response; drafts 0.3 to 0.5 followed. This page
-says what each draft changed, how far it has been checked, and what is still open.
-
-!!! warning "How far draft 0.2 has been checked"
-    Draft 0.2 was audited once after it was written, by an independent reviewer who
-    probed the grammar and recomputed the examples by hand. The audit found two blocking
-    and nine major defects; they are fixed in this text. The fixes themselves have not
-    been audited again; a processor written afterwards, outside this repository, exercises them.
+CAD-product reviewer. Draft 0.2 is the response; drafts 0.3 to 0.5 followed. The two
+tables below record what drafts 0.2 and 0.3 changed. The [Changelog](changelog.md)
+records every version.
 
 ## Fixed in 0.2
 
@@ -60,35 +60,6 @@ of 523 templates showed what such a library uses that 0.2 could not say.
 | Values by board grade | 25 | `table` |
 | Dimension lines, grain marks | 51 | `dimension`, `grain_mark`, `grain_axis` |
 | Identical pieces, interlocking dividers | 4 | `count`, fit relation `crosses` |
-
-!!! warning "How far draft 0.3 has been checked"
-    The additions were audited once; the findings are fixed in this text. A processor
-    was then written from the specification, outside this repository. It evaluates all
-    seven examples, verifies their foldings and round-trips them through the solved
-    profile. Building it exposed about 30 defects of the text, which are fixed too, and
-    three missing `require` statements in the examples, now added.
-
-!!! warning "How far draft 0.4 has been checked"
-    Draft 0.4 added blocks in paths, conditional pieces, chains as curved hinges, wraps,
-    material binding and Level 3, and removed the print and finishing kinds. One
-    processor, outside this repository, implements all of it except Level 3 and
-    evaluates the ten examples with their foldings verified. Building it corrected the
-    wrap rules and one example. Level 3 has not been exercised by any processor, and no
-    practitioner has reviewed 0.3 or 0.4.
-
-!!! warning "How far 0.5 has been checked"
-    Version 0.5, the first release, adds `merge`, the instance frame of a placed component and designs used as
-    components (proposal 0008). They come from a check of an existing template library
-    against the components of 0.4. One processor, outside this repository, implements
-    `merge` and the instance frame and evaluates example 10 with its folding verified.
-    No processor implements designs used as components yet. Drawn values of parameters
-    and a board without thickness (proposals 0009 and 0010) come from the same library,
-    which has 216 such limits and 267 thickness parameters that accept 0. The same
-    processor implements both.
-
-    The reference processor in this repository (`validator/`) implements 0.5 and
-    resolves all eleven examples to the schema of chapter 11. ODL Studio draws its
-    result. The limits it reports are listed under Still Open.
 
 ## Still Open
 
