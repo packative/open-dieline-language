@@ -157,6 +157,8 @@ the common tasks: `make test`, `make check`, `make docs`,
 
 ## ODL Studio
 
+[Open the browser playground](https://opendieline.com/playground/) to edit a design and export DXF locally.
+
 An editor for ODL: the program on the left, the resolved dieline on the right, with a
 toggle for every line kind, the parameters as inputs, diagnostics linked to their line
 and a DXF download.
