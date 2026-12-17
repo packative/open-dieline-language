@@ -8,6 +8,9 @@ copyright: >-
   Published by <a href="https://packative.com">Packative</a>.
   ODL is used in <a href="https://packative.one/platform/cad">Packative CAD</a>.
 docs_dir: docs
+repo_url: https://github.com/packative/open-dieline-language
+repo_name: GitHub
+edit_uri: ""
 strict: true
 
 theme:
@@ -15,6 +18,8 @@ theme:
   custom_dir: tools/theme
   logo: assets/brand/odl-mark-tile.svg
   favicon: assets/favicon.svg
+  icon:
+    repo: fontawesome/brands/github
   font: false
   palette:
     scheme: default
