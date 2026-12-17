@@ -157,6 +157,8 @@ An editor for ODL: the program on the left, the resolved dieline on the right, w
 toggle for every line kind, the parameters as inputs, diagnostics linked to their line
 and a DXF download.
 
+[Open the browser playground](https://opendieline.com/playground/) to edit a design and export DXF locally.
+
 <img src="docs/assets/readme/studio.png" alt="ODL Studio with the tuck end carton: the program on the left, the flat blank with cuts and creases on the right, and its parameters below">
 
 ```sh
