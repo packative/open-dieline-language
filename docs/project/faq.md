@@ -25,7 +25,7 @@ I/O, and can be checked before anything is drawn.
 
 ## Can I Use It Today?
 
-Yes. ODL 0.5 is released. The [Python package](../reference/syntax-checker.md) of this repository
+Yes. ODL 0.6 is released. The [Python package](../reference/syntax-checker.md) of this repository
 checks the syntax of a program, evaluates it into the resolved dieline and writes DXF.
 [ODL Studio](../reference/studio.md) shows the result next to the program.
 

@@ -1,12 +1,12 @@
 # Next Steps
 
-Where 0.5 stands and what is open. This file replaces a roadmap: it lists work,
+Where 0.6 stands and what is open. This file replaces a roadmap: it lists work,
 not dates. The limits of the language itself are on the
 Known Issues page (`docs/project/known-issues.md`).
 
 ## State
 
-0.6 is in development. Proposal 0011 adds vertical text placement,
+0.6 is released. Proposal 0011 adds vertical text placement,
 dimension display units and precision to the specification and tools.
 
 0.5 is the first released version of the language: specification chapters 0 to 13, the

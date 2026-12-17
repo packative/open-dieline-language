@@ -1,6 +1,6 @@
 # Contributing
 
-The current release of the language is 0.5. Until 1.0, a minor version may change any
+The current release of the language is 0.6. Until 1.0, a minor version may change any
 part of it.
 
 ## Reporting a defect

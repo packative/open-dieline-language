@@ -35,4 +35,4 @@ reference decides.
 | 12 | [Diagnostics](../spec/12-diagnostics.md) | Error and warning codes |
 | 13 | [Exchange Mappings](../spec/13-exchange-mappings.md) | Informative: PDF processing steps, CFF2, DXF |
 
-Version 0.6 is in development. See [Known Issues](../project/known-issues.md) before relying on a rule.
+Version 0.6 is released. See [Known Issues](../project/known-issues.md) before relying on a rule.
