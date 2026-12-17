@@ -174,7 +174,8 @@ See [`studio/README.md`](studio/README.md) for how to use it.
 
 ## For AI agents
 
-ODL is designed to be written by language models.
+[Install the ODL skill or connect the local MCP server](docs/agents/index.md).
+Get a template, check a design, preview tooling and export DXF without an API key.
 
 - The grammar is LALR(1) with no lookahead tricks, so it can drive constrained decoding.
 - [`docs/agents/spec-card.md`](docs/agents/spec-card.md) holds the whole language on one page.

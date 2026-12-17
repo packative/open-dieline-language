@@ -14,12 +14,17 @@ from __future__ import annotations
 import posixpath
 import re
 import shutil
+import subprocess
+import sys
+import tempfile
 import odl_lang
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SNIPPET = re.compile(r'^([ \t]*)--8<-- "([^"]+)"[ \t]*$', re.M)
 LINK = re.compile(r"\]\((?!https?://|mailto:|#)([^)#\s]+\.md)(#[^)\s]*)?\)")
+# Files written into the site by on_post_build, linked from pages with raw HTML.
+GENERATED = re.compile(r'href="((?:\.\./)*)(odl-skill\.zip)"')
 OPTIONAL_SECTIONS = {"Project"}
 
 _pages: dict[str, dict] = {}
@@ -27,7 +32,12 @@ _nav = None
 
 
 def on_nav(nav, config, files):
+    """Add the browser playground after Home. The docs workflow builds it into site/playground/.
+
+    It is added here, after mkdocs has validated the nav, because it is not a page."""
     global _nav
+    from mkdocs.structure.nav import Link
+    nav.items.insert(1, Link("Playground", "playground/"))
     _nav = nav
     return nav
 
@@ -64,7 +74,8 @@ def _absolute_links(text: str, src_uri: str, site_url: str, urls: dict[str, str]
         if target not in urls:
             return match.group(0)
         return f"]({site_url}{urls[target]}{match.group(2) or ''})"
-    return LINK.sub(repl, text)
+    text = LINK.sub(repl, text)
+    return GENERATED.sub(lambda m: f'href="{site_url}{m.group(2)}"', text)
 
 
 def _sections(items, title="Documentation"):
@@ -98,6 +109,11 @@ def on_post_build(config):
         text = _expand_snippets(_pages[page.file.src_uri]["markdown"])
         return _absolute_links(text, page.file.src_uri, site_url, urls).strip() + "\n"
 
+    # Bundle the same references as the local installer without duplicating examples.
+    with tempfile.TemporaryDirectory() as folder:
+        subprocess.run([sys.executable, str(ROOT / "tools/agents/install.py"), folder], check=True)
+        shutil.make_archive(str(site / "odl-skill"), "zip", folder, "odl")
+
     # raw files
     for rel in ["grammar/odl.lark", "schema/odl-resolved.schema.json"]:
         (site / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -123,6 +139,7 @@ def on_post_build(config):
         "To write ODL, read the Spec Card first. It fits",
         "in a prompt. Every page below is plain Markdown. The whole documentation as one file:",
         f"[llms-full.txt]({site_url}llms-full.txt).",
+        f"[Installable ODL skill]({site_url}odl-skill.zip).",
         "",
     ]
     optional = []

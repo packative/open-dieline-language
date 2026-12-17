@@ -25,7 +25,7 @@ $(PYTHON):
 
 setup: env ## Install the Python package, the docs tools and the test extras into .venv
 	$(PYTHON) -m pip install -r tools/requirements.txt
-	$(PYTHON) -m pip install -e "validator[test]"
+	$(PYTHON) -m pip install -e "validator[test]" -r tools/agents/requirements.txt
 
 setup-studio: setup ## Also install the studio server and web app dependencies
 	$(PYTHON) -m pip install -r studio/requirements.txt
@@ -33,8 +33,8 @@ setup-studio: setup ## Also install the studio server and web app dependencies
 
 test: test-python test-web ## Run every test
 
-test-python: ## Python tests: syntax checker, processor, studio server
-	$(PYTHON) -m pytest validator/tests studio/tests -q
+test-python: ## Python tests: syntax checker, processor, studio server, agent tools
+	$(PYTHON) -m pytest validator/tests studio/tests tools/agents -q
 
 test-web: ## Web tests: the preview against the Python processor
 	cd $(WEB) && $(VENV_PATH) pnpm test
