@@ -89,10 +89,15 @@ odl-lang dxf design.odl --no-annotations --force -o draft.dxf
 ```
 
 The DXF is AutoCAD R12 ASCII. Each line kind has its own layer: `CUT`, `CREASE`,
-`SCORE`, `PERF`, `PERF_CREASE`, `HALF_CUT`, and `TEXT`, `DIMENSION`, `NICK` for the
-annotations. Every physical line is written once (11.2): a hinge replaces the outline
-segment it lies on, and two panels that share an edge write it once. Several pieces are
-laid out left to right, 20 mm apart. Construction lines are not written.
+`SCORE`, `PERF`, `PERF_CREASE`, `HALF_CUT`, `KISS_CUT`, `UNTOOLED`, `GLUE_AREA`,
+`GRAIN_MARK`, `ANNOTATION`, `TEXT`, `DIMENSION` and `NICK`. A custom kind has a layer
+with its own name in capitals. `--no-annotations` / `annotations=False` leaves out texts,
+dimensions, annotation lines, grain marks and glue areas. Construction lines are never
+written.
+
+Every physical line is written once (11.2): a hinge replaces the outline segment it lies
+on, and two panels that share an edge write it once. Several pieces are laid out left to
+right, 20 mm apart.
 
 `dxf` and `odl_to_dxf` refuse an invalid dieline (11.4); `--force` / `force=True` writes it
 anyway. The exit code of `resolve` and `dxf` is 1 when the dieline is invalid.

@@ -79,7 +79,8 @@ cd studio/web && pnpm test          # the preview's line dedupe against the Pyth
 
 | Route | Body | Returns |
 |---|---|---|
-| `GET /api/examples` | | The programs in `examples/` |
-| `POST /api/resolve` | `source`, `params` | The resolved dieline (11.3) |
-| `POST /api/dxf` | `source`, `params`, `annotations`, `force` | A DXF file; 422 when the dieline is invalid |
+| `GET /api/examples` | | The programs in `examples/` and the workspaces in `studio/examples/` |
+| `GET /api/info` | | The language version |
+| `POST /api/resolve` | `source` or `files` with `main`, `params`, `design` | The resolved dieline (11.3) |
+| `POST /api/dxf` | The same, and `annotations`, `force` | A DXF file; 422 when the dieline is invalid |
 <!-- --8<-- [end:body] -->

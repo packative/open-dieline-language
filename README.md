@@ -209,6 +209,8 @@ Get a template, check a design, preview tooling and export DXF without an API ke
 | [`examples/`](examples), [`tests/invalid/`](tests/invalid) | Complete programs, and programs the grammar must reject |
 | [`validator/`](validator/README.md) | Python package `open-dieline-language` (import name `odl_lang`) and command line `odl-lang`: the syntax checker and the reference processor (evaluation, DXF) |
 | [`studio/`](studio/README.md) | ODL Studio: an editor with a preview of the resolved dieline |
+| [`skills/`](skills), [`tools/agents/`](tools/agents) | The ODL skill for AI agents and the local MCP server |
+| [`benchmarks/`](benchmarks/README.md) | ODL-Bench: size comparisons and model edit trials |
 | [`tools/`](tools) | The repository check, the documentation hooks and theme, the syntax highlighter |
 | [`docs/`](docs/index.md), [`mkdocs.yml`](mkdocs.yml) | The documentation site |
 | [`proposals/`](proposals) | Proposed changes to the language |
@@ -226,8 +228,8 @@ Or by hand, in a virtual environment:
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r tools/requirements.txt
 python tools/check.py               # grammar against examples and documentation
-pip install -e "validator[test]" -r studio/requirements.txt
-python -m pytest validator/tests studio/tests -q
+pip install -e "validator[test]" -r studio/requirements.txt -r tools/agents/requirements.txt
+python -m pytest validator/tests studio/tests tools/agents -q
 (cd studio/web && pnpm install && pnpm test && pnpm build)
 mkdocs serve                        # documentation at http://localhost:8000
 ```
