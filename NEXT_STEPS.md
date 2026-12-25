@@ -20,12 +20,9 @@ accepts.
 
 | Decision | Options | Note |
 |---|---|---|
-| Publish the documentation site | Run the `docs` workflow once Pages is enabled | The workflow is manual. A site published from a private repository is public |
-| Publish the syntax checker | Each release from `master` publishes `open-dieline-language` to PyPI (`release.yml`). The PyPI project and its trusted publisher must exist first | `odl-lang` is taken on PyPI by an unrelated project; the import name `odl_lang` and the command `odl-lang` stay |
 | Label of a material | Keep `material board = carton { ... }`, or drop the label: `material board { ... }` | Open question 1 of proposal 0007. Dropping it changes every existing program |
-| Governance | Company-owned until 1.0 with proposals in the open, or another model | Decide before the repository becomes public |
-| Home | A domain for the site and for the schema `$id` | The schema uses a URN until then |
-| Repository history | Keep it, or rewrite it before going public | The history holds files that were later removed from the language repository |
+| Governance | Company-owned until 1.0 with proposals in the open, or another model | Not decided |
+| Schema `$id` | Keep the URN, or use a URL on opendieline.com | The site is published at opendieline.com. The schema still uses a URN |
 
 ## Before the next version
 
@@ -56,8 +53,6 @@ Each needs a proposal (`proposals/README.md`).
 
 ## Housekeeping
 
-- The README gallery shows six of the ten examples. Redraw it when the examples settle.
+- The README gallery shows six of the eleven examples. Redraw it when the examples settle.
 - The figures in `docs/assets/figures/` are drawn by a processor outside this
   repository. After an example changes, have them redrawn there.
-- Set the repository description, topics and social preview
-  (`docs/assets/readme/social-preview.png`) in the repository settings.

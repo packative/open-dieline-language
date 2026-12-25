@@ -62,8 +62,9 @@ of the repository: `spec`, `grammar`, `schema`, `examples`, `processor`, `studio
 
 - The grammar file is normative for syntax; the chapters are normative for meaning.
 - This repository takes changes to the language, its documentation, the Python package
-  in `validator/` (syntax checker and reference processor) and ODL Studio in `studio/`.
-  Other evaluators, renderers and converters are separate projects.
+  in `validator/` (syntax checker and reference processor), ODL Studio in `studio/`, and
+  the agent skill and local MCP server in `skills/` and `tools/agents/`. Other
+  evaluators, renderers and converters are separate projects.
 - A change to the grammar keeps `python -m pytest validator/tests -q` passing.
 - Every `odl` code block in `docs/` and `README.md` must parse. `python tools/check.py`
   verifies this and runs in CI.

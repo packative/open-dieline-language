@@ -34,8 +34,8 @@ Facts to keep in mind:
 - `make all` runs every check below. `make help` lists the targets.
 - `python tools/check.py` must pass: it parses every example, rejects every file in
   `tests/invalid/`, and parses every `odl` code block in `docs/` and `README.md`.
-- `python -m pytest validator/tests studio/tests -q` must pass, and `pnpm test` and
-  `pnpm build` in `studio/web`.
+- `python -m pytest validator/tests studio/tests tools/agents -q` must pass, and
+  `pnpm test` and `pnpm build` in `studio/web`.
 - **Scope of this repository:** the language (specification, grammar, schema,
   examples, proposals), its documentation, the Python package in `validator/` (the
   syntax checker and the reference processor: evaluation, DXF export), ODL Studio in
